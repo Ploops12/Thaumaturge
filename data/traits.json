@@ -1,0 +1,81 @@
+{
+  "source": "Rules.pdf, pages 98-101",
+  "traits": [
+    {
+      "id": "attractive", "name": "Attractive", "summary": "Draws attention and often receives preferential social treatment.", "repeatable": false, "source_page": 99,
+      "rules": {"draws_attention": true, "preferential_treatment": true, "especially_from_opposite_sex": true, "stands_out_from_crowd": true, "attention_can_be_for_better_or_worse": true, "numeric_modifier_specified": false}
+    },
+    {
+      "id": "ally", "name": "Ally", "summary": "Has a notably influential, renowned, or capable friend whose assistance will be useful.", "repeatable": false, "source_page": 99,
+      "requires_variant": true,
+      "rules": {"friend_is_notable": true, "possible_qualifications": ["influential", "renowned", "capable"], "assistance_is_certain_to_be_useful": true, "ally_identity_and_capabilities": "catalog"}
+    },
+    {
+      "id": "legendary", "name": "Legendary", "summary": "The character's name is widely known, attracting admirers or enemies.", "repeatable": false, "source_page": 99,
+      "rules": {"name_known_widely": true, "identity_revelation_may_attract": ["admirers", "enemies"], "recognition_requires_appearance": false}
+    },
+    {
+      "id": "literate", "name": "Literate", "summary": "Can read and write; only available to races that are illiterate by default.", "repeatable": false, "source_page": 99,
+      "rules": {"can_read": true, "can_write": true, "eligibility": "race_is_illiterate_by_default_and_character_does_not_have_illiterate_trait"}
+    },
+    {
+      "id": "noble", "name": "Noble", "summary": "Recognized among rulers and economic elites; grants +500 starting resources.", "repeatable": false, "source_page": 99,
+      "rules": {"starting_resource_bonus": 500, "name_known_among": ["rulers", "economic_elite"], "exposure_risks": ["assassination_attempts", "kidnappings", "espionage"], "such_encounters_are_not_unusual": true}
+    },
+    {
+      "id": "blind", "name": "Blind", "summary": "Checks that rely on sight are made with disadvantage.", "repeatable": false, "source_page": 99,
+      "rules": {"disadvantage_on_rolls_involving_having_seen_something": true, "roll_application": "runtime_check_context"}
+    },
+    {
+      "id": "cowardly", "name": "Cowardly", "summary": "Bravado checks have disadvantage; may panic and flee when terrified.", "repeatable": false, "source_page": 99,
+      "rules": {"bravado_disadvantage": true, "when_terrified": "panic_and_flee", "may_disregard_safety_of_close_others_to_escape": true, "trait_class_interactions_are_separately_derived": true}
+    },
+    {
+      "id": "illiterate", "name": "Illiterate", "summary": "Cannot read or write, including notation used for psalms.", "repeatable": false, "source_page": 99,
+      "rules": {"can_read": false, "can_write": false, "applies_to_all_languages": true, "applies_to_psalm_notation": true}
+    },
+    {
+      "id": "insane", "name": "Insane", "summary": "Has one or more persistent manifestations of madness.", "repeatable": false, "source_page": 100,
+      "requires_variant": true,
+      "rules": {"manifestations_are_persistent": true, "minimum_manifestations": 1, "multiple_manifestations_allowed": true, "manifestations": "catalog", "character_is_perpetually_plagued": true, "mind_is_deteriorating": true}
+    },
+    {
+      "id": "missing_limb", "name": "Missing Limb", "summary": "Is missing a major appendage.", "repeatable": false, "source_page": 100,
+      "requires_variant": true,
+      "rules": {"missing_part_is_major_appendage": true, "examples": ["leg", "arm", "tail", "wing"], "appendage": "player_selected", "numeric_modifier_specified": false, "other_mechanical_consequences": "variant_rules"}
+    },
+    {
+      "id": "nemesis", "name": "Nemesis", "summary": "A roughly equal mortal enemy is determined to kill the character.", "repeatable": true, "source_page": 100,
+      "requires_variant": true,
+      "rules": {"enemy_is_mortal": true, "power_relation": "roughly_equal_sometimes_slightly_stronger_or_weaker", "intent": "determined_to_kill_character", "relationship_requires_hatred": false, "possible_motives": ["moral_duty", "rivalrous_camaraderie_or_attachment"], "always_out_for_blood": true, "atonement_is_not_a_nemesis_goal": true, "friendly_competition_is_not_a_nemesis_goal": true, "may_be_pursuer_or_pursued": true, "multiple_nemeses_may_coordinate_ambush": true, "repeatable": true}
+    },
+    {
+      "id": "obsessed", "name": "Obsessed", "summary": "Pursues a fixation without regard for reason or safety, possibly endangering others.", "repeatable": false, "source_page": 100,
+      "requires_variant": true,
+      "rules": {"object_type": ["creature", "person", "object", "phenomenon"], "is_unhealthy_preoccupation": true, "pursues_without_regard_for": ["reason", "safety"], "may_endanger_or_harm_others": true}
+    },
+    {
+      "id": "phobia", "name": "Phobia", "summary": "Must make a Bravado check when near a specified fear unless unaware of its presence.", "repeatable": false, "source_page": 100,
+      "requires_variant": true,
+      "rules": {"object_type": ["creature", "object", "phenomenon"], "fear_is_irrational": true, "trigger_is_otherwise_benign": true, "response_in_presence": ["anxiety", "fear"], "check_skill": "bravado", "check_when": "in_vicinity", "check_unless": "unaware_of_presence"}
+    },
+    {
+      "id": "quirk", "name": "Quirk", "summary": "Must perform a specified irresistible habit under its triggering conditions.", "repeatable": false, "source_page": 101,
+      "requires_variant": true,
+      "rules": {"habit_count": 1, "habit_is_irresistible": true, "trigger_conditions": "player_selected", "outlandish_enough_to_earn_reputation_as_off": true, "less_disruptive_than_insanity": true}
+    },
+    {
+      "id": "ugly", "name": "Ugly", "summary": "Is noticeably treated worse because of appearance; incompatible with Attractive.", "repeatable": false, "source_page": 101,
+      "rules": {"worse_social_treatment_due_to_appearance": true, "treatment_is_noticeably_worse_than_favorable_appearance": true, "may_be_undeservedly_reviled": true, "especially_from_opposite_sex": true, "incompatible_trait_ids": ["attractive"], "numeric_modifier_specified": false}
+    },
+    {
+      "id": "vengeful", "name": "Vengeful", "summary": "Rages over perceived injustice and risks much to settle the score.", "repeatable": false, "source_page": 101,
+      "rules": {"trigger": "character_or_someone_close_suffers_perceived_undeserved_wrong", "response": "irrational_rage", "difficult_to_persuade_out_of_state": true, "may_risk": ["own_life", "lives_of_others"], "goal": "settle_the_score", "numeric_modifier_or_check_formula_specified": false}
+    },
+    {
+      "id": "vow", "name": "Vow", "summary": "Is metaphysically bound by a spoken oath and suffers grave consequences if broken.", "repeatable": false, "source_page": 101,
+      "requires_variant": true,
+      "rules": {"oath_is_spoken": true, "binding_is_metaphysical": true, "may_be_made_to": ["higher_power", "peers"], "broken_oath_consequence": "variant_consequence", "angels_and_gods_attracted_to_promises": true}
+    }
+  ]
+}

@@ -1,0 +1,1507 @@
+{
+  "heartfire_descriptions": {
+    "fire": "Control combustion, draw heat away or direct it into a target, and make targets easier to burn.",
+    "earth": "Shape the ground, stone, metal and natural minerals, even those in weapons and armor.",
+    "air": "Control wind and sound, create shockwaves, and manifest lightning and plasma.",
+    "water": "Move liquid water, draw moisture from the air, and shape and control ice constructs."
+  },
+  "commandment_descriptions": {
+    "heal_sick": "Cure a disease.",
+    "slay_unholy": "Destroy an undead creature.",
+    "protect_weak": "Intercept a hit meant for a civilian.",
+    "show_mercy": "Spare a defeated enemy.",
+    "liberate": "Free a captive.",
+    "cleanse": "Lift a curse.",
+    "feed_the_hungry": "Give rations to a starving civilian.",
+    "shelter_refugees": "Escort a refugee to a safe settlement.",
+    "bury_the_dead": "Bury an unburied corpse.",
+    "banish_demons": "Exorcise a possessed creature.",
+    "break_the_siege": "Destroy an enemy siege engine.",
+    "resist_tyranny": "Liberate an occupied settlement.",
+    "restore_the_temple": "Reconsecrate a desecrated shrine.",
+    "recover_relics": "Return a stolen relic to its shrine.",
+    "redeem_debtors": "Pay off another creature’s debt.",
+    "keep_the_peace": "Resolve a hostile encounter through negotiation."
+},
+  "alchemy": {
+    "aspect": {
+        "transmutagen": {
+            "ep": 4,
+            "minutes": 30,
+            "rule": "Transform matter or alter physical traits.",
+            "results": {
+                "resistance": [
+                    "resist_blunt",
+                    "resist_pierce",
+                    "resist_slash"
+                ],
+                "enhancement": [
+                    "advantage_strength",
+                    "advantage_endurance",
+                    "harden_surface",
+                    "increase_friction"
+                ],
+                "formation": [
+                    "stone_shell",
+                    "stone_wall",
+                    "binding_resin"
+                ],
+                "hazard": [
+                    "immobilized",
+                    "weakness_blunt",
+                    "prone"
+                ],
+                "damage": [
+                    "blunt"
+                ]
+            }
+        },
+        "incendiary": {
+            "ep": 2,
+            "minutes": 10,
+            "rule": "Harness heat, frost, lightning and concussive force.",
+            "results": {
+                "resistance": [
+                    "resist_heat",
+                    "resist_cold"
+                ],
+                "enhancement": [],
+                "formation": [
+                    "fire_wall",
+                    "ice_barrier",
+                    "smoke_screen"
+                ],
+                "hazard": [
+                    "burning",
+                    "blinding_flash",
+                    "frozen_feet"
+                ],
+                "damage": [
+                    "heat",
+                    "cold",
+                    "lightning",
+                    "concussion"
+                ]
+            }
+        },
+        "psychedelic": {
+            "ep": 1,
+            "minutes": 10,
+            "rule": "Project images or alter perception.",
+            "results": {
+                "resistance": [
+                    "immune_terror",
+                    "immune_distracted"
+                ],
+                "enhancement": [
+                    "advantage_focus",
+                    "advantage_will",
+                    "conceal_object"
+                ],
+                "formation": [
+                    "illusory_double",
+                    "false_wall"
+                ],
+                "hazard": [
+                    "blinded",
+                    "distracted",
+                    "terrified"
+                ],
+                "damage": [
+                    "psychic"
+                ]
+            }
+        },
+        "toxin": {
+            "ep": 2,
+            "minutes": 20,
+            "rule": "Affect vitality, immunity and decay.",
+            "results": {
+                "resistance": [
+                    "resist_poison",
+                    "immune_disease"
+                ],
+                "enhancement": [],
+                "formation": [],
+                "hazard": [
+                    "paralyzed",
+                    "blinded",
+                    "weakness_poison",
+                    "putrefaction"
+                ],
+                "damage": [
+                    "poison"
+                ]
+            }
+        }
+    },
+    "delivery": {
+        "draught": {
+            "ep": 3,
+            "minutes": 15,
+            "rule": "Onset after 10 min. Lasts until rest or day’s end. Mixing inflicts 3 minor fatigue, 1 if poison resistant."
+        },
+        "inhalant": {
+            "ep": 2,
+            "minutes": 30,
+            "rule": "Inhale for 60 s or release a 45 ft diameter cloud for 1 min. Lingers 10 s after leaving. Overlap distracts."
+        },
+        "oil": {
+            "ep": 1,
+            "minutes": 60,
+            "rule": "Coat a medium object or a 3 ft radius for 1 hour. Mixed oils cancel."
+        },
+        "grenade": {
+            "ep": 4,
+            "minutes": 10,
+            "rule": "Throw or crush for an immediate splash lasting 10 s."
+        }
+    },
+    "effect": {
+        "resistance": {
+            "ep": 2,
+            "minutes": 30,
+            "rule": "Resist damage or prevent a condition."
+        },
+        "enhancement": {
+            "ep": 1,
+            "minutes": 10,
+            "rule": "Improve an attribute or physical property."
+        },
+        "formation": {
+            "ep": 2,
+            "minutes": 30,
+            "rule": "Create a temporary phenomenon."
+        },
+        "hazard": {
+            "ep": 3,
+            "minutes": 30,
+            "rule": "Inflict a condition."
+        },
+        "damage": {
+            "ep": 3,
+            "minutes": 10,
+            "rule": "Endurance against the original Alchemy roll. Repeats only beyond 10 seconds."
+        }
+    },
+    "outcomes": {
+        "resist_blunt": {
+            "description": "Resist blunt damage by absorbing impacts.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "resist_pierce": {
+            "description": "Resist piercing damage with a hardened outer layer.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "resist_slash": {
+            "description": "Resist cuts from edged weapons.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "advantage_strength": {
+            "description": "Gain advantage on Strength checks.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "advantage_endurance": {
+            "description": "Gain advantage on Endurance checks.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "harden_surface": {
+            "description": "The coated surface resists blunt and piercing damage.",
+            "deliveries": [
+                "oil"
+            ]
+        },
+        "increase_friction": {
+            "description": "Creatures gripping the coated surface have advantage on Climbing checks.",
+            "deliveries": [
+                "oil"
+            ]
+        },
+        "stone_shell": {
+            "description": "Form a stone shell around the target. It blocks movement until the shell dissolves.",
+            "deliveries": [
+                "oil",
+                "grenade",
+                "draught"
+            ]
+        },
+        "stone_wall": {
+            "description": "Raise a stone barrier across the impact point. It blocks movement and sight.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "binding_resin": {
+            "description": "Bind touching objects together until the resin dissolves.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "immobilized": {
+            "description": "Bind the target in place, preventing movement.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "weakness_blunt": {
+            "description": "Make the target brittle and weak to blunt damage.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "prone": {
+            "description": "Make the surface slick. Creatures stepping on it fall prone.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "blunt": {
+            "description": "Inflict blunt damage as the mixture expands rapidly.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "resist_heat": {
+            "description": "Resist heat damage with a cooling layer.",
+            "deliveries": [
+                "draught",
+                "oil"
+            ]
+        },
+        "resist_cold": {
+            "description": "Resist cold damage with sustained warmth.",
+            "deliveries": [
+                "draught",
+                "oil"
+            ]
+        },
+        "fire_wall": {
+            "description": "Raise a line of flame that inflicts heat damage on contact.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "ice_barrier": {
+            "description": "Raise a solid barrier of ice that blocks movement and sight.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "smoke_screen": {
+            "description": "Fill the area with opaque smoke, blocking line of sight.",
+            "deliveries": [
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "burning": {
+            "description": "Set exposed targets on fire, inflicting the Burning condition.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "blinding_flash": {
+            "description": "Blind creatures caught in the flash.",
+            "deliveries": [
+                "grenade"
+            ]
+        },
+        "frozen_feet": {
+            "description": "Freeze feet to the ground, preventing movement.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "heat": {
+            "description": "Inflict heat damage by combustion.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "cold": {
+            "description": "Inflict cold damage by flash freezing.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        },
+        "lightning": {
+            "description": "Discharge a bolt that inflicts lightning damage.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "concussion": {
+            "description": "Inflict blunt damage with a pressure wave.",
+            "deliveries": [
+                "grenade"
+            ]
+        },
+        "immune_terror": {
+            "description": "Prevent the Terrified condition.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "immune_distracted": {
+            "description": "Prevent the Distracted condition.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "advantage_focus": {
+            "description": "Gain advantage on Focus checks.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "advantage_will": {
+            "description": "Gain advantage on Will checks.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "conceal_object": {
+            "description": "Make the coated object invisible until the oil wears off.",
+            "deliveries": [
+                "oil"
+            ]
+        },
+        "illusory_double": {
+            "description": "Project a visible double that mirrors the affected creature. It cannot act independently.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "false_wall": {
+            "description": "Project an opaque wall that conceals objects behind it but does not block movement.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "blinded": {
+            "description": "Suppress sight, inflicting the Blinded condition.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "distracted": {
+            "description": "Overwhelm the senses, inflicting the Distracted condition.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "terrified": {
+            "description": "Induce a nightmare that leaves the target terrified.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "psychic": {
+            "description": "Inflict psychic damage through sensory overload.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "resist_poison": {
+            "description": "Resist poison damage.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "immune_disease": {
+            "description": "Prevent new disease infections. Existing diseases are not cured.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "paralyzed": {
+            "description": "Paralyze the target, preventing voluntary movement.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "weakness_poison": {
+            "description": "Make the target weak to poison damage.",
+            "deliveries": [
+                "draught",
+                "grenade",
+                "inhalant"
+            ]
+        },
+        "putrefaction": {
+            "description": "Spoil exposed food, making it inedible.",
+            "deliveries": [
+                "grenade",
+                "oil"
+            ]
+        },
+        "poison": {
+            "description": "Inflict poison damage through exposure to the toxin.",
+            "deliveries": [
+                "draught",
+                "inhalant",
+                "oil",
+                "grenade"
+            ]
+        }
+    }
+},
+  "guardian_descriptions": {
+    "anchor": "Grapple a foe to knock them prone.",
+    "bastion": "Take the damage when an adjacent ally is hit.",
+    "crusher": "Deal blunt damage and push a foe back 15 ft on hit.",
+    "grasp": "Hold a foe until they escape or move out of range.",
+    "herald": "Speak through your guardian for one turn.",
+    "lantern": "Light the entire area for one turn.",
+    "mirror": "Reflect a hit on an adjacent ally back at the attacker.",
+    "ram": "Knock a weapon out of a foe’s hand on hit.",
+    "seeker": "Reveal all living creatures in range for one turn.",
+    "veil": "Hide an ally for one turn or until they attack.",
+    "warden": "Cancel one projectile hit against an ally.",
+    "watcher": "See through your guardian’s eyes for one turn."
+},
+  "skill_descriptions": {
+    "acrobatics": "Balance, tumble and land safely.",
+    "aim": "Hit a target with a ranged weapon.",
+    "climbing": "Traverse steep walls, cliffs and ropes.",
+    "dexterity": "Perform delicate manual tasks and sleight of hand.",
+    "fighting": "Land and counter melee attacks.",
+    "grappling": "Seize, pin or escape another creature.",
+    "perception": "Notice hidden threats, sounds and movement.",
+    "riding": "Guide a mount and stay seated in danger.",
+    "stealth": "Avoid detection by sight and sound.",
+    "swimming": "Stay afloat and navigate strong currents.",
+    "throwing": "Place thrown weapons and objects accurately.",
+    "animal_handling": "Train, calm and direct animal companions.",
+    "bravado": "Face terror or intimidate an opponent.",
+    "charisma": "Win trust and persuade through presence.",
+    "deception": "Bluff, mislead and conceal intent.",
+    "insight": "Read motives and notice deception.",
+    "negotiation": "Bargain and settle disputes.",
+    "performance": "Entertain or influence an audience.",
+    "academia": "Recall scholarship and interpret ancient learning.",
+    "knowledge_celestial": "Recall heavenly lore and divine traditions.",
+    "craft": "Make and refine goods in one discipline.",
+    "creature_study": "Identify creatures and recall their vulnerabilities.",
+    "disguise": "Alter appearance and impersonate others.",
+    "healing": "Diagnose illness and tend wounds.",
+    "investigation": "Find evidence and reconstruct what happened.",
+    "profession": "Apply the practical knowledge of a trade.",
+    "repair": "Restore damaged equipment and machinery.",
+    "sailing": "Pilot vessels through open water and storms.",
+    "survival": "Find food, shelter and tracks in the wilderness.",
+    "thaumetic_study": "Understand the principles and effects of a school."
+},
+  "guide": {
+    "Thaumetic Battery": "Absorb Source of your inborn aspect. The material disintegrates and you store its power within your body for later use.",
+    "Old Foe": "Against a new foe, a Wanderlust result of 21 minus rank or higher grants advantage on Fighting and Aim against them.",
+    "Honed Edge": "On a successful hit, a natural Fighting roll of 18 minus rank or higher causes bleeding.",
+    "Think Fast": "You treat all melee weapons as if they had the “thrown” tag.",
+    "Blade Master": "You can dual-wield all one- handed weapons.",
+    "Brute Force": "Whenever a minor wound inflicted by you would otherwise be negated by armor durability, the durability is consumed, as normal, but the minor wound is still applied.",
+    "Arcane Ward": "While wielding a shield, you have +10 to Will checks to resist the effects of Thaumaturgy.",
+    "Shield Bash": "When you use a shield as an improvised weapon, your attacks daze targets of your size class or smaller, on a successful damage roll.",
+    "Aegis": "Using a shield, you can deflect any attack or psalm, regardless of size, force, or other properties.",
+    "Juggernaut": "When more than ten feet away from a target, you can charge the enemy, as part of a melee attack, imposing disadvantage on your roll to hit, but knocking the enemy prone, if successful.",
+    "Fireproof": "Any attacks against you which consume a point of armor durability cannot inflict burn, chill, shock, or freeze.",
+    "Iron Soul": "When a piece of your armor is reduced to 0 durability, you still benefit from the Endurance bonus provided by it.",
+    "Fast Healing": "Whenever you are healed, you recover from an additional minor wound.",
+    "Defender": "Whenever a character within 5 feet of you is attacked, you can react to the attack as if it was targeted at you.",
+    "Stand Your Ground": "When being surrounded, you gain +1 to all reactions for every attack targeted against you.",
+    "Flanker": "You have advantage on damage rolls when your target is surrounded.",
+    "Tag In": "After successfully avoiding an attack, you can call on an ally within 5 feet to immediately attack in return, with advantage to Fighting or Aim.",
+    "Phalanx": "Any allies within 5 feet of you gain the effects of Stalwart Defense.",
+    "Cutpurse": "You have advantage on Dexterity rolls to pick locks and steal items off of a character's person.",
+    "Second Skin": "Over the course of two hours, you can use a set of tailor's tools to modify a piece of light armor to perfectly fit your body and cushion and muffle your movements, adding +1 to your Stealth rolls.",
+    "Vanish": "Your swiftness and mastery of misdirection allow you to vanish from plain sight.",
+    "Backstab": "Attacks from behind a creature inflict bleeding.",
+    "Brutalize": "You can perform an assassination so visceral that enemies who witness it must pass a Bravado check of 15 or become terrified.",
+    "Swift Death": "After performing an assassination, if the target dies, you can instantly move to and assassinate another target within 10 feet.",
+    "Reverse Engineering": "Using a set of alchemist's tools, you can analyze a 1 EP sample of venom or poison to discern its makeup and learn to recreate it.",
+    "Poisoned Weapons": "A draught can be applied to the surface of a weapon or ammunition to coat it for 10 minutes, applying the draught's effects to any creature injured by it.",
+    "Lethality": "In addition to their usual effects, harmful draughts inflict one minor wound of poison damage, every hour; prevent natural recovery from fatigue; and kill the affected party if they are incapacitated or lose consciousness.",
+    "Adhesive Paste": "Using 1 EP of reagents and a set of alchemist's tools, you can spend 10 minutes preparing a strong adhesive; enough to cover one square foot of surface area.",
+    "Booby Trapper": "You have advantage on Repair rolls to rig triggers for explosives, set tripwires, rig pulleys, tie knots, and set springs, and cannot critically fail when modifying or setting explosives.",
+    "Perfect Concealment": "Traps laid by you cannot be spotted.",
+    "Deft Hands": "When following a successful main-hand weapon attack, daggers do not suffer disadvantage on Fighting rolls to hit precision targets.",
+    "Parrying Dagger": "While dual-wielding, you gain advantage on Fighting rolls to parry melee attacks made against you.",
+    "Dancing Blades": "You can attack twice with any one-handed weapon wielded in your main hand.",
+    "Keen Eye": "Given a few minutes to examine it, you can identify the exact nature and function of any Thaumetic effect or device.",
+    "Polymath": "Given access to your Grimoire, you can use the value of your highest knowledge skill, other than Thaumetic Study, at a disadvantage, when making a check for any other knowledge skill.",
+    "Universal Theory": "If you achieve a total of 15 in any Thaumetic Study skill, you can apply your understanding of the basic principles of Thaumaturgy to write and utilize psalms from other schools as though you had a rank of 3 in their associated skills, regardless of their actual values.",
+    "Potion of Immunity": "When created by you, potions which normally grant the user resistance to a damage type instead grant total immunity.",
+    "Liquid Power": "Using three talents of the appropriate Source, you can imbue a potion with the power of a psalm, triggering its effects on whatever it is applied to.",
+    "Chimaera": "Using a transmutagenic potion, and two talents of Source from any creature, you can create a unique potion which permanently transforms any portion of the user's body into that of the creature from which the potion was derived.",
+    "Bottomless Bag": "Using three talents of Source, you can spend one hour converting any container into a vessel which absorbs any amount of Source placed into it.",
+    "Concentration": "When you recite a psalm which applies an effect of a given duration, such as a blessing, you can concentrate on that psalm to maintain its effect indefinitely.",
+    "Enchanted Bomb": "At any time, you can will an item you have enchanted to explode, inflicting your Will as damage once for each enchantment charge.",
+    "True Sight": "You always recognize Thaumetic effects and objects as such.",
+    "Delayed Trigger": "A sigil's activation can be delayed indefinitely, and triggered immediately, after the normal delay has passed.",
+    "Symbolic Projection": "Runes and sigils can be projected in midair.",
+    "Overstimulation": "Illusions you create optionally distract creatures, other than yourself, which can see them.",
+    "Illusory Walls": "Illusory objects and creatures conjured by you cannot be passed through at will.",
+    "Hypochondria": "Illusions of creatures conjured by you can inflict illusory wounds, which disappear when the illusion ends.",
+    "Iron Grip": "While Berserking, you can dual- wield two-handed weapons.",
+    "Unstoppable Force": "While Berserking, your attacks crash through shields, ignoring block reactions.",
+    "Decisive Blow": "While Berserking, you gain advantage on all damage rolls.",
+    "Scourge": "When using a whip, your attacks destroy an additional point of armor durability.",
+    "Crippling Strike": "If you attack a precision target, on a flying creature, and succeed on your damage roll, the creature falls out of the sky, crashing into the ground.",
+    "Master of Arms": "When you make an attack, with any weapon, you use the sum of both your Aim and Fighting skills for the check.",
+    "Steeled Determination": "While going Berserk, your muscles become as hard as bronze, preventing you from suffering mortal wounds, or losing limbs, and you cannot be incapacitated.",
+    "Relentless": "You do not gain fatigue after going Berserk, and do not lose consciousness.",
+    "Blood for Blood": "While Berserking, pain adds to rolls, rather than subtracting.",
+    "Pocket Explosives": "You can spend 30 minutes fashioning ten small, marble-sized bombs, using 1EP of reagents.",
+    "Hair of the Dog": "Using 1EP of a venom or poison harvested from a creature, you can spend 30 minutes preparing a draught which renders you immune to that toxin.",
+    "Iron Gut": "Rather than brewing a potion, you can eat the raw reagents required to create it, to gain its effects.",
+    "Release the Beast": "While going Berserk, you assume a bestial, or monstrous form.",
+    "Wild Regeneration": "When going Berserk, any wounds you have incurred are healed, as if by Thaumaturgy, and replaced with an equal amount of pain, in the form of fatigue.",
+    "Death Defy": "When you suffer a potentially fatal wound, rather than make a death save, you automatically survive and go Berserk.",
+    "Broadhead": "When you successfully damage a target with a ranged weapon attack, other than a thrown weapon, if the target has 3 or less pain tolerance remaining, its tolerance is nullified until the creature is fully healed.",
+    "Multi Shot": "You can fire multiple arrows at once, at the cost of -2 to all Aim rolls on that action per extra arrow.",
+    "Point Blank": "Attacks with ranged weapons from within five feet of the target are made with advantage on damage rolls.",
+    "Healing Poultice": "Using a bandage and a beneficial potion, of any kind, you can create a poultice which can be applied to an open wound, over the duration of a short rest, to completely heal it, regardless of severity.",
+    "Stimulant": "When a draught crafted by you takes effect, the user recovers from all fatigue, as if they had completed a short rest.",
+    "Secret Recipe": "When you brew a draught, in addition to any other effects, you can imbue it with the benefits of one of several abilities from the ranger class, provided you have learned it.",
+    "Dragoon": "You have advantage on melee damage rolls while mounted.",
+    "Harmony": "You can use your pets as platforms for sigil and rune psalms without them suffering any ill effects, allowing the sigil or rune to move with them.",
+    "Inseparable": "Over time, you can form a bond with an animal so close that your minds begin to become intertwined, allowing you to share your companion's thoughts and senses, and for the animal to utilize your psalms.",
+    "Beast Form": "Once per day, you can shapeshift into any beast from your chosen biome(s) for 1 hour.",
+    "Skinchanger": "You can use transmutation psalms to shape living flesh.",
+    "Spirit Beast": "If an animal that you have a close bond with dies, you can summon its spirit and bind it to your will as a spectral version of itself.",
+    "Camouflage": "While in your chosen biome, you can spend 10 minutes to use surrounding foliage and terrain to conceal or disguise yourself, in any location.",
+    "Internal Compass": "When in your chosen biome, you do not require a skill check to successfully navigate and cannot become lost, even by supernatural means.",
+    "Sixth Sense": "You automatically become aware of the presence of any creature that remains within 100 feet of you for more than 10 seconds.",
+    "Miraculous Recovery": "You can completely heal major wounds by spending one point of Favor.",
+    "Regeneration": "You can reattach severed limbs, via healing psalms, while the wound is fresh.",
+    "Lazarus": "Your healing psalms can revive the recently dead, with no negative effects, at the cost of all your remaining Favor, to a minimum of two Favor.",
+    "Touch the Soul": "Your weapon attacks ignore damage type resistances and immunities.",
+    "Retribution": "Once per day, on a critically successful reaction to an attack, an angel supernaturally smites your attacker, killing him instantly.",
+    "Smite": "By spending three points of Favor, you can call on an angel to kill a creature, outright.",
+    "Straight and Narrow": "By spending one point of Favor, you can request guidance towards a specific goal from the Most High, who will then instruct you, either until you reach your destination, or until the end of the day; whichever comes first.",
+    "Augury": "Using a simple test of random chance, such as casting lots, or flipping a coin, you can augur short, one-to-three word answers to simple questions from the Most High.",
+    "Edict of Fate": "Using the divine authority imparted to you by the Most High, you can spend two points of Favor to curse—or bless— a person, group, or place with a fate which will come to pass within the next three days.",
+    "Purity": "The Creator designates five things which you must avoid coming into contact with, such as the meat of a certain animal, dead bodies, or a particular bodily fluid, lest you become unclean for five days, even if ritually cleansed.",
+    "Not by Bread Alone": "By choosing to fast, you can gain one reusable, universal talent of Source for every instance of fatigue inflicted by lack of food or water.",
+    "House of God": "You can spend one day sanctifying a building for use as a temple.",
+    "Guarded by Fate": "You can spend one point of Favor to expunge one curse, status effect, or other negative effect—other than wounds or fatigue—from yourself, or another character.",
+    "Powerful Destiny": "When using Favor to succeed at an action, you additionally gain advantage on your next roll.",
+    "Divine Authority": "By spending two points of Favor, you can speak a one-word command to any demon, spirit, horror, non-sentient creature, or inanimate object, and have it obey.",
+    "Arm Bar": "Instead of counterattacking, you can choose to immediately grapple your target, without the need for a Grapple check.",
+    "Knock-Out Blow": "Instead of making a normal unarmed attack, you can choose to perform a Knock-Out Blow, gaining advantage on your damage roll for the attack and knocking the target prone, if successful.",
+    "Judo Hold": "You do not suffer disadvantage when attempting to immobilize, lift, pin, or throw a character, or put a character into a choke hold, when first grappling them.",
+    "Fleet-Footed": "You can run up to 100 feet up or along sheer surfaces, can land from falls of the same height without taking damage, and can cling in place to any solid surface.",
+    "Indefatigable": "Physical exertion and lack of sleep no longer inflict fatigue on you.",
+    "Fortitude": "Diseases, poisons, and venoms have no effect on you.",
+    "Elemental Ki": "You can channel your Ki into elemental energy, mimicking the effects of Thaumaturgy of the Elemental school.",
+    "Ki Barrier": "You can project your Ki into a barrier, allowing you to block as if you were equipped with a shield.",
+    "Entropic Surge": "You flood the weak points of a target with Ki, ripping a minor wound open into a major one, at the cost of suffering a minor fatigue.",
+    "I Brush my Teeth with Moonshine": "You suffer no ill effects from drunkenness.",
+    "Reckless Haste": "While drunk and wearing no armor, your running speed is double that of a normal humanoid, and you have advantage on all Speed rolls.",
+    "Bull-Headed": "While drunk, you ignore all bleed, daze, distracted, chill, and terrified status effects.",
+    "Energy Sense": "If a creature is within 30 feet of you, and within line of sight, you can sense its power, discerning relatively how strong, fast, and Thaumetically inclined it is, compared to yourself.",
+    "Influence Mind": "Using Ki, you can impose your will on others' minds, rolling your Will against their Intelligence to distract hostile targets, or command those who do not have their guard up.",
+    "Hollow Presence": "You can spend 1 minute entering a trance of such deep tranquility that you seem to fade away, becoming imperceptible to anyone who is not already aware of your presence.",
+    "Connections": "When entering a new town or city, you can make a Wanderlust check to determine whether you have any previously established points of contact in the location.",
+    "Diplomacy": "You can pass as a native of any nation, or culture, whose language you speak.",
+    "Body Language": "A lifetime on the road has taught you certain universal principles of communication.",
+    "Circle Parry": "When you make a counterattack, after being attacked with a melee weapon, you can instead choose to disarm the attacker, sweeping its weapon off to the side.",
+    "Redirection": "You do not suffer a penalty when using a whip at close range.",
+    "Adept Riposte": "When you counterattack with a sword or dagger, you can choose to attack precision targets.",
+    "Fast Learner": "After witnessing a psalm in use, you can immediately copy it, even if you have no ranks in the appropriate skill, but you suffer disadvantage on Intelligence checks to use any psalms learned in this way.",
+    "Arcane Trinkets": "Using three talents of Source, you can permanently affix a psalm of 2 Uri cost or less to a piece of gold or silver jewelry, allowing you to utilize it as a cantrip, even if you do not currently have it memorized, so long as the item is on your person.",
+    "Enchanted Legerdemain": "You can effect psalms of 2 Uri cost or less through quick gestures, rather than verbal recitation, hastening the process and allowing psalms to be used on reaction.",
+    "Hidden Messages": "You are familiar with codes and secret signals used in criminal cultures the world over.",
+    "Healthy Suspicion": "You have advantage on Insight and Perception checks to detect deception, traps, and incomplete truths.",
+    "Purple Snow": "You can use an unexpected spout of babble to distract a creature which you can communicate with, and allow you to escape detection by it, by passing a Deception check.",
+    "Sleepwalking": "When travelling by mount or vehicle, you and your party can eat, drink, and sleep without interrupting your travel.",
+    "Road Warrior": "As long as you have a road to follow, you do not need to make Navigation checks to find or maintain your course.",
+    "Careful Rationing": "You can spend one hour carefully rationing out up to 10 EP of food, water, alchemical reagents, bandages, and potions to effectively double the amount of uses for each.",
+    "Monuments of Power": "You can indefinitely sustain up to 5 conjuration psalms at once, without needing to maintain concentration.",
+    "Piercing Strikes": "Weapons conjured or blessed by you ignore damage resistance, and treat immunities as resistances.",
+    "Peerless Form": "Applicable weapons and armor conjured or blessed by you have the properties of steel equipment, and you can conjure equipment types limited to steel.",
+    "Heightened Channeling": "The time that you must focus before unleashing a psalm is significantly reduced, allowing psalms to be used on reaction.",
+    "Battery-Operated": "You can spend one talent of Source to maintain one duration-based psalm without the need for concentration.",
+    "Enchanted Strikes": "When reciting a psalm with the contact mechanism, you can combine the psalm with a melee attack, dealing the weapon's damage and inflicting the effects of the psalm in the same action.",
+    "Mutable Form": "You can transmute up to 20% of your body at a time into another material within the purview of your associated aspect.",
+    "Uri Propulsion": "While under the effects of any of your own psalms, you additionally gain the ability to fly.",
+    "Healthy Snack": "Source of the aspect you are associated with can be consumed to recover from one minor wound, or fatigue, per talent.",
+    "Instant Adaptation": "You can change your memorized psalms by spending three talents of Source.",
+    "Universality": "You can convert any Source into that of your associated aspect.",
+    "Dual Nature": "You can select one additional aspect, from the same school as your first, to utilize Thaumaturgy from.",
+    "Channel Power": "When you would spend Source to empower a psalm, you can instead spend 10 seconds per talent focusing power into the psalm, before unleashing it.",
+    "Energy Beam": "When using a psalm with the projectile mechanism, you can project the psalm as a continuous beam, which reapplies its effects every second.",
+    "Thaumetic Infusion": "While under the effects of one of your own psalms, your Speed and Strength become equal to your Will.",
+    "Stalwart Defense": "You cannot be assassinated, characters do not have advantage against you when surrounding you, and you are not caught off-guard after three reactions when surrounded.",
+    "Combat Training": "You gain 2 bonus points, in Fighting and Aim, at levels 1, 5, 10, and 15.",
+    "Strong Back": "You are accustomed to carrying heavy loads of equipment, giving you +3 to your encumbrance point limit.",
+    "Weapon Master": "You can draw, sheath, and switch between weapons without being caught off-guard.",
+    "Pommel Strike": "When counterattacking, you may choose to perform a pommel strike, which deals no damage, but dazes targets up to one size class larger than you.",
+    "Grounded": "You take no damage from the shock effect when blocking an attack with a shield.",
+    "Deflect": "On a natural roll of (18-X) or higher, when blocking an attack with a shield, you can immediately riposte, attacking with advantage on your Fighting or Aim check.",
+    "Conditioning": "Worn armor weighs half as many encumbrance points, rounded up.",
+    "Unbreakable": "Spend an hour with armorer’s tools to replace one point of armor durability with special durability that can stop even a major wound.",
+    "Fearless": "You do not flee when terrified.",
+    "Sturdy": "You gain X pain tolerance.",
+    "Taunt": "When a character attacks a target who is currently engaged with you, they gain advantage on their roll to hit and their damage roll.",
+    "Legionnaire": "You and your allies gain +X to Endurance, Fighting, and Aim while you are within 5 feet of them.",
+    "Assassinate": "When you perform a melee attack on an unaware target, your roll to hit and damage roll automatically succeed. If the attack would kill the target, you can choose to kill it silently.",
+    "Assassin's Art": "You gain 2 bonus points in Stealth and Dexterity at levels 1, 5, 10, and 15.",
+    "Light-Footed": "When making a Stealth check, a roll of 15 or higher allows you to move with complete silence. You cannot be detected by sound, regardless of any creature's Perception. You cannot move silently when making a Stealth check with disadvantage.",
+    "Fast Reflexes": "As masters of the art of stealth, assassins perceive others' attempts at it more readily than most. When a character attempts to attack you from stealth, you always notice it, at the last instant, allowing you to react with disadvantage.",
+    "Night Stalker": "You see normally under moonlight and in smoke and fog.",
+    "Must Have Been the Wind": "When making a Stealth check, you can cross through up to (10X) feet of a creature's line of sight without being seen, regardless of its Perception.",
+    "Smoke Bombs": "You can spend 20 minutes preparing two smoke bombs, using a set of alchemist's tools and 1 EP of reagents. These smoke bombs create clouds of smoke, 15 feet in radius, which dissipate after 20 seconds.",
+    "Ambush": "You emerge from hiding prepared to strike, gaining advantage on your next X Fighting rolls within 10 seconds, after revealing yourself to unaware enemies.",
+    "Fast-Release": "When creating a draught, you can choose to create a fast-acting concoction, which shows its effects immediately after being applied.",
+    "Antivenom": "Cure poison with alchemist’s tools and a Craft: Alchemy check of 20 at rank one.",
+    "Explosive Charge": "Using 1 EP of reagents and a set of alchemist's tools, you can spend 30 minutes creating a powerful explosive charge. These charges can be detonated by a fuse, a trigger, or by direct ignition, and weigh 2 EP apiece. Creatures within 10 feet must make an Endurance check against a damage value of 25.",
+    "Trap Awareness": "You add (X/3) of your Perception (rounded down) to your Speed rolls to avoid triggered traps.",
+    "Serrated Blades": "Major wounds inflicted by you cause severe bleeding.",
+    "Slippery": "When surrounded, you gain +X to your reaction rolls for every threat targeting you.",
+    "Grimoire": "Every magus possesses a special tome for recording his psalms, known as a Grimoire. As long as this Grimoire is held open in the hand, psalms can be recited directly from the tome, eliminating the need to memorize them. If you do not have access to your Grimoire, then you must rely on your memorized psalms. A Grimoire weighs 1 EP.",
+    "Streamlined Calculations": "When memorizing psalms, choose three psalms of 2 Uri cost or less to designate as cantrips.",
+    "Prodigy": "You gain 3 bonus points, in the Thaumetic Study skill of your choice, at levels 1, 5, 10, and 15.",
+    "Careful Study": "When you find a scroll, you can copy its contents into your Grimoire, allowing you to utilize the psalm contained in it, even if its Uri cost surpasses what your Thaumetic Study skill would ordinarily allow you to use. Psalms which exceed your skill level cannot have their properties modified or scaled in any way, even with the use of Source.",
+    "Linguist": "You understand three additional languages well enough to read them, but not well enough to speak them, except for very slowly, and with great difficulty. Additionally, you can decipher text written in any other Earthly language, given ample time.",
+    "Cheat Sheet": "So long as you have access to your Grimoire, you can consult your notes and formulae to use your Thaumaturgy more efficiently, extending the threshold before you suffer fatigue from Uri consumption by X points.",
+    "Alchemist's Art": "When applied to inanimate objects, the effects of transmutagenic potions you create are permanent.",
+    "Healing Potion": "In addition to any other effects, beneficial draughts created by you instantly heal up to X minor wounds, upon being consumed. If the user is suffering from both fatigue and physical wounds, fatigue is healed first.",
+    "Remote Trigger": "Psalms can be channeled remotely through items enchanted by you, consuming an enchantment charge.",
+    "Master Enchanter": "Enchantments imbue items with X additional charges.",
+    "Scribe": "Writing runes costs no Uri. Uri is instead consumed when the rune is triggered. Additionally, runes created by you can be dispelled at will.",
+    "Efficient Runes": "Runes can be triggered X additional times before disappearing. Uri is only consumed for the first use.",
+    "Terrifying Visage": "Bravado checks to resist terror caused by your illusions are made with disadvantage.",
+    "Flash Mob": "When you create an illusion, you can create X copies of that illusion, within 50 feet of the original, at no additional Uri cost.",
+    "Berserk": "For 30 minutes ignore pain and add Will to two chosen attributes (double Will if chosen). Afterwards fatigue can knock you out; using it again before resting causes a permanent wound.",
+    "Monster Hunter": "Berserkers are expert hunters of the supernatural and have an intricate understanding of their prey. You start with 10 bonus points in Creature Study: Demons, Dragon Kin, and Thaumar.",
+    "Tenacity": "You must fail a death save twice before dying.",
+    "Undaunted": "Berserkers regularly deal with the horrific and are not affected by terror, distraction, or other forms of confusion or panic.",
+    "Prepared Strike": "You ready your blade for a devastating strike, making your Fighting roll with disadvantage, but gaining advantage on your damage roll and reducing armor durability by an additional point. Requires a two-handed weapon.",
+    "Cleave": "Two-handed weapons can hit an additional target, in a single attack. While Berserking, two-handed weapons can hit X additional targets.",
+    "Will to Live": "When making a death save, you can use your Will, rather than your Endurance.",
+    "Quiet Resolve": "You can call on the force of your Will, even when not going Berserk, allowing you to add your Will value to any check. This can be done X times before requiring a short rest to recover your spirit.",
+    "Fast Metabolism": "When you consume a draught, the potion takes effect within 30 seconds.",
+    "Resilience": "You can consume X additional draughts at once, without suffering illness.",
+    "Whirlwind Howl": "Going Berserk unleashes an elemental explosion, with a radius of 30 feet, that inflicts damage based on your Will, as a psalm would. Upon acquiring this ability, choose which aspect the explosion is imbued with.",
+    "Searing Anger": "You can manifest Thaumaturgy through sheer force of will, gaining access to X psalms, of 4 Uri cost or less, as cantrips, while Berserking. These psalms can be used, regardless of your skills, and do not require an Intelligence check. These cantrips can only be changed when leveling up.",
+    "Multitasker": "You can throw daggers, javelins, and non-weapon items as if you were dual wielding them with any currently equipped weapon.",
+    "Go for the Eyes": "You have +X to damage rolls when attacking precision targets with ranged weapons.",
+    "Wildling": "Choose a wilderness pair and a beast from one habitat. Gain advantage on Climbing, Perception, Stealth, Creature Study, Insight, Academia and Survival checks related to that wilderness.",
+    "Explorer": "You gain 2 bonus points in Climbing, Swimming, Animal Handling, and Survival at levels 1, 5, 10, and 15.",
+    "Favorite Prey": "Choose one category of creature (ex. Beasts or Dragon Kin). You have +2 to Fighting, Aim, and damage rolls for attacks made against creatures of this category. This ability also applies to any category of creatures for which you have a Creature Study skill total of 10 or higher.",
+    "Animal Knowledge": "+6 Creature Study: Beasts.",
+    "Specialty Arrows": "You can spend 2 hours fashioning 5 piercing, serrated, or noisemaker arrowheads or rounds, using a set of fletcher's tools. Piercing heads ignore armor, serrated heads cause bleeding, and noisemaker heads fire silently, but create an attention-grabbing sound on impact.",
+    "Keen Sight": "Excellent eyesight is a necessity for a ranger and increases the range of your bow, thrown weapon, and firearm attacks by (10X) feet, and allows you to see normally in low-light conditions up to (10X) feet away.",
+    "Smelling Salts": "In addition to any other effects, when an inhalant created by you is completely inhaled by an unconscious creature, the user is revived and recovers from one instance of fatigue.",
+    "Forager": "When searching for materials, using the Survival skill, you find X additional EP per hour.",
+    "Wildspeech": "You can communicate with animals from your chosen biome(s).",
+    "Heightened Bond": "When a creature would attempt to control one of your animal companions, that companion may always attempt to resist the effect, with +(2X) to its Will.",
+    "Zoology": "You share a close connection to the nature Avatars of your homeland and may summon the spirits of beasts from your chosen biome(s), without having to make a Will check, or search for a target.",
+    "Nature Bond": "When memorizing psalms, choose X Nature psalms of 2 Uri cost or less to designate as cantrips.",
+    "Reconnaissance": "While in your chosen biome, you do not have disadvantage on Speed checks to run while remaining hidden, and cannot be tracked, except by supernatural means.",
+    "Wild Senses": "For 30 seconds detect creatures by sound or scent within 200 feet and ignore penalties for attacking unseen targets. Beyond 30 feet this does not pinpoint their position.",
+    "Anointed": "Advance a commandment to earn Favor. Spend 1 Favor to pray without memorization, Uri or an Intelligence check. Use your highest Thaumetic Study +3 for any school, even without ordinary magic.",
+    "Acolyte": "+3 Knowledge: Celestial at levels 1, 5, 10 and 15.",
+    "Divine Presence": "Spirits, horrors, demons, and the accursed must pass a Bravado check of 20, upon seeing you, or become terrified.",
+    "Lucky Star": "You always start with an additional point of Favor.",
+    "Blessed": "You can apply two blessings to a target at a time.",
+    "Anesthetic": "Healing psalms grant targets X pain tolerance for ten minutes after use.",
+    "Stigmata": "Wounds inflicted by you cannot be healed by Thaumaturgy.",
+    "Wrath of God": "Damage psalms recited as prayers deal X additional instances of damage.",
+    "Prophetic Visions": "When taking a short rest, you can spend a point of Favor to receive a prophetic dream, cryptically representing soon-to-pass events.",
+    "Foresight": "When reciting a divination psalm as a prayer, its spatial and temporal range is increased by a factor of X.",
+    "Ritual Cleansing": "You can spend one hour purifying yourself, and up to four others, in any natural body of water. Doing so removes any negative effects, other than fatigue, or physical damage, from those being purified.",
+    "Sacrifice": "A ritual livestock or game offering grants Source for the next prayer: one talent for a small creature, plus one per additional size class.",
+    "Pierce the Veil": "You always recognize demons, spirits, horrors, and the accursed, in any guise, and have advantage on Insight checks to read characters' motives and intentions.",
+    "Font of Divinity": "You can use Favor in place of Source of any aspect, at a ratio of one Favor to X talents.",
+    "Ki": "By focusing the energy of Ki, you can perform superhuman feats of martial prowess and physical and mental discipline. As a reaction, you can assume a defensive stance and shield yourself with Ki, preventing any amount of physical damage or status effects, and instead suffering a minor fatigue. You can also ignore the effects of pain on a roll, at the same cost.",
+    "Meditate": "You can enter a meditative trance, during which you recover from one instance of fatigue every 10 minutes.",
+    "Brass Knuckles": "Your unarmed attacks can damage armor, and you can parry weapon attacks while unarmed.",
+    "Mighty Leap": "Your jump height increases to 30 feet, and horizontal distance to 60 feet.",
+    "Misdirection": "When you would counterattack, you can instead choose to redirect your opponent's attack to another target.",
+    "Windfist": "After successfully landing an unarmed attack, you can immediately attack again, up to X times in a row. You must be unarmored, and both of your hands must be empty, in order to use this ability.",
+    "Metabolic Control": "By controlling your body's most basic functions, you can reduce your need for food and water to only one day's worth of rations a week, and hold your breath for up to four hours before beginning to drown.",
+    "Second Wind": "Once per day, you can focus your willpower to instantly recover from up to X instances of fatigue.",
+    "Spirit Wave": "You can manifest your Ki as a physical force, manipulating objects at a range of up to 50 feet. The most weight you can lift in this way is 10 pounds. By suffering a minor fatigue, you can instead create a forward blast of force, with a range of 20 feet, and a force equal to a Will roll, multiplied by 20, in pounds force.",
+    "Expanded Awareness": "Reaching out with your Ki, you sense your surroundings in every direction, out to (10X) feet.",
+    "Drunken Fist": "While drunk, you have a +1 bonus to Strength, Endurance, and Will.",
+    "Dull Pain": "You gain +X pain tolerance while drunk.",
+    "Enlightenment": "While meditating, you can project your psyche into the Astral Sphere, or into Pandemonium.",
+    "Imposing Rage": "Using your Ki, you can project a wave of intense malice, out to a radius of 50 feet, prompting a Bravado check of (5+5X) from any creature within range. Failing this check results in being terrified of you for the next hour. Using this ability inflicts a minor fatigue on the user.",
+    "Wanderlust": "Recall lore about any subject. Roll d20 plus half your level, rounded down. At 16–20 recall an anecdote; higher results reveal more detail.",
+    "Varied Experience": "You gain 2 bonus points, in 3 skills of your choice, at levels 1, 5, 10, and 15.",
+    "Well-Traveled": "You start with an additional language.",
+    "Self-Sufficient": "You do not suffer disadvantage from being untrained in a skill.",
+    "Seen it All Before": "When entering a new locale, you have a chance to be familiar with the area from your previous travels. If you pass a Wanderlust check, in any capacity, you know the layout of the area, including any significant landmarks, and do not need to make a check to navigate.",
+    "Cultural Immersion": "For each point invested in this ability, you learn to roughly speak a language which you have had contact with.",
+    "Nine Tails": "When you inflict a wound with a whip, a natural roll to hit of 15 or higher causes the attack to inflict bleeding on the target. Critical hits inflict severe bleeding.",
+    "Curio Collector": "When you encounter an enchanted item, or a Thaumetic artifice, you can make a Wanderlust check to determine whether you have prior knowledge of that item, or of a similar enchantment. If you succeed, you require no study or instruction in order to use the enchantment, and can do so immediately.",
+    "Armchair Polymath": "Pass a Wanderlust check to understand a psalm or Thaumetic effect and gain a bonus to its relevant Study skill.",
+    "Burglar": "You have advantage on Climbing checks to climb man-made structures.",
+    "Blending In": "You are adept at blending into crowds, and can disappear in plain sight. When you enter a large group of people, you can become hidden, even from a creature currently observing you, by passing a Disguise or Stealth check of (16-X).",
+    "Efficient Packer": "Spend 30 minutes packing up to ten items of 3 EP or less each. Halve their combined EP, rounding down. Unpacking takes ten minutes.",
+    "Swift Rider": "When riding an animal mount over long distances, you and your party cover X additional half-days' worth of travel each day.",
+    "Inborn Power": "Choose one aspect and memorize five distinct psalms of that aspect. Recite them without Intelligence checks. You can only change them when you level up.",
+    "Self-Same": "You are resistant to damage from psalms of the same aspect as the one you are associated with. If another source provides you with resistance to the same damage type, you become immune. Additionally, you have advantage on Will rolls to resist the effects of psalms of your same aspect.",
+    "Enchanted Form": "Being suffused with Uri renders your body like unto that of an immortal being, preventing aging and disease.",
+    "Soulbound Sword": "You can select one psalm, which either conjures or blesses an item of your choosing, to be used in addition to your memorized psalms. This psalm can be recited instantly and does not require concentration to maintain.",
+    "Supernatural Armor": "While affected by a cloak psalm, your skin acts as armor, with X points of durability. Once this armor is destroyed, it cannot be restored until you complete a short rest.",
+    "Multiphasic Casting": "When you recite a psalm with more than one mechanism, the Uri cost of the least expensive mechanism is ignored.",
+    "Reach": "Psalm components with scalable range or size optionally gain X increments of those properties, at no additional cost.",
+    "Inoculation": "While under the effects of any of your own psalms, you become immune to damage and effects from psalms of the aspect you are associated with.",
+    "Inner Power": "Upon completing a short rest, you naturally generate X talents of Source, of the aspect you are associated with, within your body.",
+    "Multifaceted": "When reciting a psalm with the damage effect, you can add a damage type from another aspect in the same school as the aspect of the psalm.",
+    "Expanded Mind": "You can memorize X additional psalms.",
+    "High-Impact": "When using a psalm with the projectile or contact mechanism, you can force targets of your size class, or smaller, back up to 10 feet.",
+    "Fuel Efficiency": "When you absorb a Source, you gain X additional talents per EP.",
+    "slayer": "Duel powerful foes",
+    "tower": "Block and riposte with a shield",
+    "mountain": "Reinforce armor and lighten its burden",
+    "bulwark": "Stand firm against pain and fear",
+    "commander": "Protect and empower nearby allies",
+    "ghost": "Evade sight in the open",
+    "wraith": "Ambush from smoke and cover",
+    "viper": "Brew fast poisons and antidotes",
+    "spider": "Set explosives and evade traps",
+    "falcon": "Bleed foes and react under pressure",
+    "scholar": "Read languages and conserve Uri",
+    "alchemist": "Craft lasting potions and healing draughts",
+    "enchanter": "Trigger and strengthen enchantments",
+    "iconograph": "Inscribe reusable runes",
+    "illusionist": "Multiply illusions and spread terror",
+    "destroyer": "Sweep crowds with heavy weapons",
+    "juggernaut": "Survive by force of will",
+    "preparation": "Enhance the effects of draughts",
+    "untamed": "Channel magic through rage",
+    "versatility": "Combine throwing and precision attacks",
+    "deadeye": "Extend range and craft ammunition",
+    "survivalist": "Gather supplies and revive allies",
+    "beastmaster": "Speak with and protect beasts",
+    "shaman": "Summon spirits and cast Nature cantrips",
+    "scout": "Track unseen foes and avoid pursuit",
+    "saint": "Heal and bless allies",
+    "executor": "Inflict wounds that resist magic",
+    "seer": "Divine the future through prayer",
+    "ritualist": "Purify allies and prepare offerings",
+    "chosen": "See hidden spirits and channel Favor",
+    "martial_artist": "Chain and redirect unarmed strikes",
+    "iron_body": "Endure deprivation and shed fatigue",
+    "surging_will": "Sense and move distant objects",
+    "brewmaster": "Gain strength and dull pain while drunk",
+    "third_eye": "Project your psyche and inspire terror",
+    "wanderer": "Recall places and learn languages",
+    "scoundrel": "Draw blood with a whip",
+    "magician": "Understand unfamiliar magic and relics",
+    "outlaw": "Scale walls and vanish into crowds",
+    "voyager": "Pack lightly and travel farther",
+    "conjurer": "Bind a weapon or conjure armor",
+    "savant": "Extend spells and combine mechanisms",
+    "avatar": "Resist your aspect and generate Source",
+    "evolution": "Broaden damage types or memory",
+    "cataclysm": "Push targets and extract more Source"
+},
+  "sizes": {
+    "human": "medium",
+    "pale_elf": "medium",
+    "high_elf": "medium",
+    "wood_elf": "medium",
+    "dwarf": "medium",
+    "golem": "medium",
+    "drakari": "medium",
+    "ankosu": "medium",
+    "atlantean": "medium",
+    "horuhai": "medium",
+    "sekhemi": "medium",
+    "orc": "medium",
+    "imago": "medium",
+    "sarophu": "medium",
+    "nymph": "medium",
+    "gorgon": "medium",
+    "maricora": "medium"
+  },
+  "presets": {
+    "identity": {"female": {}, "male": {}, "ungendered": {}},
+    "soulbound": {"sword": {}, "spear": {}, "dagger": {}, "staff": {}},
+    "specialized": {
+      "fall_arrest": {
+            "skill": "acrobatics",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "balance_gyroscope": {
+            "skill": "acrobatics",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "longshot_sight": {
+            "skill": "aim",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "moving_target_tracker": {
+            "skill": "aim",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "cliff_ascent": {
+            "skill": "climbing",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "grip_stabilizer": {
+            "skill": "climbing",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "fine_assembly": {
+            "skill": "dexterity",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "steady_hand": {
+            "skill": "dexterity",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "duel_protocol": {
+            "skill": "fighting",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "defensive_stance": {
+            "skill": "fighting",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "locking_grip": {
+            "skill": "grappling",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "escape_joint": {
+            "skill": "grappling",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "distant_lookout": {
+            "skill": "perception",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "low_light_sensor": {
+            "skill": "perception",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "cavalry_drive": {
+            "skill": "riding",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "saddle_balance": {
+            "skill": "riding",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "silent_approach": {
+            "skill": "stealth",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "shadow_mantle": {
+            "skill": "stealth",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "dive_propulsion": {
+            "skill": "swimming",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "current_compensator": {
+            "skill": "swimming",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "ballistic_arc": {
+            "skill": "throwing",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "wind_correction": {
+            "skill": "throwing",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "beast_training": {
+            "skill": "animal_handling",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "calming_call": {
+            "skill": "animal_handling",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "war_cry": {
+            "skill": "bravado",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "fear_suppressor": {
+            "skill": "bravado",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "diplomatic_envoy": {
+            "skill": "charisma",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "audience_reader": {
+            "skill": "charisma",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "false_testimony": {
+            "skill": "deception",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "voice_control": {
+            "skill": "deception",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "interrogator": {
+            "skill": "insight",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "intent_analysis": {
+            "skill": "insight",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "trade_broker": {
+            "skill": "negotiation",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "price_index": {
+            "skill": "negotiation",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "stage_virtuoso": {
+            "skill": "performance",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "rhythm_regulator": {
+            "skill": "performance",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "archive_retrieval": {
+            "skill": "academia",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "translation_matrix": {
+            "skill": "academia",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "temple_archivist": {
+            "skill": "knowledge_celestial",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "omen_reader": {
+            "skill": "knowledge_celestial",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "masterwork_forge": {
+            "skill": "craft",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "quality_control": {
+            "skill": "craft",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "weakness_scanner": {
+            "skill": "creature_study",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "field_classifier": {
+            "skill": "creature_study",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "face_mimic": {
+            "skill": "disguise",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "gait_emulator": {
+            "skill": "disguise",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "field_surgeon": {
+            "skill": "healing",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "triage_assistant": {
+            "skill": "healing",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "trace_analysis": {
+            "skill": "investigation",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "scene_reconstruction": {
+            "skill": "investigation",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "guild_specialist": {
+            "skill": "profession",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "process_audit": {
+            "skill": "profession",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "restoration_unit": {
+            "skill": "repair",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "fault_isolation": {
+            "skill": "repair",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "course_plotter": {
+            "skill": "sailing",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "storm_navigator": {
+            "skill": "sailing",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "trail_finder": {
+            "skill": "survival",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "foraging_scanner": {
+            "skill": "survival",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      },
+      "psalm_analyst": {
+            "skill": "thaumetic_study",
+            "trigger": "selected_skill_once_per_rest",
+            "action": "advantage"
+      },
+      "resonance_filter": {
+            "skill": "thaumetic_study",
+            "trigger": "selected_skill_once_per_encounter",
+            "action": "cancel_disadvantage"
+      }
+},
+    "ally": {
+      "medic": {
+            "trigger": "camp",
+            "action": "heal_minor_wound"
+      },
+      "merchant": {
+            "trigger": "market",
+            "action": "discount_10_percent"
+      },
+      "scout": {
+            "trigger": "enter_wilderness",
+            "action": "reveal_nearest_trail"
+      },
+      "smith": {
+            "trigger": "camp",
+            "action": "repair_one_armor_durability"
+      },
+      "scribe": {
+            "trigger": "library",
+            "action": "advantage_on_academia"
+      },
+      "sailor": {
+            "trigger": "aboard_ship",
+            "action": "advantage_on_sailing"
+      },
+      "ranger": {
+            "trigger": "track_beast",
+            "action": "advantage_on_survival"
+      },
+      "herbalist": {
+            "trigger": "camp",
+            "action": "gain_one_ep_reagents"
+      },
+      "envoy": {
+            "trigger": "negotiate_truce",
+            "action": "advantage_on_negotiation"
+      },
+      "sentinel": {
+            "trigger": "first_ambush",
+            "action": "advantage_on_perception"
+      }
+},
+    "insane": {"voices": {"trigger": "alone", "action": "perception_disadvantage"}, "paranoia": {"trigger": "stranger", "action": "charisma_disadvantage"}},
+    "missing_limb": {"left_arm": {"trigger": "equip", "action": "disable_left_hand"}, "right_arm": {"trigger": "equip", "action": "disable_right_hand"}, "left_leg": {"trigger": "walk", "action": "halve_speed"}, "right_leg": {"trigger": "walk", "action": "halve_speed"}},
+    "nemesis": {"rival": {"trigger": "city_entry", "action": "spawn_hostile_duelist_at_player_level"}, "hunter": {"trigger": "wilderness_entry", "action": "spawn_hostile_tracker_at_player_level"}},
+    "obsessed": {"relics": {"trigger": "relic_visible", "action": "approach_nearest_relic"}, "gold": {"trigger": "gold_visible", "action": "approach_nearest_gold"}},
+    "phobia": {"spiders": {"trigger": "spider_detected_within_15ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}, "water": {"trigger": "deep_water_detected_within_15ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}, "heights": {"trigger": "ledge_detected_within_5ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}},
+    "quirk": {"counting": {"trigger": "open_door", "action": "count_aloud"}, "whistling": {"trigger": "sunrise", "action": "whistle"}},
+    "vow": {"mercy": {"trigger": "kill_surrendered", "action": "major_wound"}, "honesty": {"trigger": "lie", "action": "major_wound"}, "poverty": {"trigger": "accept_payment", "action": "major_wound"}},
+    "commandments": {
+    "heal_sick": {
+        "trigger": "cure_disease",
+        "action": "gain_one_favor"
+    },
+    "slay_unholy": {
+        "trigger": "kill_undead",
+        "action": "gain_one_favor"
+    },
+    "protect_weak": {
+        "trigger": "intercept_civilian_hit",
+        "action": "gain_one_favor"
+    },
+    "show_mercy": {
+        "trigger": "spare_enemy",
+        "action": "gain_one_favor"
+    },
+    "liberate": {
+        "trigger": "free_captive",
+        "action": "gain_one_favor"
+    },
+    "cleanse": {
+        "trigger": "lift_curse",
+        "action": "gain_one_favor"
+    },
+    "feed_the_hungry": {
+        "trigger": "give_rations_to_starving_civilian",
+        "action": "gain_one_favor"
+    },
+    "shelter_refugees": {
+        "trigger": "escort_refugee_to_safe_settlement",
+        "action": "gain_one_favor"
+    },
+    "bury_the_dead": {
+        "trigger": "bury_an_unburied_corpse",
+        "action": "gain_one_favor"
+    },
+    "banish_demons": {
+        "trigger": "exorcise_possessed_creature",
+        "action": "gain_one_favor"
+    },
+    "break_the_siege": {
+        "trigger": "destroy_enemy_siege_engine",
+        "action": "gain_one_favor"
+    },
+    "resist_tyranny": {
+        "trigger": "liberate_occupied_settlement",
+        "action": "gain_one_favor"
+    },
+    "restore_the_temple": {
+        "trigger": "reconsecrate_desecrated_shrine",
+        "action": "gain_one_favor"
+    },
+    "recover_relics": {
+        "trigger": "return_stolen_relic_to_shrine",
+        "action": "gain_one_favor"
+    },
+    "redeem_debtors": {
+        "trigger": "pay_off_another_creatures_debt",
+        "action": "gain_one_favor"
+    },
+    "keep_the_peace": {
+        "trigger": "resolve_hostile_encounter_by_negotiation",
+        "action": "gain_one_favor"
+    }
+}
+  },
+  "profiles": {
+    "cinder_lion": {"kind": "summon", "size": "large", "power": 4, "ability": "heat_touch", "attributes": [5, 6, 2, 6, 5, 7], "quantity": 1},
+    "basalt_ox": {"kind": "summon", "size": "large", "power": 4, "ability": "guard", "attributes": [3, 7, 2, 2, 4, 8], "quantity": 1},
+    "tempest_falcon": {"kind": "summon", "size": "small", "power": 4, "ability": "strike", "attributes": [6, 3, 3, 7, 4, 2], "quantity": 1},
+    "tide_serpent": {"kind": "summon", "size": "medium", "power": 3, "ability": "grapple", "attributes": [4, 4, 3, 5, 4, 5], "quantity": 1},
+    "dawn_heron": {"kind": "summon", "size": "small", "power": 3, "ability": "reveal_living", "attributes": [5, 3, 5, 6, 5, 2], "quantity": 1},
+    "brass_cherub": {"kind": "summon", "size": "medium", "power": 4, "ability": "guard", "attributes": [5, 5, 6, 5, 7, 4], "quantity": 1},
+    "grave_hound": {"kind": "summon", "size": "medium", "power": 3, "ability": "drain_fatigue", "attributes": [5, 4, 2, 6, 4, 4], "quantity": 1},
+    "mourning_raven": {"kind": "summon", "size": "small", "power": 3, "ability": "reveal_living", "attributes": [4, 2, 4, 5, 4, 1], "quantity": 1},
+    "dread_moth": {"kind": "summon", "size": "small", "power": 3, "ability": "drain_fatigue", "attributes": [4, 3, 5, 6, 5, 1], "quantity": 1},
+    "nightmare_colossus": {"kind": "summon", "size": "huge", "power": 5, "ability": "strike", "attributes": [5, 7, 5, 3, 8, 10], "quantity": 1},
+    "echo_stag": {"kind": "summon", "size": "large", "power": 4, "ability": "guard", "attributes": [4, 5, 3, 7, 4, 6], "quantity": 1},
+    "spectral_hare": {"kind": "summon", "size": "tiny", "power": 2, "ability": "reveal_living", "attributes": [4, 2, 2, 4, 2, 1], "quantity": 1},
+    "cedar_avatar": {"kind": "summon", "size": "huge", "power": 5, "ability": "grapple", "attributes": [4, 9, 6, 2, 8, 9], "quantity": 1},
+    "anchor": {"kind": "guardian", "size": "medium", "power": 4, "ability": "knock_prone_on_hit", "attributes": [3, 3, 2, 4, 3, 5], "quantity": 1, "range_ft": 15, "target": "enemy", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "grappling", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "result": "target_prone"},
+    "herald": {"kind": "guardian", "size": "medium", "power": 4, "ability": "relay_voice", "attributes": [3, 3, 2, 2, 3, 2], "quantity": 1, "range_ft": 60, "target": "self", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "result": "speak_through_guardian", "duration": "one_turn"},
+    "lantern": {"kind": "guardian", "size": "medium", "power": 4, "ability": "illuminate_area", "attributes": [3, 3, 2, 3, 3, 3], "quantity": 1, "range_ft": 30, "target": "area", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": "all_in_range", "action_type": "action", "result": "bright_light_in_range", "duration": "one_turn"},
+    "veil": {"kind": "guardian", "size": "medium", "power": 4, "ability": "hide_ally", "attributes": [3, 3, 2, 5, 3, 4], "quantity": 1, "range_ft": 15, "target": "ally", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "result": "invisible_until_next_turn_or_attack", "duration": "one_turn"},
+    "ram": {"kind": "guardian", "size": "medium", "power": 4, "ability": "disarm_on_hit", "attributes": [3, 3, 2, 5, 3, 8], "quantity": 1, "range_ft": 5, "target": "enemy", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "fighting", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "result": "target_drops_wielded_weapon"},
+    "mirror": {"kind": "guardian", "size": "medium", "power": 4, "ability": "reflect_hit", "attributes": [3, 3, 2, 6, 3, 7], "quantity": 1, "range_ft": 5, "target": "adjacent_ally", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "reaction", "result": "attacker_takes_damage_instead", "trigger": "adjacent_ally_hit"},
+    "bastion": {"kind": "guardian", "size": "medium", "power": 4, "ability": "redirect_hit_to_guardian", "attributes": [3, 3, 2, 6, 3, 7], "quantity": 1, "range_ft": 5, "target": "adjacent_ally", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "reaction", "trigger": "adjacent_ally_hit", "result": "guardian_takes_damage"},
+    "crusher": {"kind": "guardian", "size": "medium", "power": 4, "ability": "push_15ft_on_hit", "attributes": [3, 3, 2, 5, 3, 8], "quantity": 1, "range_ft": 5, "target": "enemy", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "fighting", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "distance_ft": 15, "damage": "strength", "damage_type": "blunt"},
+    "grasp": {"kind": "guardian", "size": "medium", "power": 4, "ability": "grapple_until_escape", "attributes": [3, 3, 2, 4, 3, 5], "quantity": 1, "range_ft": 15, "target": "enemy", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "grappling", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "duration": "until_escape_or_out_of_range", "escape": "opposed_grappling"},
+    "warden": {"kind": "guardian", "size": "medium", "power": 4, "ability": "negate_one_projectile", "attributes": [3, 3, 2, 5, 3, 4], "quantity": 1, "range_ft": 15, "target": "ally", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "reaction", "trigger": "projectile_hit", "result": "cancel_hit"},
+    "seeker": {"kind": "guardian", "size": "medium", "power": 4, "ability": "reveal_living", "attributes": [3, 3, 2, 3, 3, 3], "quantity": 1, "range_ft": 30, "target": "area", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": "all_in_range", "action_type": "action", "duration": "one_turn"},
+    "watcher": {"kind": "guardian", "size": "medium", "power": 4, "ability": "share_vision", "attributes": [3, 3, 2, 2, 3, 2], "quantity": 1, "range_ft": 60, "target": "self", "activation": "at_will", "limit": "one_action_per_turn", "resolution": "automatic", "manifestation": "at_will", "max_targets": 1, "action_type": "action", "duration": "one_turn"},
+    "wolf": {"kind": "beast", "size": "medium", "power": 3, "ability": "track", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["forest", "grasslands", "mountains", "tundra"], "trained": true},
+    "hawk": {"kind": "beast", "size": "small", "power": 3, "ability": "scout", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["mountains", "desert", "grasslands", "forest"], "trained": true},
+    "otter": {"kind": "beast", "size": "small", "power": 3, "ability": "swim", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["marine", "coastal", "marsh", "swamp"], "trained": true},
+    "seal": {"kind": "beast", "size": "medium", "power": 3, "ability": "dive", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["marine", "coastal", "arctic", "tundra"], "trained": true},
+    "bat": {"kind": "beast", "size": "small", "power": 3, "ability": "echolocation", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["caves", "jungle", "forest"], "trained": true},
+    "lizard": {"kind": "beast", "size": "small", "power": 3, "ability": "climb", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["desert", "caves", "swamp", "marsh", "jungle"], "trained": true},
+    "fox": {"kind": "beast", "size": "small", "power": 3, "ability": "sneak", "attributes": [3, 3, 2, 5, 3, 3], "quantity": 1, "habitats": ["arctic", "tundra", "forest"], "trained": true},
+    "five_imago": {"kind": "cohort", "size": "medium", "power": 2, "ability": "obey_order", "attributes": [3, 3, 2, 3, 3, 2], "quantity": 5},
+    "twenty_five_insects": {"kind": "cohort", "size": "tiny", "power": 1, "ability": "obey_order", "attributes": [3, 3, 2, 3, 3, 2], "quantity": 25},
+    "mule": {"kind": "mount", "size": "large", "power": 3, "ability": "carry_saddlebags", "attributes": [3, 3, 2, 3, 3, 6], "quantity": 1, "price": 25, "capacity_ep": 30, "category": "natural_pack_animal"},
+    "pack_horse": {"kind": "mount", "size": "large", "power": 4, "ability": "carry_saddlebags", "attributes": [3, 3, 2, 5, 3, 5], "quantity": 1, "price": 40, "capacity_ep": 30, "category": "natural_pack_animal"},
+    "ember_wisp": {"kind": "summon", "size": "tiny", "power": 3, "ability": "heat_touch", "attributes": [3, 3, 2, 5, 3, 1], "quantity": 1},
+    "shade": {"kind": "summon", "size": "medium", "power": 4, "ability": "drain_fatigue", "attributes": [3, 3, 2, 4, 3, 2], "quantity": 1},
+    "sentinel": {"kind": "summon", "size": "large", "power": 5, "ability": "guard", "attributes": [3, 3, 2, 3, 3, 8], "quantity": 1}
+  },
+  "descriptors": {
+    "appearance": ["crimson", "golden", "pale", "iridescent", "azure", "amethyst", "verdant", "copper"],
+    "motion": ["spiraling", "cascading", "pulsing", "branching", "rising", "orbiting"],
+    "form": ["serpent", "lance", "blossom", "wave", "star", "halo", "wings", "spiral"],
+    "sound": ["whispering", "roaring", "chiming", "silent", "choir", "thunder", "bells", "reeds"],
+    "trail": ["sparks", "petals", "ashes", "runes", "droplets", "stars"]
+  },
+  "variants": {
+    "cinder_lion": {"kind": "summon", "aspects": ["fire"]},
+    "basalt_ox": {"kind": "summon", "aspects": ["earth"]},
+    "tempest_falcon": {"kind": "summon", "aspects": ["air"]},
+    "tide_serpent": {"kind": "summon", "aspects": ["water"]},
+    "dawn_heron": {"kind": "summon", "aspects": ["light", "great_divide"]},
+    "brass_cherub": {"kind": "summon", "aspects": ["great_divide"]},
+    "grave_hound": {"kind": "summon", "aspects": ["limbo", "necromancy"]},
+    "mourning_raven": {"kind": "summon", "aspects": ["limbo", "darkness"]},
+    "dread_moth": {"kind": "summon", "aspects": ["pandemonium"]},
+    "nightmare_colossus": {"kind": "summon", "aspects": ["pandemonium"]},
+    "echo_stag": {"kind": "summon", "aspects": ["life"]},
+    "spectral_hare": {"kind": "summon", "aspects": ["life"]},
+    "cedar_avatar": {"kind": "summon", "aspects": ["life"]},
+    "enter_pandemonium": {"kind": "projection", "aspects": ["pandemonium"], "sphere": "pandemonium"},
+    "radiance": {"kind": "damage", "aspects": ["light"], "damage_type": "light", "roll": "will", "target": "creature_or_object"},
+    "umbral_touch": {"kind": "damage", "aspects": ["darkness"], "damage_type": "dark", "roll": "will", "target": "creature_or_object"},
+    "soul_rend": {"kind": "damage", "aspects": ["necromancy"], "damage_type": "spectral", "roll": "will", "target": "creature_or_object"},
+    "stone_rampart": {"kind": "conjuration_illusion", "aspects": ["earth"], "size": "large", "template": "stone_rampart", "illusion": false, "action": "block"},
+    "ice_bridge": {"kind": "conjuration_illusion", "aspects": ["water"], "size": "large", "template": "ice_bridge", "illusion": false, "action": "support"},
+    "radiant_stair": {"kind": "conjuration_illusion", "aspects": ["light"], "size": "large", "template": "radiant_stair", "illusion": false, "action": "support"},
+    "shadow_screen": {"kind": "conjuration_illusion", "aspects": ["darkness"], "size": "large", "template": "shadow_screen", "illusion": false, "action": "obscure"},
+    "woven_roots": {"kind": "conjuration_illusion", "aspects": ["life"], "size": "large", "template": "woven_roots", "illusion": false, "action": "block"},
+    "force_platform": {"kind": "conjuration_illusion", "aspects": ["telekinesis"], "size": "large", "template": "force_platform", "illusion": false, "action": "support"},
+    "borrowed_time": {"kind": "blessing", "aspects": ["time"], "modifier": 1, "attribute": "speed", "stack_limit": 1, "target": "ally_or_item"},
+    "lighten_burden": {"kind": "blessing", "aspects": ["gravity"], "modifier": 1, "attribute": "strength", "stack_limit": 1, "target": "ally_or_item"},
+    "shared_thought": {"kind": "blessing", "aspects": ["telepathy"], "modifier": 1, "attribute": "intelligence", "stack_limit": 1, "target": "ally_or_item"},
+    "fortify_flesh": {"kind": "blessing", "aspects": ["flesh"], "modifier": 1, "attribute": "endurance", "stack_limit": 1, "target": "ally_or_item"},
+    "ward_the_mind": {"kind": "blessing", "aspects": ["dispelling"], "modifier": 1, "attribute": "will", "stack_limit": 1, "target": "ally_or_item"},
+    "slow_time": {"kind": "curse", "aspects": ["time"], "modifier": -1, "attribute": "speed", "stack_limit": 1, "target": "creature"},
+    "fever": {"kind": "curse", "aspects": ["disease"], "modifier": -1, "attribute": "endurance", "stack_limit": 1, "target": "creature"},
+    "weigh_down": {"kind": "curse", "aspects": ["gravity"], "modifier": -1, "attribute": "strength", "stack_limit": 1, "target": "creature"},
+    "fray_nerve": {"kind": "curse", "aspects": ["telepathy"], "modifier": -1, "attribute": "will", "stack_limit": 1, "target": "creature"},
+    "heat": {"kind": "damage", "aspects": ["fire", "light"], "roll": "will", "damage_type": "heat", "target": "creature_or_object"},
+    "blunt": {"kind": "damage", "aspects": ["earth", "air", "water", "telekinesis", "gravity"], "roll": "will", "damage_type": "blunt", "target": "creature_or_object"},
+    "electric": {"kind": "damage", "aspects": ["air"], "roll": "will", "damage_type": "electric", "target": "creature_or_object"},
+    "cold": {"kind": "damage", "aspects": ["water", "darkness"], "roll": "will", "damage_type": "cold", "target": "creature_or_object"},
+    "metaphysical": {"kind": "damage", "aspects": ["dispelling", "great_divide", "necromancy", "limbo", "pandemonium", "telepathy", "time", "space"], "roll": "will", "damage_type": "metaphysical", "target": "creature_or_object"},
+    "poison": {"kind": "damage", "aspects": ["disease", "flesh", "life"], "roll": "will", "damage_type": "poison", "target": "creature_or_object"},
+    "focus_boon": {"kind": "blessing", "aspects": ["*"], "modifier": 1, "attribute": "focus", "stack_limit": 1, "target": "ally_or_item"},
+    "speed_boon": {"kind": "blessing", "aspects": ["*"], "modifier": 1, "attribute": "speed", "stack_limit": 1, "target": "ally_or_item"},
+    "strength_boon": {"kind": "blessing", "aspects": ["*"], "modifier": 1, "attribute": "strength", "stack_limit": 1, "target": "ally_or_item"},
+    "focus_hex": {"kind": "curse", "aspects": ["*"], "modifier": -1, "attribute": "focus", "stack_limit": 1, "target": "creature"},
+    "speed_hex": {"kind": "curse", "aspects": ["*"], "modifier": -1, "attribute": "speed", "stack_limit": 1, "target": "creature"},
+    "strength_hex": {"kind": "curse", "aspects": ["*"], "modifier": -1, "attribute": "strength", "stack_limit": 1, "target": "creature"},
+    "lift_curse": {"kind": "cure", "aspects": ["dispelling", "light", "life"], "remove": "curse"},
+    "heal_wound": {"kind": "cure", "aspects": ["life", "flesh", "disease", "light"], "remove": "wound"},
+    "restore_fatigue": {"kind": "cure", "aspects": ["life", "flesh", "disease"], "remove": "fatigue"},
+    "cure_poison": {"kind": "cure", "aspects": ["life", "flesh", "disease"], "remove": "poison"},
+    "cure_disease": {"kind": "cure", "aspects": ["life", "flesh", "disease"], "remove": "disease"},
+    "siphon_fatigue": {"kind": "drain", "aspects": ["necromancy", "disease", "life", "flesh"], "resource": "fatigue", "amount": 1, "check": "opposed_will"},
+    "siphon_vitality": {"kind": "drain", "aspects": ["necromancy", "disease", "life", "flesh"], "resource": "vitality", "amount": 1, "check": "opposed_will"},
+    "locate_creature": {"kind": "divination", "aspects": ["time", "space", "telepathy", "light"], "query": "locate_creature"},
+    "locate_object": {"kind": "divination", "aspects": ["time", "space", "telepathy", "light"], "query": "locate_object"},
+    "read_past": {"kind": "divination", "aspects": ["time", "space", "telepathy", "light"], "query": "read_past"},
+    "detect_living": {"kind": "divination", "aspects": ["time", "space", "telepathy", "life"], "requires": "area_of_effect", "query": "detect_living"},
+    "striking_construct": {"kind": "evocation", "aspects": ["earth", "fire", "water", "air", "telekinesis"], "size": "large", "action": "strike", "roll": "will"},
+    "guarding_construct": {"kind": "evocation", "aspects": ["earth", "fire", "water", "air", "telekinesis"], "size": "large", "action": "block", "roll": "will"},
+    "enter_limbo": {"kind": "projection", "aspects": ["limbo"], "sphere": "limbo"},
+    "enter_great_divide": {"kind": "projection", "aspects": ["great_divide"], "sphere": "great_divide"},
+    "ember_wisp": {"kind": "summon", "aspects": ["fire"]},
+    "shade": {"kind": "summon", "aspects": ["limbo", "necromancy", "darkness"]},
+    "sentinel": {"kind": "summon", "aspects": ["great_divide", "light"]},
+    "push": {"kind": "displacement", "aspects": ["air", "gravity", "telekinesis", "space", "fire", "water"], "max_size_delta": 1, "direction": "push"},
+    "pull": {"kind": "displacement", "aspects": ["air", "gravity", "telekinesis", "space", "fire", "water"], "max_size_delta": 1, "direction": "pull"},
+    "blink": {"kind": "displacement", "aspects": ["space"], "requires": "sigil", "direction": "blink"},
+    "shroud_small": {"kind": "cloak", "aspects": ["*"], "size": "small", "covering": "aspect_energy", "action": "conceal", "check": "stealth_advantage"},
+    "barrier_small": {"kind": "cloak", "aspects": ["earth", "water", "air", "fire"], "size": "small", "covering": "aspect_energy", "action": "resist_matching_damage", "check": "none"},
+    "shroud_medium": {"kind": "cloak", "aspects": ["*"], "size": "medium", "covering": "aspect_energy", "action": "conceal", "check": "stealth_advantage"},
+    "barrier_medium": {"kind": "cloak", "aspects": ["earth", "water", "air", "fire"], "size": "medium", "covering": "aspect_energy", "action": "resist_matching_damage", "check": "none"},
+    "shroud_large": {"kind": "cloak", "aspects": ["*"], "size": "large", "covering": "aspect_energy", "action": "conceal", "check": "stealth_advantage"},
+    "barrier_large": {"kind": "cloak", "aspects": ["earth", "water", "air", "fire"], "size": "large", "covering": "aspect_energy", "action": "resist_matching_damage", "check": "none"},
+    "shroud_area": {"kind": "cloak", "aspects": ["*"], "size": "area", "requires": "area_of_effect", "covering": "aspect_energy", "action": "conceal", "check": "stealth_advantage", "shape": "surface"},
+    "barrier_area": {"kind": "cloak", "aspects": ["earth", "water", "air", "fire"], "size": "area", "requires": "area_of_effect", "covering": "aspect_energy", "action": "resist_matching_damage", "check": "none", "shape": "surface"},
+    "illusion_decoy_miniscule": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "miniscule", "template": "decoy", "illusion": true},
+    "move_object_miniscule": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "miniscule", "target": "object", "check": "will"},
+    "possess_living_miniscule": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "miniscule", "target": "living", "check": "opposed_will"},
+    "bind_spirit_miniscule": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "miniscule", "target": "spirit", "check": "will"},
+    "conjure_wall_miniscule": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "miniscule", "template": "wall", "illusion": false},
+    "mend_armor_miniscule": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "miniscule", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_miniscule": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "miniscule", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_miniscule": {"kind": "transmutation", "aspects": ["fire"], "size": "miniscule", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_miniscule": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "miniscule", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_tiny": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "tiny", "template": "decoy", "illusion": true},
+    "move_object_tiny": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "tiny", "target": "object", "check": "will"},
+    "possess_living_tiny": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "tiny", "target": "living", "check": "opposed_will"},
+    "bind_spirit_tiny": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "tiny", "target": "spirit", "check": "will"},
+    "conjure_wall_tiny": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "tiny", "template": "wall", "illusion": false},
+    "mend_armor_tiny": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "tiny", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_tiny": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "tiny", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_tiny": {"kind": "transmutation", "aspects": ["fire"], "size": "tiny", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_tiny": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "tiny", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_small": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "small", "template": "decoy", "illusion": true},
+    "move_object_small": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "small", "target": "object", "check": "will"},
+    "possess_living_small": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "small", "target": "living", "check": "opposed_will"},
+    "bind_spirit_small": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "small", "target": "spirit", "check": "will"},
+    "conjure_wall_small": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "small", "template": "wall", "illusion": false},
+    "mend_armor_small": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "small", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_small": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "small", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_small": {"kind": "transmutation", "aspects": ["fire"], "size": "small", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_small": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "small", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_medium": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "medium", "template": "decoy", "illusion": true},
+    "move_object_medium": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "medium", "target": "object", "check": "will"},
+    "possess_living_medium": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "medium", "target": "living", "check": "opposed_will"},
+    "bind_spirit_medium": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "medium", "target": "spirit", "check": "will"},
+    "conjure_wall_medium": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "medium", "template": "wall", "illusion": false},
+    "mend_armor_medium": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "medium", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_medium": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "medium", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_medium": {"kind": "transmutation", "aspects": ["fire"], "size": "medium", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_medium": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "medium", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_large": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "large", "template": "decoy", "illusion": true},
+    "move_object_large": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "large", "target": "object", "check": "will"},
+    "possess_living_large": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "large", "target": "living", "check": "opposed_will"},
+    "bind_spirit_large": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "large", "target": "spirit", "check": "will"},
+    "conjure_wall_large": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "large", "template": "wall", "illusion": false},
+    "mend_armor_large": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "large", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_large": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "large", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_large": {"kind": "transmutation", "aspects": ["fire"], "size": "large", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_large": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "large", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_huge": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "huge", "template": "decoy", "illusion": true},
+    "move_object_huge": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "huge", "target": "object", "check": "will"},
+    "possess_living_huge": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "huge", "target": "living", "check": "opposed_will"},
+    "bind_spirit_huge": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "huge", "target": "spirit", "check": "will"},
+    "conjure_wall_huge": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "huge", "template": "wall", "illusion": false},
+    "mend_armor_huge": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "huge", "operation": "repair", "material": "metal_armor"},
+    "stone_to_sand_huge": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "huge", "operation": "convert", "material": "stone", "result": "sand"},
+    "superheat_huge": {"kind": "transmutation", "aspects": ["fire"], "size": "huge", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10},
+    "reverse_flesh_change_huge": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "huge", "operation": "reverse_transmutation", "material": "flesh"},
+    "illusion_decoy_colossal": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "colossal", "template": "decoy", "illusion": true},
+    "move_object_colossal": {"kind": "control", "aspects": ["telekinesis", "gravity", "earth", "air", "water", "fire"], "size": "colossal", "target": "object", "check": "will"},
+    "possess_living_colossal": {"kind": "control", "aspects": ["telepathy", "life", "flesh"], "size": "colossal", "target": "living", "check": "opposed_will"},
+    "bind_spirit_colossal": {"kind": "control", "aspects": ["limbo", "great_divide", "necromancy"], "size": "colossal", "target": "spirit", "check": "will"},
+    "illusion_decoy_area": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "area", "requires": "area_of_effect", "template": "decoy", "illusion": true, "shape": "sphere"},
+    "burning_field": {"kind":"conjuration_illusion","aspects":["fire"],"size":"area","requires":"area_of_effect","template":"burning_field","illusion":false,"shape":"sphere","on_contact":"burning"},
+    "conjure_wall_area": {"kind": "conjuration_illusion", "aspects": ["earth", "water", "fire", "air"], "size": "area", "requires": "area_of_effect", "template": "wall", "illusion": false, "shape": "sphere"},
+    "mend_armor_area": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "area", "requires": "area_of_effect", "operation": "repair", "material": "metal_armor", "shape": "sphere"},
+    "stone_to_sand_area": {"kind": "transmutation", "aspects": ["earth"], "permanent": true, "size": "area", "requires": "area_of_effect", "operation": "convert", "material": "stone", "result": "sand", "shape": "sphere"},
+    "superheat_area": {"kind": "transmutation", "aspects": ["fire"], "size": "area", "requires": "area_of_effect", "operation": "superheat", "material": "inanimate", "wound": "minor", "repeat_seconds": 10, "shape": "sphere"},
+    "reverse_flesh_change_area": {"kind": "transmutation", "aspects": ["flesh", "dispelling"], "size": "area", "requires": "area_of_effect", "operation": "reverse_transmutation", "material": "flesh", "shape": "sphere"},
+    "conjure_sword": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "medium", "item": "sword", "template": "sword", "illusion": false},
+    "conjure_spear": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "medium", "item": "spear", "template": "spear", "illusion": false},
+    "conjure_dagger": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "small", "item": "dagger", "template": "dagger", "illusion": false},
+    "conjure_staff": {"kind": "conjuration_illusion", "aspects": ["*"], "size": "medium", "item": "staff", "template": "staff", "illusion": false}
+  }
+}

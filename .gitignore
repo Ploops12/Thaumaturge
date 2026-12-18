@@ -1,0 +1,58 @@
+# Out-of-tree CMake builds, local presets and tooling
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+/install/
+/_deps/
+/CMakeUserPresets.json
+/compile_commands.json
+/.cache/
+/.cache-clangd/
+/.vs/
+/.vscode/
+/.idea/
+
+# In-source CMake and CTest output
+/CMakeCache.txt
+/CMakeFiles/
+/CTestTestfile.cmake
+/Testing/
+/Makefile
+/build.ninja
+/.ninja_*
+/cmake_install.cmake
+/install_manifest*.txt
+/ThaumaturgeConfig*.cmake
+/rule-data-config-test/
+/data/fonts/
+/thaumaturge
+/thaumaturge_gui
+/thaumaturge_*_tests
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# Old local dependency archive, replaced by FetchContent
+/third_party/raylib-6.0.tar.gz
+
+# Character exports (keep data/*.json and shared build presets tracked)
+/*.json
+!/CMakePresets.json
+
+# Python tooling, editor backups and operating system files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.local
+*.swp
+*~
+.DS_Store
+Thumbs.db

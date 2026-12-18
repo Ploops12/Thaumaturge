@@ -1,0 +1,15 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if("@THAUMATURGE_JSON_TARGET@" STREQUAL "PkgConfig::JSONCPP")
+    find_dependency(PkgConfig)
+    pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp>=1.9.5)
+else()
+    find_dependency(jsoncpp 1.9.5 CONFIG)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/ThaumaturgeTargets.cmake")
+
+# Rule catalogs are data, not compile-time resources. Consumers must configure
+# the core with this directory before making any catalog-backed API call.
+set(Thaumaturge_DATA_DIR "@PACKAGE_CMAKE_INSTALL_DATADIR@/thaumaturge")

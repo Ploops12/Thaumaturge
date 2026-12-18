@@ -1,0 +1,21 @@
+{
+  "source": "Rules.pdf, pages 179-180",
+  "languages": [
+    {"id":"alish","name":"Alish","earthly":true,"written":true,"rule":"A blended human lingua franca widespread in the eastern hemisphere."},
+    {"id":"cathui","name":"Cathui","earthly":true,"written":false,"rule":"A western-hemisphere Wildlands pidgin with no written form."},
+    {"id":"chiona","name":"Chiona","earthly":true,"written":true,"rule":"An ancestral elven language with mutually intelligible Atlantean and elven dialects."},
+    {"id":"durundil","name":"Durundil","earthly":true,"written":true,"rule":"The terse, consonant-heavy native language of dwarves."},
+    {"id":"ehwaali","name":"Ehwaali","earthly":true,"written":true,"rule":"The Ankosu creole of neighboring human languages, including clicks, whistles, and glottal stops."},
+    {"id":"khesmul","name":"Khesmul","earthly":true,"written":true,"rule":"A formal language associated with Egyptian gods and nobility, including Horuhai and Sekhemi."},
+    {"id":"laurian","name":"Laurian","earthly":true,"written":true,"rule":"The maricora mother tongue, using long vowels and short clicks and chirps."},
+    {"id":"lazona","name":"Lazona","earthly":true,"written":true,"rule":"The native Imago and Sarophu tongue; outsiders require a dialect restricted to the human audible range."},
+    {"id":"orani","name":"Orani","earthly":true,"written":true,"rule":"A song-like orc language in which pitch conveys meaning."},
+    {"id":"sytherian","name":"Sytherian","earthly":true,"written":true,"rule":"The combinatorial tongue of the gorgons of the Serpent Kingdoms."},
+    {"id":"adamic","name":"Adamic","earthly":true,"written":true,"rule":"The forgotten human mother tongue spoken before the Flood; surviving records and speakers are exceedingly rare."},
+    {"id":"enochian","name":"Enochian","earthly":false,"written":false,"speakable":false,"rule":"A supernatural angelic language with no physical sound; its words manifest to mortals in their native language, and it is not useful for mortal-to-mortal communication."},
+    {"id":"emegir","name":"Emegir","earthly":true,"written":true,"rule":"An example of an additional earthly language, spoken in Kengir."},
+    {"id":"common_egyptian","name":"Common Egyptian","earthly":true,"written":true,"rule":"The common language of Egyptian society."},
+    {"id":"abephon","name":"Abephon","earthly":true,"written":true,"rule":"A language used by several Aegean cultures."},
+    {"id":"scythian","name":"Scythian","earthly":true,"written":true,"rule":"A language of the steppes east of the Sylphwood."}
+  ]
+}

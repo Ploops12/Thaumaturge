@@ -1,0 +1,32 @@
+{
+  "source": "Rules.pdf, pages 166-169",
+  "starting_price_resources": 20,
+  "starting_encumbrance_ep": 1,
+  "potions": [
+    {"id":"cloud_of_fire","name":"Cloud of Fire","delivery":"released inhalant","effect":"Creates a persistent cloud of fire that burns anything entering or inhaling it."},
+    {"id":"draught_of_comprehension","name":"Draught of Comprehension","delivery":"consumed","effect":"A creature capable of comprehending language understands all languages, spoken and written, while affected."},
+    {"id":"draught_of_contortion","name":"Draught of Contortion","delivery":"consumed","effect":"The user's joints invert. The user falls prone, has disadvantage on Focus, Endurance, Strength, and Speed rolls, and is off-guard for one hour; after standing becomes possible, the disadvantages persist."},
+    {"id":"draught_of_psychic_sight","name":"Draught of Psychic Sight","delivery":"consumed","effect":"The user sees thoughts and motor impulses of living organic creatures within 100 feet as lights in their brains and muscles, including creatures invisible or behind obstacles."},
+    {"id":"elixir_of_love","name":"Elixir of Love","delivery":"consumed","effect":"The next time the affected creature sees a member of the species and sex to which it is normally attracted, it becomes deeply infatuated for the potion's duration."},
+    {"id":"elixir_of_restoration","name":"Elixir of Restoration","delivery":"consumed","effect":"The user recovers from all fatigue and up to three physical wounds."},
+    {"id":"elixir_of_the_third_eye","name":"Elixir of the Third Eye","delivery":"consumed","effect":"The affected creature can see into Pandemonium; creatures there can see it and communicate with it as if in the same physical space."},
+    {"id":"flask_of_combustion","name":"Flask of Combustion","delivery":"thrown, struck, or sprayed","effect":"When thrown or struck, explodes for 15 damage to creatures within 5 feet and burns creatures within 15 feet. Alternatively, spraying creates a 10-foot plume lasting five seconds that burns anything it strikes."},
+    {"id":"flesh_melter","name":"Flesh Melter","delivery":"consumed","effect":"Inflicts one minor corrosive wound every five minutes and one major corrosive wound every 30 minutes. Major wounds remain permanent when healed; suffering three major wounds without healing kills the victim."},
+    {"id":"frenzy_gas","name":"Frenzy Gas","delivery":"inhaled","effect":"An affected creature uncontrollably attacks the nearest target until the effect ends."},
+    {"id":"illusory_hole","name":"Illusory Hole","delivery":"poured on a surface","effect":"Creates the illusion of a bottomless hole or endless tunnel on the surface."},
+    {"id":"instant_ice","name":"Instant Ice","delivery":"applied or thrown","effect":"Coats a surface in slippery ice for one hour; moving across it requires Acrobatics 10 or the creature falls. If thrown at a creature, encases it: a medium-or-smaller target needs Strength 20 or two minutes to escape; a larger target needs Strength 15 or 30 seconds to chip free."},
+    {"id":"oil_of_adhesion","name":"Oil of Adhesion","delivery":"poured on a surface","effect":"Creates an extremely sticky surface. A creature or object ensnared must pass Strength 20 or spend one minute gradually prying free."},
+    {"id":"oil_of_burrowing","name":"Oil of Burrowing","delivery":"applied or splashed","effect":"Dissolves up to 64 cubic feet of material. A creature splashed must pass Endurance against 20 damage, with the check repeating every five seconds for 30 seconds or until the oil is removed. The effect then ends; armor coated by the oil is destroyed."},
+    {"id":"oil_of_hardening","name":"Oil of Hardening","delivery":"applied to surface, skin, melee weapon, or armor","effect":"Increases surface hardness; grants a creature advantage on Endurance checks; grants blunt- or edged-damage melee weapons advantage on damage rolls; or increases armor durability by one."},
+    {"id":"oil_of_slickness","name":"Oil of Slickness","delivery":"applied to a surface or creature","effect":"Negates nearly all friction on a coated surface; a creature crossing it must pass Acrobatics 25 or fall prone and slide. A coated creature has advantage to escape grapples and disadvantage to hold another creature."},
+    {"id":"philter_of_fixation","name":"Philter of Fixation","delivery":"consumed","effect":"Makes a creature immune to Thaumetic and alchemical effects that would unnaturally alter its shape, size, or composition."},
+    {"id":"philter_of_telepathy","name":"Philter of Telepathy","delivery":"consumed","effect":"Involuntarily perceives surface thoughts within 100 feet. If more than three sentient creatures are in range, Focus 15 is required to concentrate on one creature; this check may be attempted once every 10 minutes."},
+    {"id":"poison_of_ignition","name":"Poison of Ignition","delivery":"consumed","effect":"The affected creature spontaneously burns for the effect's duration. Extinguishing the flames does not prevent reignition unless the skin is insulated from air, such as by submersion."},
+    {"id":"poison_of_petrification","name":"Poison of Petrification","delivery":"consumed","effect":"Transmutes the affected creature's flesh into inanimate stone for the effect's duration."},
+    {"id":"potion_of_transformation","name":"Potion of Transformation","delivery":"consumed","effect":"Transforms the user into a specified animal for ten minutes."},
+    {"id":"potion_of_water_breathing","name":"Potion of Water Breathing","delivery":"consumed","effect":"Grants the ability to breathe underwater, taking effect one minute after consumption."},
+    {"id":"sunspark_grenade","name":"Sunspark Grenade","delivery":"thrown or struck","effect":"Explodes in a bright flash, blinding creatures within 50 feet that have line of sight for 10 seconds."},
+    {"id":"sewer_gas","name":"Sewer Gas","delivery":"released inhalant","effect":"Transmutes air into a mixture of various noxious gases. Inhaling creatures must make Endurance against 15 damage; the check repeats every five seconds while they remain under the gas."},
+    {"id":"tonic_of_density","name":"Tonic of Density","delivery":"consumed","effect":"Shrinks the user one size class while retaining original mass and weight. Damage, Bravado, and Grappling use original size; Perception, Fighting, and Aim use the new size."}
+  ]
+}

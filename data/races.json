@@ -1,0 +1,909 @@
+{
+  "source": "Rules.pdf, pages 14-53",
+  "attributes_order": [
+    "focus",
+    "endurance",
+    "intelligence",
+    "speed",
+    "will",
+    "strength"
+  ],
+  "races": [
+    {
+      "id": "human",
+      "name": "Human",
+      "source_page": 16,
+      "racial_features": [
+        {
+          "id": "determination",
+          "name": "Determination",
+          "rule": "Once per attribute check, may take minor fatigue to gain advantage on that check."
+        },
+        {
+          "id": "blood_of_the_nephilim",
+          "name": "Blood of the Nephilim",
+          "rule": "May spend one additional Uri before suffering fatigue."
+        }
+      ],
+      "attributes": [
+        3,
+        3,
+        3,
+        3,
+        5,
+        3
+      ],
+      "languages": {
+        "known": [],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Language",
+            "options": [
+              "Alish",
+              "Cathui",
+              "Chiona",
+              "Ehwaali",
+              "Laurian",
+              "Durundil",
+              "Orani",
+              "Khesmul",
+              "Lazona",
+              "Abephon",
+              "Sytherian",
+              "Adamic",
+              "Emegir",
+              "Common Egyptian",
+              "Scythian"
+            ],
+            "count": 3
+          }
+        ]
+      },
+      "special_rules": {
+        "uri_threshold_modifier": 1
+      }
+    },
+    {
+      "id": "pale_elf",
+      "name": "Pale Elf",
+      "source_page": 19,
+      "racial_features": [
+        {
+          "id": "thick_carapace",
+          "name": "Thick Carapace",
+          "rule": "Has 2 pain tolerance."
+        },
+        {
+          "id": "immortal_body",
+          "name": "Immortal Body",
+          "rule": "Recovers major wounds after a short rest and minor wounds after five damage-free minutes."
+        },
+        {
+          "id": "severed_connection",
+          "name": "Severed Connection",
+          "rule": "Cannot recite psalms or spend Uri."
+        },
+        {
+          "id": "photosynthetic",
+          "name": "Photosynthetic",
+          "rule": "In sunlight, removes one fatigue each hour; away from sunlight, gains one fatigue each hour. After two hours away, Immortal Body stops; after six hours, falls unconscious. Thirty minutes of sunlight restores consciousness; fatigue then recovers every 20 minutes for two hours."
+        }
+      ],
+      "attributes": [
+        3,
+        5,
+        2,
+        4,
+        1,
+        5
+      ],
+      "languages": {
+        "known": [
+          "Alish",
+          "Chiona"
+        ],
+        "understood": [],
+        "choices": []
+      },
+      "special_rules": {
+        "no_uri": true,
+        "pain_tolerance": 2
+      }
+    },
+    {
+      "id": "high_elf",
+      "name": "High Elf",
+      "source_page": 21,
+      "racial_features": [
+        {
+          "id": "untethered",
+          "name": "Untethered",
+          "rule": "Vulnerable to consumption by creatures that absorb Uri and similar metaphysical forces."
+        },
+        {
+          "id": "metaphysical",
+          "name": "Metaphysical",
+          "rule": "A projection psalm moves the elf to another sphere until another projection returns them; outside the physical sphere, Ethereal Form and Untethered are lost and their former Pale Elf appearance returns."
+        },
+        {
+          "id": "ethereal_form",
+          "name": "Ethereal Form",
+          "rule": "Has no physical body, cannot directly affect the physical world or target others with contact psalms, and is immune to physical damage."
+        },
+        {
+          "id": "thaumetic_mastery",
+          "name": "Thaumetic Mastery",
+          "rule": "May spend 2 additional Uri before fatigue and receives 10 bonus Thaumetic Study ranks in a chosen specialization."
+        }
+      ],
+      "attributes": [
+        4,
+        1,
+        9,
+        5,
+        2,
+        1
+      ],
+      "languages": {
+        "known": [
+          "Chiona"
+        ],
+        "understood": [],
+        "choices": []
+      },
+      "skill_bonuses": [
+        {
+          "skill": "thaumetic_study",
+          "specialization": "choose",
+          "points": 10
+        }
+      ],
+      "special_rules": {
+        "uri_threshold_modifier": 2
+      }
+    },
+    {
+      "id": "wood_elf",
+      "name": "Wood Elf",
+      "source_page": 24,
+      "racial_features": [
+        {
+          "id": "animal_bond",
+          "name": "Animal Bond",
+          "rule": "Starts with a chosen animal companion and can communicate with that animal species."
+        },
+        {
+          "id": "stewards_of_nature",
+          "name": "Stewards of Nature",
+          "rule": "Receives 3 bonus Thaumetic Study: Nature ranks, may summon beast spirits, and can memorize/recite nature psalms without literacy."
+        },
+        {
+          "id": "sylvan",
+          "name": "Sylvan",
+          "rule": "Receives 2 bonus Survival ranks and 5 bonus Creature Study: Beasts ranks."
+        }
+      ],
+      "attributes": [
+        4,
+        2,
+        4,
+        3,
+        3,
+        2
+      ],
+      "skill_bonuses": [
+        {
+          "skill": "thaumetic_study",
+          "specialization": "nature",
+          "points": 3
+        },
+        {
+          "skill": "survival",
+          "points": 2
+        },
+        {
+          "skill": "creature_study",
+          "specialization": "beasts",
+          "points": 5
+        }
+      ],
+      "languages": {
+        "known": [
+          "Chiona"
+        ],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Common language",
+            "options": [
+              "Alish",
+              "Cathui"
+            ],
+            "count": 1
+          },
+          {
+            "label": "Additional mortal language",
+            "options": [
+              "Alish",
+              "Cathui",
+              "Chiona",
+              "Ehwaali",
+              "Laurian",
+              "Durundil",
+              "Orani",
+              "Khesmul",
+              "Lazona",
+              "Abephon",
+              "Sytherian",
+              "Adamic",
+              "Emegir",
+              "Common Egyptian",
+              "Scythian"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "source_page": 26,
+      "racial_features": [
+        {
+          "id": "infra_vision",
+          "name": "Infra Vision",
+          "rule": "Sees heat-producing creatures and objects as infrared shimmers even in total darkness, and perceives silhouettes of living creatures and heat sources regardless of light level or visibility. Darkness penalties still apply to seeing or attacking inanimate objects, nonliving creatures, and cold-blooded creatures, but not to detecting or attacking heat-producing targets."
+        },
+        {
+          "id": "stone_skin",
+          "name": "Stone Skin",
+          "rule": "Has 1 pain tolerance."
+        },
+        {
+          "id": "fire_and_steel",
+          "name": "Fire and Steel",
+          "rule": "You can inspect Dwarven technology. Acquire it during play, not with starting resources."
+        },
+        {
+          "id": "mortal_blood",
+          "name": "Mortal Blood",
+          "rule": "Uri threshold before fatigue is reduced by 1."
+        }
+      ],
+      "attributes": [
+        3,
+        4,
+        3,
+        1,
+        6,
+        4
+      ],
+      "languages": {
+        "known": [
+          "Durundil",
+          "Alish"
+        ],
+        "understood": [],
+        "choices": []
+      },
+      "special_rules": {
+        "uri_threshold_modifier": -1,
+        "pain_tolerance": 1
+      }
+    },
+    {
+      "id": "golem",
+      "name": "Golem",
+      "source_page": 28,
+      "racial_features": [
+        {
+          "id": "imperfect_ritual",
+          "name": "Imperfect Ritual",
+          "rule": "The mind-rune has limited capacity; mortals transformed into golems often experience extensive, permanent amnesia. Starts with -3 in every Knowledge skill."
+        },
+        {
+          "id": "stone_body",
+          "name": "Stone Body",
+          "rule": "Immune to burning, bleeding, severe bleeding, shock, daze, and paralysis; does not breathe; resists edged damage. Does not heal naturally and is unaffected by Healing skill or healing psalms. Repairs require a relevant Craft skill, transmutation of its constituent material, or Repair, plus requisite materials."
+        },
+        {
+          "id": "spellbound",
+          "name": "Spellbound",
+          "rule": "A forehead glyph binds the golem’s life force: while intact, the golem cannot be killed; if destroyed, it dies instantly. Golems do not make death saves and cannot bleed out; a major wound that destroys the glyph kills the golem."
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy",
+          "rule": "Weighs as much as a large creature. Makes Endurance, Grappling, and Bravado checks as large, but Fighting, Aim, and Perception checks as medium."
+        }
+      ],
+      "attributes": [
+        2,
+        9,
+        1,
+        1,
+        1,
+        5
+      ],
+      "literate": false,
+      "languages": {
+        "known": [],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Language",
+            "options": [
+              "Alish",
+              "Cathui",
+              "Chiona",
+              "Ehwaali",
+              "Laurian",
+              "Durundil",
+              "Orani",
+              "Khesmul",
+              "Lazona",
+              "Abephon",
+              "Sytherian",
+              "Adamic",
+              "Emegir",
+              "Common Egyptian",
+              "Scythian"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "drakari",
+      "name": "Drakari",
+      "source_page": 30,
+      "racial_features": [
+        {
+          "id": "pariah",
+          "name": "Pariah",
+          "rule": "Has disadvantage on Charisma interactions with other races and is frequently accosted."
+        },
+        {
+          "id": "heartfire",
+          "name": "Heartfire",
+          "rule": "Manifest and control your inherited element without psalms or Uri. Power equivalent to 2 Uri is free. Every 2 points above that costs 1 minor fatigue. Maintain one effect at a time indefinitely."
+        },
+        {
+          "id": "dragon_bones",
+          "name": "Dragon Bones",
+          "rule": "The first major wound suffered affects the Drakari as a minor wound instead."
+        },
+        {
+          "id": "extinguished",
+          "name": "Extinguished",
+          "rule": "Drain psalms and similar effects can steal your Heartfire. Metaphysical damage can destroy it. Without it, you lose Heartfire and Dragon Bones, suffer -5 Endurance and -5 Strength, and die in 5 days."
+        }
+      ],
+      "attributes": [
+        3,
+        6,
+        2,
+        3,
+        3,
+        7
+      ],
+      "languages": {
+        "known": [],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Language",
+            "options": [
+              "Alish",
+              "Cathui"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ankosu",
+      "name": "Ankosu",
+      "source_page": 32,
+      "racial_features": [
+        {
+          "id": "repressed",
+          "name": "Repressed",
+          "rule": "Has disadvantage on social skill checks with people of the opposite sex."
+        },
+        {
+          "id": "scavengers",
+          "name": "Scavengers",
+          "rule": "Has advantage on Repair rolls to create equipment from available materials."
+        },
+        {
+          "id": "nocturnal",
+          "name": "Nocturnal",
+          "rule": "Sees normally except in complete darkness and needs only two hours of sleep per day."
+        },
+        {
+          "id": "crushing_jaws",
+          "name": "Crushing Jaws",
+          "rule": "When grappling a creature, may bite for Strength+7 edged damage that ignores and crushes armor, destroying two points of durability and dealing damage directly to the flesh underneath."
+        }
+      ],
+      "attributes": [
+        5,
+        2,
+        2,
+        5,
+        1,
+        3
+      ],
+      "literate": false,
+      "languages": {
+        "known": [
+          "Alish",
+          "Ehwaali"
+        ],
+        "understood": [],
+        "choices": []
+      }
+    },
+    {
+      "id": "atlantean",
+      "name": "Atlantean",
+      "source_page": 34,
+      "racial_features": [
+        {
+          "id": "specialized",
+          "name": "Specialized",
+          "rule": "Starts with +2 bonus ranks in one skill and a catalogued function for that skill."
+        },
+        {
+          "id": "robotic",
+          "name": "Robotic",
+          "rule": "Has no Uri, spirit, or soul; cannot use Thaumaturgy or Ki, or resist Thaumetic effects using Will; immune to metaphysical damage."
+        },
+        {
+          "id": "sufficiently_advanced",
+          "name": "Sufficiently Advanced",
+          "rule": "Atlantean technology integrates with your body and draws power from your core. Acquire it during play, not with starting resources."
+        }
+      ],
+      "attributes": [
+        3,
+        4,
+        3,
+        2,
+        1,
+        4
+      ],
+      "languages": {
+        "known": [
+          "Chiona"
+        ],
+        "understood": [],
+        "choices": []
+      },
+      "skill_bonuses": [
+        {
+          "skill": "choose",
+          "points": 2
+        }
+      ],
+      "special_rules": {
+        "no_uri": true
+      }
+    },
+    {
+      "id": "horuhai",
+      "name": "Horuhai",
+      "source_page": 36,
+      "racial_features": [
+        {
+          "id": "flight",
+          "name": "Flight",
+          "rule": "Can fly; in darkness or shade spends 1 Uri per minute, while direct sunlight offsets the cost. Arm-wings prevent using hands while airborne."
+        },
+        {
+          "id": "zygodactyl",
+          "name": "Zygodactyl",
+          "rule": "Can grasp and wield items with feet while flying, at -2 Fighting, Aim, and damage."
+        },
+        {
+          "id": "wadjet",
+          "name": "Wadjet",
+          "rule": "Regains 1 Uri per 10 minutes in direct sunlight (reducing tally until next fatigue); gains +2 Intelligence on light-aspect psalm recitation."
+        },
+        {
+          "id": "eye_of_horus",
+          "name": "Eye of Horus",
+          "rule": "Has advantage on Will rolls to resist Thaumaturgy."
+        }
+      ],
+      "attributes": [
+        4,
+        1,
+        4,
+        4,
+        3,
+        2
+      ],
+      "languages": {
+        "known": [
+          "Alish",
+          "Khesmul"
+        ],
+        "understood": [],
+        "choices": []
+      }
+    },
+    {
+      "id": "sekhemi",
+      "name": "Sekhemi",
+      "source_page": 38,
+      "racial_features": [
+        {
+          "id": "reflective_iris",
+          "name": "Reflective Iris",
+          "rule": "Sees normally in low-light conditions."
+        },
+        {
+          "id": "bloodthirsty",
+          "name": "Bloodthirsty",
+          "rule": "A non-Sekhem witnessing the Sekhemi kill must pass Bravado 15 or be terrified for 10 seconds."
+        },
+        {
+          "id": "untamed",
+          "name": "Untamed",
+          "rule": "While wearing no armor, gains +2 Focus and +2 Speed."
+        },
+        {
+          "id": "savage",
+          "name": "Savage",
+          "rule": "Claws deal Strength+2 edged damage and cause bleeding on a natural Fighting roll of 15 or higher. While grappling, Sekhemi may bite for Strength+4 edged damage; a successful damage roll causes severe bleeding."
+        }
+      ],
+      "attributes": [
+        5,
+        2,
+        1,
+        5,
+        1,
+        4
+      ],
+      "languages": {
+        "known": [
+          "Alish",
+          "Khesmul"
+        ],
+        "understood": [],
+        "choices": []
+      }
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "source_page": 41,
+      "racial_features": [
+        {
+          "id": "guardian_spirit",
+          "name": "Guardian Spirit",
+          "rule": "Each Orc’s guardian has a unique power and physical presence that can be manifested at will. Stronger powers are simpler and more specific; spirits with shorter range from their user have greater physical strength and speed. Choose a guardian profile."
+        },
+        {
+          "id": "capacitance",
+          "name": "Capacitance",
+          "rule": "Stores up to 10 solar energy, gaining 1 per hour. Five energy adds +1 to a Strength, Focus, or Speed roll or recovers one fatigue. One energy adds light or electric damage to an attack, supports the Orc on an otherwise unsupported surface for up to 10 minutes, lets the Orc cling to surfaces, strengthens an object, or causes up to one cubic foot of liquid to violently swell and erupt."
+        }
+      ],
+      "attributes": [
+        3,
+        3,
+        4,
+        1,
+        5,
+        4
+      ],
+      "languages": {
+        "known": [
+          "Orani",
+          "Cathui"
+        ],
+        "understood": [],
+        "choices": []
+      }
+    },
+    {
+      "id": "imago",
+      "name": "Imago",
+      "source_page": 43,
+      "racial_features": [
+        {
+          "id": "venomous_spurs",
+          "name": "Venomous Spurs",
+          "rule": "Wrist proboscises function as daggers and inflict poison damage. Their venom numbs the victim, imposing disadvantage on all physical skill checks for 10 minutes."
+        },
+        {
+          "id": "insectoid_strength",
+          "name": "Insectoid Strength",
+          "rule": "Can carry 5 additional encumbrance points of equipment."
+        },
+        {
+          "id": "undying",
+          "name": "Undying",
+          "rule": "A second brain permits survival without the head; severed veins clamp shut, granting immunity to bleeding."
+        }
+      ],
+      "attributes": [
+        5,
+        4,
+        2,
+        2,
+        2,
+        5
+      ],
+      "special_rules": {
+        "additional_encumbrance": 5
+      },
+      "languages": {
+        "known": [
+          "Lazona"
+        ],
+        "understood": [
+          "Alish"
+        ],
+        "choices": [],
+        "speakable_only": [
+          "Lazona"
+        ],
+        "speech_restriction_source_page": 42
+      }
+    },
+    {
+      "id": "sarophu",
+      "name": "Sarophu",
+      "source_page": 45,
+      "racial_features": [
+        {
+          "id": "wings",
+          "name": "Wings",
+          "rule": "Can hover up to 50 feet above ground using four wings."
+        },
+        {
+          "id": "cordyceps",
+          "name": "Cordyceps",
+          "rule": "Starts with either five Imago NPC slaves or 25 ordinary insects; can control insectoid life through an opposed Will check."
+        },
+        {
+          "id": "insectoid_limbs",
+          "name": "Insectoid Limbs",
+          "rule": "Has an additional pair of arms below the normal pair."
+        }
+      ],
+      "attributes": [
+        2,
+        1,
+        5,
+        4,
+        5,
+        1
+      ],
+      "languages": {
+        "known": [
+          "Lazona"
+        ],
+        "understood": [
+          "Alish"
+        ],
+        "choices": [],
+        "speakable_only": [
+          "Lazona"
+        ],
+        "speech_restriction_source_page": 44
+      }
+    },
+    {
+      "id": "nymph",
+      "name": "Nymph",
+      "source_page": 47,
+      "racial_features": [
+        {
+          "id": "purity_of_nature",
+          "name": "Purity of Nature",
+          "rule": "Contact with tool-worked materials (including armor and weapons) inflicts one minor wound every 10 seconds."
+        },
+        {
+          "id": "youthful_beauty",
+          "name": "Youthful Beauty",
+          "rule": "Receives 5 bonus Charisma ranks and has no maximum rank cap for Charisma."
+        },
+        {
+          "id": "nature_incarnate",
+          "name": "Nature Incarnate",
+          "rule": "Can use Nature psalms costing 3 Uri or less without memorization, Uri expenditure, or an Intelligence check. Their duration is indefinite, but only one application can be maintained at a time. Nymphs do not need literacy to create or memorize Nature psalms."
+        }
+      ],
+      "attributes": [
+        3,
+        1,
+        3,
+        4,
+        8,
+        1
+      ],
+      "skill_bonuses": [
+        {
+          "skill": "charisma",
+          "points": 5
+        }
+      ],
+      "special_rules": {
+        "charisma_rank_cap": null,
+        "uncapped_skill_ranks": [
+          "charisma"
+        ],
+        "nature_psalms_free_uri_max": 3
+      },
+      "languages": {
+        "known": [],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Common language",
+            "options": [
+              "Alish",
+              "Cathui"
+            ],
+            "count": 1
+          },
+          {
+            "label": "Additional language",
+            "options": [
+              "Alish",
+              "Cathui",
+              "Chiona",
+              "Ehwaali",
+              "Laurian",
+              "Durundil",
+              "Orani",
+              "Khesmul",
+              "Lazona",
+              "Abephon",
+              "Sytherian",
+              "Adamic",
+              "Emegir",
+              "Common Egyptian",
+              "Scythian"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "literate": false
+    },
+    {
+      "id": "gorgon",
+      "name": "Gorgon",
+      "source_page": 50,
+      "racial_features": [
+        {
+          "id": "petrifying_gaze",
+          "name": "Petrifying Gaze",
+          "rule": "Can use an opposed Focus check to force eye contact; the gaze dazes its target, enabling a paralyzing bite."
+        },
+        {
+          "id": "serpentine_body",
+          "name": "Serpentine Body",
+          "rule": "Has advantage on Grappling; lower-body scales provide 1 armor durability (restored after a short rest), and that body region has no vital organs."
+        },
+        {
+          "id": "venomous_fangs",
+          "name": "Venomous Fangs",
+          "rule": "While grappling, can paralyze a target for one minute; usable twice before a short rest replenishes venom."
+        }
+      ],
+      "attributes": [
+        3,
+        4,
+        3,
+        1,
+        3,
+        4
+      ],
+      "languages": {
+        "known": [],
+        "understood": [],
+        "choices": [
+          {
+            "label": "Common language",
+            "options": [
+              "Alish",
+              "Cathui"
+            ],
+            "count": 1
+          },
+          {
+            "label": "Regional language",
+            "options": [
+              "Abephon",
+              "Sytherian"
+            ],
+            "count": 1
+          }
+        ],
+        "choice_dependencies": [
+          {
+            "dependent_choice": "Regional language",
+            "prerequisite_choice": "Common language",
+            "source_page": 48,
+            "allowed_options_by_prerequisite": {
+              "Alish": [
+                "Abephon"
+              ],
+              "Cathui": [
+                "Sytherian"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "maricora",
+      "name": "Maricora",
+      "source_page": 53,
+      "racial_features": [
+        {
+          "id": "aquatic",
+          "name": "Aquatic",
+          "rule": "Breathes underwater and survives at any depth; has advantage on Speed checks in water and automatically succeeds on Swimming checks with difficulty 20 or less."
+        },
+        {
+          "id": "bioluminescence",
+          "name": "Bioluminescence",
+          "rule": "Light-producing cells illuminate a 30-foot radius continuously and cause disadvantage on Stealth checks to avoid being seen. The forehead cell can blind anyone in line of sight for one turn, three times per short rest."
+        },
+        {
+          "id": "sonar",
+          "name": "Sonar",
+          "rule": "Uses 360-degree echolocation without light and can perceive around walls and objects; range is 100 feet in water and 15 feet on land."
+        }
+      ],
+      "attributes": [
+        3,
+        4,
+        2,
+        3,
+        2,
+        4
+      ],
+      "languages": {
+        "known": [
+          "Laurian",
+          "Alish"
+        ],
+        "understood": [],
+        "choices": []
+      },
+      "literate": false
+    }
+  ],
+  "available_languages": [
+    "Alish",
+    "Cathui",
+    "Chiona",
+    "Durundil",
+    "Ehwaali",
+    "Khesmul",
+    "Laurian",
+    "Lazona",
+    "Orani",
+    "Sytherian",
+    "Adamic",
+    "Emegir",
+    "Common Egyptian",
+    "Abephon",
+    "Scythian"
+  ]
+}

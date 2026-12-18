@@ -1,0 +1,886 @@
+{
+  "source": "Rules.pdf, pages 121-130",
+  "weapon_tag_rules": {
+    "source_page": 121,
+    "crush": {"successful_damage_bonus_armor_durability_loss": 1},
+    "cleave": {"additional_targets": 2, "fighting_penalty": -3, "shared_to_hit_roll": true},
+    "reach": {"prevents_counterattack_unless_target_weapon_has_any_tag": ["reach", "ranged"]},
+    "thrust": {"shield_block_allows_counterattack": true, "counterattack_damage": "minor_wound_only"},
+    "dual_wield": {"allows_same_action_with_another_one_handed_weapon_or_item": true},
+    "thrown": {"attack_skills": ["aim", "fighting"], "uses_normal_weapon_damage": true, "replaces_throwing_skill": true},
+    "ranged": {"requires_ammunition": true, "initial_aim_penalty_beyond_range": -1, "additional_aim_penalty_per_10_feet_beyond_range": -1},
+    "blunt": {"damage_type": "blunt"},
+    "edged": {"damage_type": "edged"},
+    "special": {"details_are_defined_per_weapon": true}
+  },
+  "items": [
+    {
+      "id": "maul", "basic": true,
+      "name": "Maul",
+      "resources": 50,
+      "encumbrance": 4,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[2],"damage":"strength + 5","damage_type":"blunt","tags":["crush","overpower","blunt"],"effects":{"bonus_armor_durability_damage":1,"minimum_target_strength_to_block_or_parry":5,"target_two_size_classes_smaller_cannot_block_or_parry":true,"knocks_unable_to_block_target_prone":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "war_axe", "basic": true,
+      "name": "War Axe",
+      "resources": 50,
+      "encumbrance": 4,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[2],"damage":"strength + 5","damage_type":"edged","tags":["crush","cleave","edged"],"effects":{"bonus_armor_durability_damage":1,"cleave_additional_targets":2,"cleave_fighting_penalty":-3}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "staff", "basic": true,
+      "name": "Staff",
+      "resources": 10,
+      "encumbrance": 2,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1,2],"damage":"strength + 1","damage_type":"blunt","tags":["cleave","reach","blunt","special"],"effects":{"two_handed_required_for_weapon_damage":true,"one_handed_improvised_damage":"strength","cleave_additional_targets":2,"cleave_fighting_penalty":-3,"thaumaturgy_focus_will_bonus":2}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "spear", "basic": true,
+      "name": "Spear",
+      "resources": 35,
+      "encumbrance": 3,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1,2],"damage":"strength + 3 (two-handed) / strength + 1 (one-handed)","damage_by_hands":{"1":"strength + 1","2":"strength + 3"},"damage_type":"edged","tags":["reach","thrust","edged","special"],"reach_feet":8,"effects":{"shield_block_allows_counterattack":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "sword", "basic": true,
+      "name": "Sword",
+      "resources": 25,
+      "encumbrance": 2,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"strength + 3","damage_type":"edged","tags":["thrust","edged"],"effects":{"shield_block_allows_counterattack":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "club", "basic": true,
+      "name": "Club",
+      "resources": 25,
+      "encumbrance": 2,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"strength + 2","damage_type":"blunt","tags":["crush","blunt"],"effects":{"bonus_armor_durability_damage":1}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "dagger", "basic": true,
+      "name": "Dagger",
+      "resources": 15,
+      "encumbrance": 1,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"8","damage_type":"edged","tags":["dual_wield","edged","special"],"effects":{"usable_while_grappling":true,"no_disadvantage_attacking_precision_target_while_grappling":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "whip", "basic": true,
+      "name": "Whip",
+      "resources": 15,
+      "encumbrance": 1,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"5","damage_type":"edged","tags":["reach","edged","special"],"reach_feet":6,"effects":{"can_replace_damage_with_grapple":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "javelin", "basic": true,
+      "name": "Javelin",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"strength + 1","damage_type":"edged","tags":["thrown","thrust","edged"],"effects":{"thrown_attack_skills":["aim","fighting"],"shield_block_allows_counterattack":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "hand_axe", "basic": true,
+      "name": "Hand Axe",
+      "resources": 15,
+      "encumbrance": 2,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"strength + 3","damage_type":"edged","tags":["dual_wield","thrown","edged","special"],"effects":{"thrown_attack_skills":["aim","fighting"],"weapon_catch_fighting_penalty":-3,"successful_catch_can_grapple_without_check":true}},
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "sling", "basic": true,
+      "name": "Sling",
+      "resources": 5,
+      "encumbrance": 1,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[1],"damage":"4","damage_type":"from_ammunition","tags":["ranged"],"range_feet":30,"ammunition_id":"stones_shot_pouch","ammunition_weight_negligible":true},
+      "rule": "Negligible weight, subject to the general minimum of 1 EP for weapons (Rules.pdf pp. 121, 124).",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "recurve_bow", "basic": true,
+      "name": "Recurve Bow",
+      "resources": 25,
+      "encumbrance": 2,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[2],"damage":"8","damage_type":"from_ammunition","tags":["ranged"],"range_feet":100,"ammunition_id":"arrows_quiver"},
+      "living_metal_eligible": true
+    },
+    {
+      "id": "long_bow", "basic": true,
+      "name": "Long Bow",
+      "resources": 40,
+      "encumbrance": 4,
+      "category": "weapon",
+      "weapon_rules": {"source_pages":[121,122,123,124],"hands":[2],"damage":"12","damage_type":"from_ammunition","tags":["ranged","special"],"range_feet":250,"ammunition_id":"arrows_quiver","ambiguities":{"cost_resources":{"table":40,"detailed_entry":30,"catalog_choice":40,"resolution":"use the p. 122 starting-equipment summary table price for level-1 purchasing; retain the p. 124 detailed-entry conflict"}},"effects":{"counterattack":false}},
+      "rule": "The p. 122 starting-equipment table's 40-resource cost is used for purchase; p. 124's conflicting 30-resource detailed entry is retained in ambiguity metadata.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "full_helm", "basic": true,
+      "name": "Full Helm",
+      "resources": 20,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["head", "face"],
+      "durability": 3,
+      "endurance_bonus": 5,
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "plate_cuirass", "basic": true,
+      "name": "Plate Cuirass",
+      "resources": 30,
+      "encumbrance": 4,
+      "category": "armor",
+      "armor_coverage": ["torso"],
+      "durability": 4,
+      "endurance_bonus": 5,
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "plate_greaves", "basic": true,
+      "name": "Plate Greaves (pair)",
+      "resources": 30,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["upper_legs", "lower_legs"],
+      "durability": 3,
+      "endurance_bonus": 5,
+      "rule": "Both greaves together count as one piece of armor.",
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "plate_faulds", "basic": true,
+      "name": "Plate Faulds",
+      "resources": 30,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["waist", "upper_legs"],
+      "durability": 2,
+      "endurance_bonus": 5,
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "metal_gauntlets", "basic": true,
+      "name": "Metal Gauntlets (pair)",
+      "resources": 25,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["hands", "lower_arms"],
+      "durability": 2,
+      "endurance_bonus": 5,
+      "rule": "Gauntlets are a separate purchase from pauldrons; each costs 25 resources and weighs 2 EP (Rules.pdf p. 125).",
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "metal_pauldrons", "basic": true,
+      "name": "Metal Pauldrons",
+      "resources": 25,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["upper_arms", "shoulders"],
+      "durability": 2,
+      "endurance_bonus": 5,
+      "rule": "Pauldrons are a separate purchase from gauntlets; each costs 25 resources and weighs 2 EP (Rules.pdf p. 125).",
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "mail_hauberk", "basic": true,
+      "name": "Mail Hauberk",
+      "resources": 15,
+      "encumbrance": 3,
+      "category": "armor",
+      "armor_coverage": ["neck", "underarms", "back_of_legs"],
+      "durability": 2,
+      "endurance_bonus": 3,
+      "armor_weight": "heavy",
+      "living_metal_eligible": true,
+      "adamantine_eligible": true
+    },
+    {
+      "id": "open_helm", "basic": true,
+      "name": "Open Helm",
+      "resources": 10,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["head"],
+      "durability": 2,
+      "endurance_bonus": 3,
+      "armor_weight": "medium",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "scale_tunic", "basic": true,
+      "name": "Scale Tunic",
+      "resources": 15,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["torso", "waist", "upper_legs", "upper_arms", "lower_arms"],
+      "durability": 3,
+      "endurance_bonus": 3,
+      "armor_weight": "medium",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "lamellar_cuirass", "basic": true,
+      "name": "Lamellar Cuirass",
+      "resources": 15,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["torso"],
+      "durability": 2,
+      "endurance_bonus": 4,
+      "armor_weight": "medium",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "lamellar_faulds", "basic": true,
+      "name": "Lamellar Faulds",
+      "resources": 15,
+      "encumbrance": 2,
+      "category": "armor",
+      "armor_coverage": ["waist", "upper_legs"],
+      "durability": 2,
+      "endurance_bonus": 4,
+      "armor_weight": "medium",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "leather_hood", "basic": true,
+      "name": "Leather Hood",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "armor",
+      "armor_coverage": ["head", "face"],
+      "durability": 0,
+      "endurance_bonus": 3,
+      "armor_weight": "light"
+    },
+    {
+      "id": "gambeson", "basic": true,
+      "name": "Gambeson",
+      "resources": 15,
+      "encumbrance": 1,
+      "category": "armor",
+      "armor_coverage": ["torso", "upper_arms", "lower_arms", "waist", "upper_legs"],
+      "durability": 1,
+      "endurance_bonus": 3,
+      "armor_weight": "light"
+    },
+    {
+      "id": "hide_gloves", "basic": true,
+      "name": "Hide Gloves (pair)",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "armor",
+      "armor_coverage": ["hands", "lower_arms"],
+      "durability": 1,
+      "endurance_bonus": 3,
+      "armor_weight": "light"
+    },
+    {
+      "id": "leather_shirt", "basic": true,
+      "name": "Leather Shirt",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "armor",
+      "armor_coverage": ["torso", "upper_arms", "lower_arms"],
+      "durability": 0,
+      "endurance_bonus": 2,
+      "minor_wound_resistance": 2,
+      "armor_weight": "light"
+    },
+    {
+      "id": "leather_pants", "basic": true,
+      "name": "Leather Pants",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "armor",
+      "armor_coverage": ["upper_legs", "lower_legs"],
+      "durability": 0,
+      "endurance_bonus": 2,
+      "minor_wound_resistance": 2,
+      "armor_weight": "light"
+    },
+    {
+      "id": "mirror_shield", "basic": true,
+      "name": "Mirror Shield",
+      "resources": 10,
+      "encumbrance": 3,
+      "category": "shield",
+      "durability": 8,
+      "rule": "Advantage on Fighting rolls to block; cannot counterattack while using.",
+      "shield_rules": {"source_page":126,"blocking_skill":"fighting","blocking_rolls_have_advantage":true,"counterattack_while_using":false}
+    },
+    {
+      "id": "tower_shield", "basic": true,
+      "name": "Tower Shield",
+      "resources": 20,
+      "encumbrance": 8,
+      "category": "shield",
+      "durability": 15,
+      "rule": "Advantage on Fighting rolls to block; cannot counterattack while using.",
+      "shield_rules": {"source_page":126,"blocking_skill":"fighting","blocking_rolls_have_advantage":true,"counterattack_while_using":false}
+    },
+    {
+      "id": "alchemists_tools", "basic": true,
+      "name": "Alchemist's Tools",
+      "resources": 20,
+      "encumbrance": 2,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 129,
+        "required_skill": {
+          "id": "craft",
+          "specialization": "alchemy"
+        },
+        "required_to_use": true
+      }
+    },
+    {
+      "id": "armorers_tools", "basic": true,
+      "name": "Armorer's Tools",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 129,
+        "required_actions": [
+          {
+            "skill": "craft",
+            "specialization": "smithing",
+            "action": "attempt_roll"
+          },
+          {
+            "skill": "repair",
+            "action": "maintain_or_modify",
+            "targets": [
+              "weapons",
+              "heavy_armor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrows_quiver", "basic": true,
+      "name": "Quiver of 30 Arrows/Bolts",
+      "resources": 25,
+      "encumbrance": 1,
+      "category": "ammunition",
+      "ammunition_rules": {"types":["arrows","crossbow_bolts"],"projectiles_per_unit":30,"damage_type":"edged","individual_projectile_encumbrance":0},
+      "rule": "Arrows deal edged damage; individual arrows do not add encumbrance.",
+      "adamantine_eligible": true
+    },
+    {
+      "id": "artificers_implements", "basic": true,
+      "name": "Artificer's Implements",
+      "resources": 50,
+      "encumbrance": 1,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 129,
+        "used_for": "artificing",
+        "creates": "especially_powerful_enchantments",
+        "additional_reference_page": 147
+      }
+    },
+    {
+      "id": "bandages", "basic": true,
+      "name": "Bandages and Medicinal Salve",
+      "resources": 3,
+      "encumbrance": 1,
+      "category": "supplies",
+      "use_rules": {
+        "source_page": 129,
+        "quantity_per_unit": 5,
+        "contents": [
+          "bandages",
+          "medicinal_salves"
+        ],
+        "used_for": "treating_wounds"
+      }
+    },
+    {
+      "id": "bandolier", "basic": true,
+      "name": "Bandolier",
+      "resources": 20,
+      "encumbrance": 1,
+      "category": "container",
+      "rule": "Carries up to five items of 2 EP or less without their weight affecting the wearer.",
+      "container_slots": 5,
+      "container_max_item_ep": 2,
+      "contents_weight_mode": "none",
+      "container_rules": {
+        "source_page": 129,
+        "maximum_item_count": 5,
+        "maximum_item_ep": 2,
+        "contents_weight_mode": "none"
+      }
+    },
+    {
+      "id": "brewers_tools", "basic": true,
+      "name": "Brewer's Tools",
+      "resources": 10,
+      "encumbrance": 2,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 129,
+        "capacity_gallons": 1,
+        "used_for": "brewing_alcohol"
+      }
+    },
+    {
+      "id": "fishing_tackle", "basic": true,
+      "name": "Fishing Tackle",
+      "resources": 5,
+      "encumbrance": 4,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 130,
+        "contents": [
+          {
+            "item": "fishing_rod",
+            "quantity": 1
+          },
+          {
+            "item": "fishing_hook",
+            "quantity": 10
+          },
+          {
+            "item": "twine",
+            "length_feet": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "fletchers_tools", "basic": true,
+      "name": "Fletcher's Tools",
+      "resources": 8,
+      "encumbrance": 1,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 130,
+        "required_skill": {
+          "id": "craft",
+          "specialization": "fletching"
+        },
+        "required_to_use": true
+      }
+    },
+    {
+      "id": "grappling_hook", "basic": true,
+      "name": "Grappling Hook",
+      "resources": 3,
+      "encumbrance": 1,
+      "category": "gear",
+      "use_rules": {
+        "source_page": 130,
+        "use_check": {
+          "skill": "throwing",
+          "on_success": "hook_latches_to_target_surface_feature"
+        },
+        "valid_target_categories": [
+          "person",
+          "object"
+        ]
+      }
+    },
+    {
+      "id": "pack", "basic": true,
+      "name": "Pack",
+      "resources": 5,
+      "encumbrance": 1,
+      "category": "container",
+      "rule": "Carries up to 10 EP; contents count at half weight rounded down; wearing imposes disadvantage on Speed rolls.",
+      "container_capacity_ep": 10,
+      "contents_weight_mode": "half_floor",
+      "use_rules": {
+        "source_page": 129,
+        "speed_rolls_disadvantaged_when_worn": true,
+        "removing_item_while_worn": {
+          "off_guard": true,
+          "duration_qualifier": "a few seconds"
+        }
+      },
+      "container_rules": {
+        "source_page": 129,
+        "capacity_ep": 10,
+        "contents_weight_mode": "half_floor",
+        "contents_ep_rounding": "down"
+      }
+    },
+    {
+      "id": "potion",
+      "name": "Prepared Potion",
+      "resources": 20,
+      "encumbrance": 1,
+      "category": "consumable",
+      "rule": "Choose one of the prepared potion types in potions.json. Each potion costs 20 resources and weighs 1 EP."
+    },
+    {
+      "id": "rations", "basic": true,
+      "name": "Three Days' Rations",
+      "resources": 2,
+      "encumbrance": 1,
+      "category": "supplies"
+    },
+    {
+      "id": "reagent_pouch", "basic": true,
+      "name": "Reagent Pouch",
+      "resources": 5,
+      "encumbrance": 2,
+      "category": "container",
+      "rule": "Carries up to 20 EP of alchemical/Thaumetic reagents, Source, alchemist's tools, and artificer's implements without their weight affecting the wearer.",
+      "container_capacity_ep": 20,
+      "contents_weight_mode": "none",
+      "allowed_contents": [
+        "reagents",
+        "mundane_source",
+        "alchemists_tools",
+        "artificers_implements"
+      ],
+      "container_rules": {
+        "source_page": 130,
+        "capacity_ep": 20,
+        "contents_weight_mode": "none",
+        "allowed_contents": [
+          "reagents",
+          "mundane_source",
+          "alchemists_tools",
+          "artificers_implements"
+        ]
+      }
+    },
+    {
+      "id": "reagents", "basic": true,
+      "name": "Alchemical Reagents (1 EP)",
+      "resources": 3,
+      "encumbrance": 1,
+      "category": "supplies"
+    },
+    {
+      "id": "mundane_source",
+      "name": "Mundane Source (per talent)",
+      "resources": 0,
+      "encumbrance": 0,
+      "category": "source",
+      "rule": "Choose a catalogued Source type. Each talent costs 15 resources; its Source type determines aspect and talents per EP.",
+      "allowed_contents": []
+    },
+    {
+      "id": "rope", "basic": true,
+      "name": "30 Feet of Rope",
+      "resources": 5,
+      "encumbrance": 1,
+      "category": "gear"
+    },
+    {
+      "id": "saddle_bags", "basic": true,
+      "name": "Saddle Bags",
+      "resources": 10,
+      "encumbrance": 10,
+      "category": "container",
+      "rule": "Carries up to 30 EP of equipment when mounted on a beast of burden.",
+      "container_capacity_ep": 30,
+      "requires_mount": true,
+      "container_rules": {
+        "source_page": 130,
+        "capacity_ep": 30,
+        "contents_weight_mode": "mount_cargo",
+        "requires_mounted_beast_of_burden": true
+      },
+      "contents_weight_mode": "mount_cargo"
+    },
+    {
+      "id": "scroll", "basic": true,
+      "name": "Parchment/Papyrus Scroll",
+      "resources": 20,
+      "encumbrance": 1,
+      "category": "supplies",
+      "rule": "Creation of scrolls follows the rules on page 169."
+    },
+    {
+      "id": "enchanted_scroll",
+      "name": "Enchanted Scroll (one charge)",
+      "resources": 20,
+      "encumbrance": 1,
+      "category": "supplies",
+      "rule": "One-charge enchantment scroll: 20 resources for parchment plus 50 resources per enchantment. The psalm/effect must be within the creator's starting enchantment limit."
+    },
+    {
+      "id": "stones_shot_pouch", "basic": true,
+      "name": "Pouch of 30 Stones/Shot",
+      "resources": 2,
+      "encumbrance": 1,
+      "category": "ammunition",
+      "ammunition_rules": {"types":["stones","lead_shot"],"projectiles_per_unit":30,"damage_type":"blunt","individual_projectile_encumbrance":0},
+      "rule": "Projectiles deal blunt damage; individual pieces do not add encumbrance.",
+      "adamantine_eligible": true
+    },
+    {
+      "id": "surgeons_tools", "basic": true,
+      "name": "Surgeon's Tools",
+      "resources": 20,
+      "encumbrance": 2,
+      "category": "tools",
+      "rule": "Grants advantage on Healing rolls.",
+      "use_rules": {
+        "source_page": 130,
+        "advantage_on_all_rolls": {
+          "skill": "healing"
+        }
+      }
+    },
+    {
+      "id": "tailors_tools", "basic": true,
+      "name": "Tailor's Tools",
+      "resources": 5,
+      "encumbrance": 1,
+      "category": "tools",
+      "use_rules": {
+        "source_page": 130,
+        "required_actions": [
+          {
+            "skill": "craft",
+            "specialization": "tailoring",
+            "action": "attempt_roll"
+          },
+          {
+            "skill": "repair",
+            "action": "maintain_or_modify",
+            "targets": [
+              "light_armor",
+              "medium_armor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tinder_box", "basic": true,
+      "name": "Tinder Box",
+      "resources": 10,
+      "encumbrance": 1,
+      "category": "gear",
+      "rule": "Removes the need for a Survival check to light a fire.",
+      "use_rules": {
+        "source_page": 130,
+        "light_fire_without_check": true,
+        "otherwise_required_skill": "survival"
+      }
+    },
+    {
+      "id": "torch", "basic": true,
+      "name": "Torch",
+      "resources": 2,
+      "encumbrance": 1,
+      "category": "gear",
+      "rule": "Burns for 3 hours and illuminates up to a 50-foot radius.",
+      "use_rules": {
+        "source_page": 130,
+        "burn_duration_hours": 3,
+        "illumination_radius_feet": 50
+      }
+    },
+    {
+      "id": "waterskin", "basic": true,
+      "name": "Waterskin",
+      "resources": 3,
+      "encumbrance": 1,
+      "category": "gear",
+      "rule": "Holds enough water to sustain a human for 2 days.",
+      "use_rules": {
+        "source_page": 130,
+        "human_sustenance_days": 2
+      }
+    },
+    {
+      "id": "atlantean_railgun",
+      "name": "Railgun",
+      "resources": 200,
+      "encumbrance": 1,
+      "category": "weapon",
+      "race_restriction": "atlantean",
+      "weapon_rules": {"source_pages":[121,127],"hands":[0],"damage":"15","damage_type":"heat","tags":["ranged","special"],"range_feet":200,"ammunition_requirement":"internal_plasma","effects":{"ignores_armor":true,"minor_fatigue_to_user_per_use":1}},
+      "rule": "Shoulder-mounted; 15 heat damage, 200-foot range, ignores armor, minor fatigue to user. EP not stated; minimum 1 EP applied per p. 121.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "atlantean_plasma_blade",
+      "name": "Plasma Blade",
+      "resources": 70,
+      "encumbrance": 1,
+      "category": "weapon",
+      "race_restriction": "atlantean",
+      "weapon_rules": {"source_pages":[121,122,127],"hands":[1],"damage":"strength + 3 (inherits sword damage)","damage_type":"heat","tags":["thrust","special"],"inherits_weapon_rules_from":"sword","effects":{"wrist_mounted":true,"ignores_armor":true,"minor_fatigue_to_user_per_use":1}},
+      "rule": "Wrist-mounted; behaves as a sword, deals heat damage and ignores armor; minor fatigue to user. EP not stated; minimum 1 EP applied per p. 121.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "atlantean_ion_thrusters",
+      "name": "Ion Thrusters",
+      "resources": 50,
+      "encumbrance": 0,
+      "category": "special_equipment",
+      "race_restriction": "atlantean",
+      "special_rules": {"source_page":127,"flight_distance_feet_per_use":100,"cooldown_seconds":600,"mounting":"back"},
+      "rule": "Back-mounted; fly up to 100 feet, then cool for 10 minutes. Integrated module: 0 EP."
+    },
+    {
+      "id": "atlantean_shield_module",
+      "name": "Shield Module",
+      "resources": 100,
+      "encumbrance": 0,
+      "category": "special_equipment",
+      "race_restriction": "atlantean",
+      "special_rules": {"source_page":127,"blocks_attack_automatically":true,"minor_fatigue_per_block":1,"shuts_down_when_pain_exceeds":5,"requires_free_hand":false},
+      "rule": "Automatically blocks an attack at the cost of minor fatigue; shuts down above five pain. Does not require a free hand. Integrated module: 0 EP."
+    },
+    {
+      "id": "atlantean_subdermal_taser",
+      "name": "Subdermal Taser",
+      "resources": 70,
+      "encumbrance": 0,
+      "category": "special_equipment",
+      "race_restriction": "atlantean",
+      "special_rules": {"source_page":127,"trigger":"attacker_makes_direct_contact","effect":"daze_for_a_few_moments","recharge_seconds":600},
+      "rule": "Shocks direct-contact attackers, dazing briefly; recharges in 10 minutes. Integrated module: 0 EP."
+    },
+    {
+      "id": "atlantean_gravity_well",
+      "name": "Gravity Well",
+      "resources": 50,
+      "encumbrance": 0,
+      "category": "special_equipment",
+      "race_restriction": "atlantean",
+      "special_rules": {"source_page":127,"maximum_range_feet":30,"default_force_pounds":50,"maximum_force_pounds":300,"fatigue_cost_at_maximum_force":1,"mounting":"palm"},
+      "rule": "Palm-mounted; pulls objects from up to 30 feet with 50 pounds of force, increaseable to 300 pounds at minor fatigue cost. Integrated module: 0 EP."
+    },
+    {
+      "id": "atlantean_manipulator_arm",
+      "name": "Manipulator Arm",
+      "resources": 60,
+      "encumbrance": 0,
+      "category": "special_equipment",
+      "race_restriction": "atlantean",
+      "special_rules": {"source_page":127,"additional_arms":1,"mounting":"back","can_wield_weapons":false},
+      "rule": "Additional back-mounted limb; not strong or durable enough to wield weapons. Integrated module: 0 EP."
+    },
+    {
+      "id": "dwarven_flintlock_rifle",
+      "name": "Flintlock Rifle",
+      "resources": 90,
+      "encumbrance": 3,
+      "category": "weapon",
+      "race_restriction": "dwarf",
+      "weapon_rules": {"source_pages":[121,128,129],"hands":[2],"damage":"13","damage_type":"from_ammunition","tags":["ranged","special"],"range_feet":100,"ammunition_id":"stones_shot_pouch","effects":{"firearm":true,"ignores_armor_and_shields_unless_adamantine":true,"reload_seconds":60,"reload_leaves_user_off_guard":true,"firing_alerts_within_feet":500}},
+      "rule": "Two-handed, 100-foot range, 13 damage; firearm ignores non-adamantine armor/shields; one-minute reload leaves user off-guard and alerts within 500 feet.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "dwarven_flintlock_pistol",
+      "name": "Flintlock Pistol",
+      "resources": 75,
+      "encumbrance": 1,
+      "category": "weapon",
+      "race_restriction": "dwarf",
+      "weapon_rules": {"source_pages":[121,128,129],"hands":[1],"damage":"9","damage_type":"from_ammunition","tags":["ranged","dual_wield","special"],"range_feet":50,"ammunition_id":"stones_shot_pouch","effects":{"firearm":true,"ignores_armor_and_shields_unless_adamantine":true,"reload_seconds":60,"reload_leaves_user_off_guard":true,"firing_alerts_within_feet":500}},
+      "rule": "One-handed, dual-wield, 50-foot range, 9 damage; firearm ignores non-adamantine armor/shields; one-minute reload leaves user off-guard and alerts within 500 feet.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "dwarven_blunderbuss",
+      "name": "Blunderbuss",
+      "resources": 90,
+      "encumbrance": 3,
+      "category": "weapon",
+      "race_restriction": "dwarf",
+      "weapon_rules": {"source_pages":[121,128,129],"hands":[2],"damage":"12 (5 beyond 20 feet)","damage_type":"from_ammunition","tags":["ranged","special"],"range_feet":30,"ammunition_id":"stones_shot_pouch","effects":{"firearm":true,"aim_check_advantage":true,"damage_beyond_feet":20,"damage_beyond_threshold":5,"ignores_armor_and_shields_unless_adamantine":false,"reload_seconds":60,"reload_leaves_user_off_guard":true,"firing_alerts_within_feet":500}},
+      "rule": "Two-handed, 30-foot range; 12 damage (5 beyond 20 feet), Aim with advantage; one-minute reload, alerts within 500 feet.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "dwarven_rocket_boots",
+      "name": "Rocket Boots",
+      "resources": 40,
+      "encumbrance": 2,
+      "category": "special_equipment",
+      "race_restriction": "dwarf",
+      "special_rules": {"source_page":128,"maximum_jump_lateral_feet":50,"maximum_jump_vertical_feet":50,"flight":false},
+      "rule": "Jump up to 50 feet laterally and vertically."
+    },
+    {
+      "id": "dwarven_dart_gun",
+      "name": "Dart Gun",
+      "resources": 75,
+      "encumbrance": 2,
+      "category": "weapon",
+      "race_restriction": "dwarf",
+      "weapon_rules": {"source_pages":[121,128],"hands":[2],"damage":"liquid payload effect","damage_type":"liquid_effect","tags":["ranged","special"],"range_feet":30,"ammunition_source":"potion-filled syringe or fragile flask","effects":{"delivers_potions_poisons_or_other_liquids":true,"weapon_kind":"pneumatic rifle"}},
+      "rule": "Pneumatic rifle, 30-foot range; fires potion-filled syringes or fragile flasks to deliver liquids.",
+      "living_metal_eligible": true
+    },
+    {
+      "id": "dwarven_flamethrower",
+      "name": "Flamethrower",
+      "resources": 85,
+      "encumbrance": 3,
+      "category": "weapon",
+      "race_restriction": "dwarf",
+      "weapon_rules": {"source_pages":[121,128],"hands":[2],"damage":"none","damage_type":"burning_status","tags":["ranged","special"],"range_feet":20,"ammunition_source":"oil or another flammable liquid","effects":{"inflicts_burning_on_anyone_in_line_of_fire":true,"uses_per_fuel_load":2,"reload_seconds":60,"reload_leaves_user_off_guard":true}},
+      "rule": "Two-handed ranged weapon; inflicts burning rather than damage; two uses per fuel load; reload takes one minute while off-guard. 3 EP, 85 resources."
+    },
+    {
+      "id": "magus_grimoire",
+      "name": "Grimoire",
+      "resources": 0,
+      "encumbrance": 1,
+      "category": "gear",
+      "class_restriction": "magus",
+      "automatic_class_grant": true,
+      "special_rules": {"source_page":66,"possessed_by_every_magus":true,"direct_recitation_requires_held_open_in_hand":true,"direct_recitation_bypasses_memorization":true}
+    }
+  ]
+}
