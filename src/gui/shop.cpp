@@ -310,12 +310,17 @@ void App::inventory(Flow& f) {
     if (owned < 0) {
         paragraph(f, "Select an item to manage it or drag it to a storage heading.");
         small(f, "Currency exchange   /   4 resources per unit");
+        int n = 0;
+        float half = (f.w - 18) / 2;
         for (string id : {"silver", "gold", "karkorum", "eayu"}) {
+            Flow coin{f.x + (n % 2) * (half + 18), f.y + (n / 2) * 40, half};
+            ++n;
             auto next = p;
             int& units = next.coins[id];
-            if (step(f, pretty(id), units, 0, units + max(0, c.resources / 4)))
+            if (step(coin, pretty(id), units, 0, units + max(0, c.resources / 4)))
                 change(next);
         }
+        f.y += 80;
         return;
     }
     int i = owned;
@@ -453,7 +458,15 @@ void App::shop(R r) {
     float a = r.x;
     r.x = split + 10;
     float top = r.y + 53;
-    float cut = r.y + r.height - clamp(r.height * .17f, 90.f, 132.5f);
+    // Size the two inspectors independently from the last complete layout.
+    // A short extra line grows the inspector instead of creating a tiny scroll range.
+    auto splitAt = [&](const string& id) {
+        float normal = clamp(r.height * .17f, 116.f, 156.f);
+        float limit = min(r.height - 290, normal + 96);
+        return r.y + r.height - min(limit, max(normal, ceilf(scroll[id].content) + 6));
+    };
+    float cut = splitAt("detail");
+    float packCut = splitAt("owned");
     for (bool market : {false, true}) {
         float x = market ? r.x : a;
         card({x, r.y, pane, 46}, night, gold);
@@ -583,7 +596,7 @@ void App::shop(R r) {
         f.y += 61;
     finish(f);
     rule(r.x, cut, pane, line);
-    rule(a, cut, pane, line);
+    rule(a, packCut, pane, line);
     f = panel("detail", {r.x, cut + 6, pane, r.y + r.height - cut - 6});
     shopDetail(f);
     finish(f);
@@ -614,7 +627,7 @@ void App::shop(R r) {
          belt.y + 9, 15, gold, 1, pane - 237, 1);
     gauge({a + 45, belt.y + 33, pane - 69, 7}, projected / pocketLimit, projected > pocketLimit ? red : line, dim);
     box({a + 45, belt.y + 33, (pane - 69) * min(1.f, pocket / pocketLimit), 7}, gold);
-    f = panel("inventory", {a, top + 102, pane, cut - top - 108});
+    f = panel("inventory", {a, top + 102, pane, packCut - top - 108});
     Options groups = {"worn", "person"};
     map<string, int> counts;
     for (auto& x : p.gear)
@@ -749,7 +762,7 @@ void App::shop(R r) {
         change(move(next));
     }
     if (drop.empty() && drag.starts_with("buy:") && IsMouseButtonReleased(0) &&
-        hit({a, top + 48, pane, cut - top - 48}))
+        hit({a, top + 48, pane, packCut - top - 48}))
         drop = "person";
     if (!drop.empty()) {
         if (drag.starts_with("move:"))
@@ -757,7 +770,7 @@ void App::shop(R r) {
         else if (drag.starts_with("buy:"))
             buy(drop);
     }
-    f = panel("owned", {a, cut + 6, pane, r.y + r.height - cut - 6});
+    f = panel("owned", {a, packCut + 6, pane, r.y + r.height - packCut - 6});
     inventory(f);
     finish(f);
 }

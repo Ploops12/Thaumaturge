@@ -489,6 +489,7 @@ bool UI::step(Flow& f, string label, int& value, int lo, int hi, string unit, st
 Flow UI::panel(string id, R r) {
     area = id;
     auto& a = scroll[id];
+    a.max = max(0.f, a.content - r.height);
     clip = r;
     if (hit(r)) {
         a.offset -= GetMouseWheelMove() * 49;
@@ -526,6 +527,6 @@ void UI::finish(Flow f) {
     EndScissorMode();
     // A click may end a mutable list early. Measure after the next complete layout.
     if (!clicked)
-        scroll[area].max = max(0.f, f.y - start - clip.height + 8);
+        scroll[area].content = f.y - start + 8;
     clip = {0, 0, w, h};
 }

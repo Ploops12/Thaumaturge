@@ -160,8 +160,14 @@ void App::editor(R r) {
         } else {
             insignia(f.x + 22, f.y + 22, 21, id, oxblood);
             text(pretty(id), f.x + 58, f.y, 34, oxblood, 2);
+            const auto genders = genderOptions(p.race);
+            const float inset = width(pretty(id), 34, 2) + 90;
+            float space = f.w - inset - (race ? 100 + 132 * genders.size() : 0);
+            bool below = space < 368;
+            Flow intro{f.x + (below ? 0 : inset), f.y + (below ? 46 : 1), below ? f.w : space};
+            paragraph(intro, gameCatalog()["introductions"][id].asString(), dim, 15);
+            const float afterIntro = max(f.y + (race ? 56 : 49), intro.y);
             if (race) {
-                auto genders = genderOptions(p.race);
                 float x = f.x + f.w - 132 * genders.size();
                 text("Gender", x - 12, f.y + 11, 17, ink, 2, 76, 1);
                 for (auto& v : genders) {
@@ -172,7 +178,7 @@ void App::editor(R r) {
                     }
                     x += 132;
                 }
-                f.y += 56;
+                f.y = afterIntro;
                 float cell = f.w / 6;
                 auto row = f.row(65, 18);
                 for (int i = 0; i < 6; i++) {
@@ -208,7 +214,7 @@ void App::editor(R r) {
                     paragraph(f, "Understood: " + join(c.understoodLanguages, ", "), ink);
                 choices(f, "languages");
             } else {
-                f.y += 49;
+                f.y = afterIntro;
                 auto& guide = gameCatalog()["guide"];
                 for (auto& job : classDetails())
                     if (job.id == id) {
@@ -249,7 +255,7 @@ void App::editor(R r) {
         finish(f);
         return;
     }
-    auto f = panel("body", r);
+    Flow f{r.x, r.y, r.width};
     if (page == S::Attributes) {
         int left = 0, removed = 0;
         for (int n : p.adjustments) {
@@ -274,19 +280,22 @@ void App::editor(R r) {
             "Evade sweeping attacks, slip past a sentry or stay in the saddle. Speed caps Acrobatics, Stealth, Riding and Swimming.",
             "Resist hostile magic and strengthen damaging psalms. Will caps Bravado, Charisma, Deception and Animal Handling.",
             "Carry more equipment and hit harder with Strength-based weapons. Strength caps Climbing and Grappling."};
+        float height = (r.y + r.height - f.y - 20) / 3;
+        float cell = (f.w - 14) / 2;
         for (int i = 0; i < 6; i++) {
-            auto row = f.row(102, 9);
+            R row{f.x + (i % 2) * (cell + 14), f.y + (i / 2) * (height + 10), cell, height};
             card(row, cream, line);
-            diamond(row.x + 35, row.y + 39, 27, night);
-            insignia(row.x + 35, row.y + 39, 15, stats[i], gold);
-            text(stats[i], row.x + 75, row.y + 10, 22, oxblood, 2);
-            for (int j = 0; j < 15; j++)
-                diamond(row.x + 230 + 13 * j, row.y + 23, 5,
-                        j < c.attributes[i] ? j < c.attributes[i] - p.adjustments[i] ? oxblood : ochre : sand);
-            Flow explanation{row.x + 75, row.y + 44, f.w - 248};
-            paragraph(explanation, meanings[i], ink, 16);
+            float y = row.y + max(0.f, (height - 145) * .45f);
+            diamond(row.x + 37, y + 35, 26, night);
+            insignia(row.x + 37, y + 35, 15, stats[i], gold);
+            text(stats[i], row.x + 77, y + 10, 22, oxblood, 2);
             int value = c.attributes[i];
-            Flow right{row.x + f.w - 153, row.y + 22, 137};
+            int base = value - p.adjustments[i];
+            for (int j = 0; j < 15; j++)
+                diamond(row.x + 82 + 13 * j, y + 48, 5, j < value ? (j < base ? oxblood : ochre) : sand);
+            Flow explanation{row.x + 20, y + 68, cell - 40};
+            paragraph(explanation, meanings[i], ink, height < 146 ? 15 : 17);
+            Flow right{row.x + cell - 155, y + 17, 137};
             if (step(right, "", value, removed < 2 || p.adjustments[i] > 0 ? 1 : value, left > 0 ? 15 : value)) {
                 auto next = p;
                 next.adjustments[i] += value - c.attributes[i];
@@ -295,7 +304,6 @@ void App::editor(R r) {
             }
         }
     }
-    finish(f);
 }
 void App::branch(CreationPlan next) {
     evaluate(next);

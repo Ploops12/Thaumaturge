@@ -76,9 +76,12 @@ def setup(job, race):
         click(1180, 156)
         for y in (475, 551, 598):
             choose(y)
+    nav(1)
+    shot("attributes")
     nav(2)
     idx = {"warrior": 0, "magus": 2, "ranger": 4, "scion": 8}[job]
     click(150, 164 + 64 * idx)
+    shot("class-" + race + job)
     for y in {"warrior": [], "magus": [540], "ranger": [495, 542, 589, 771], "scion": [493]}[job]:
         choose(y)
     xdo("mousemove", 900, 655, "sleep", ".1", "keydown", "End", "sleep", ".25", "keyup", "End")
@@ -180,6 +183,7 @@ def exercise(job, race):
         nav(3)
         click(1167, 163)
         nav(5)
+        shot("equipment-" + name)
         if name == "humanwarrior":
             drag(832, 390, 274, 349)
             shot("shop")

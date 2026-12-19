@@ -121,7 +121,7 @@ struct Flow {
     }
 };
 struct Scroll {
-    float offset = 0, max = 0;
+    float offset = 0, max = 0, content = 0;
 };
 struct UI {
     Font fonts[3]{};

@@ -55,11 +55,13 @@ int main() {
     };
     for (const auto& race : raceDefinitions()) {
         check(race.id);
+        assert(!gameCatalog()["introductions"][race.id].asString().empty());
         for (const auto& feature : race.features)
             check(feature.id);
     }
     for (const auto& cls : classDetails()) {
         check(cls.id);
+        assert(!gameCatalog()["introductions"][cls.id].asString().empty());
         check(cls.coreAbility);
         for (auto& id : cls.startingAbilities)
             check(id);
