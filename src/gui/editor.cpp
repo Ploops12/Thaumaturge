@@ -50,11 +50,16 @@ void skyline(R r) {
     wingedSun(r.x + r.width * .27f, r.y + r.height * .69f, min(88.f, r.width * .13f));
     rule(r.x, r.y + r.height - 2, r.width, gold);
 }
+} // namespace
 string traitNote(const string& key, const string& id) {
     auto& v = gameCatalog()["presets"][key][id];
-    return pretty(v["trigger"].asString()) + "  >  " + pretty(v["action"].asString());
+    auto trigger = pretty(v["trigger"].asString());
+    if (key == "vow")
+        return "Break the vow: " + trigger + ". Suffer a major wound.";
+    if (key == "phobia")
+        return trigger + " · If aware, make a Bravado check (10) or become terrified.";
+    return trigger + "  —  " + pretty(v["action"].asString()) + ".";
 }
-} // namespace
 void App::editor(R r) {
     if (page == S::Race || page == S::Class) {
         bool race = page == S::Race;
@@ -542,7 +547,7 @@ void App::traits(Flow& f) {
         if (button({r.x, r.y, r.width - 54, 30}, pretty(t.id) + (v.empty() ? "" : "   /   " + pretty(v) + "   >"),
                    2, v.empty() ? "" : traitNote(t.id, v)) &&
             !v.empty())
-            picker(t.id, presetOptions(t.id), v, [this, i](string value) {
+            picker(pretty(t.id), presetOptions(t.id), v, [this, i](string value) {
                 auto next = p;
                 next.traits[i].details["variant"] = value;
                 change(next);
@@ -581,7 +586,7 @@ void App::traits(Flow& f) {
         if (action(r, reason.empty() ? t.summary : reason, reason.empty())) {
             if (t.requiresVariant) {
                 auto ids = presetOptions(t.id);
-                picker(t.name, ids, "", [this, next](string val) mutable {
+                picker(pretty(t.id), ids, "", [this, next](string val) mutable {
                     next.traits.back().details["variant"] = val;
                     change(next);
                 });

@@ -1285,13 +1285,267 @@
             "action": "advantage_on_perception"
       }
 },
-    "insane": {"voices": {"trigger": "alone", "action": "perception_disadvantage"}, "paranoia": {"trigger": "stranger", "action": "charisma_disadvantage"}},
+    "insane": {
+      "voices": {
+        "trigger": "alone",
+        "action": "perception_disadvantage"
+      },
+      "paranoia": {
+        "trigger": "stranger",
+        "action": "charisma_disadvantage"
+      },
+      "phantom_footsteps": {
+        "trigger": "enter_darkness",
+        "action": "perception_disadvantage"
+      },
+      "delusions_of_grandeur": {
+        "trigger": "challenged_to_duel",
+        "action": "accept_duel"
+      },
+      "compulsive_confession": {
+        "trigger": "questioned_by_guard",
+        "action": "deception_disadvantage"
+      },
+      "visions_of_doom": {
+        "trigger": "ally_falls_unconscious",
+        "action": "bravado_disadvantage"
+      },
+      "invisible_pursuer": {
+        "trigger": "alone_in_combat",
+        "action": "move_away_from_nearest_enemy"
+      },
+      "false_memories": {
+        "trigger": "identify_relic",
+        "action": "academia_disadvantage"
+      },
+      "ritual_pacing": {
+        "trigger": "combat_begins",
+        "action": "move_five_feet_before_attacking"
+      },
+      "fractured_identity": {
+        "trigger": "introduce_self",
+        "action": "use_false_name"
+      }
+    },
     "missing_limb": {"left_arm": {"trigger": "equip", "action": "disable_left_hand"}, "right_arm": {"trigger": "equip", "action": "disable_right_hand"}, "left_leg": {"trigger": "walk", "action": "halve_speed"}, "right_leg": {"trigger": "walk", "action": "halve_speed"}},
-    "nemesis": {"rival": {"trigger": "city_entry", "action": "spawn_hostile_duelist_at_player_level"}, "hunter": {"trigger": "wilderness_entry", "action": "spawn_hostile_tracker_at_player_level"}},
-    "obsessed": {"relics": {"trigger": "relic_visible", "action": "approach_nearest_relic"}, "gold": {"trigger": "gold_visible", "action": "approach_nearest_gold"}},
-    "phobia": {"spiders": {"trigger": "spider_detected_within_15ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}, "water": {"trigger": "deep_water_detected_within_15ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}, "heights": {"trigger": "ledge_detected_within_5ft", "action": "bravado_dr_10", "failure": "terrified", "requires_awareness": true}},
-    "quirk": {"counting": {"trigger": "open_door", "action": "count_aloud"}, "whistling": {"trigger": "sunrise", "action": "whistle"}},
-    "vow": {"mercy": {"trigger": "kill_surrendered", "action": "major_wound"}, "honesty": {"trigger": "lie", "action": "major_wound"}, "poverty": {"trigger": "accept_payment", "action": "major_wound"}},
+    "nemesis": {
+      "rival": {
+        "trigger": "city_entry",
+        "action": "spawn_hostile_duelist_at_player_level"
+      },
+      "hunter": {
+        "trigger": "wilderness_entry",
+        "action": "spawn_hostile_tracker_at_player_level"
+      },
+      "debt_collector": {
+        "trigger": "market_entry",
+        "action": "spawn_hostile_mercenary_at_player_level"
+      },
+      "vengeful_priest": {
+        "trigger": "temple_entry",
+        "action": "spawn_hostile_prophet_at_player_level"
+      },
+      "deserter": {
+        "trigger": "camp_at_night",
+        "action": "spawn_hostile_warrior_at_player_level"
+      },
+      "bounty_hunter": {
+        "trigger": "tavern_entry",
+        "action": "spawn_hostile_ranger_at_player_level"
+      }
+    },
+    "obsessed": {
+      "relics": {
+        "trigger": "relic_visible",
+        "action": "approach_nearest_relic"
+      },
+      "gold": {
+        "trigger": "gold_visible",
+        "action": "approach_nearest_gold"
+      },
+      "forbidden_texts": {
+        "trigger": "grimoire_visible",
+        "action": "approach_nearest_grimoire"
+      },
+      "precious_stones": {
+        "trigger": "gemstone_visible",
+        "action": "approach_nearest_gemstone"
+      },
+      "reflections": {
+        "trigger": "mirror_visible",
+        "action": "approach_nearest_mirror"
+      },
+      "sacred_sites": {
+        "trigger": "altar_visible",
+        "action": "approach_nearest_altar"
+      },
+      "old_bones": {
+        "trigger": "skeleton_visible",
+        "action": "approach_nearest_skeleton"
+      },
+      "open_flames": {
+        "trigger": "fire_visible",
+        "action": "approach_nearest_fire"
+      }
+    },
+    "phobia": {
+      "spiders": {
+        "trigger": "spider_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "water": {
+        "trigger": "deep_water_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "heights": {
+        "trigger": "ledge_detected_within_5ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "serpents": {
+        "trigger": "snake_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "blood": {
+        "trigger": "blood_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "rats": {
+        "trigger": "rat_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "corpses": {
+        "trigger": "corpse_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "firelight": {
+        "trigger": "open_flame_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "insects": {
+        "trigger": "insect_swarm_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      },
+      "wolves": {
+        "trigger": "wolf_detected_within_15ft",
+        "action": "bravado_dr_10",
+        "failure": "terrified",
+        "requires_awareness": true
+      }
+    },
+    "quirk": {
+      "counting": {
+        "trigger": "open_door",
+        "action": "count_aloud"
+      },
+      "whistling": {
+        "trigger": "sunrise",
+        "action": "whistle"
+      },
+      "knocking": {
+        "trigger": "enter_room",
+        "action": "knock_three_times"
+      },
+      "humming": {
+        "trigger": "begin_crafting",
+        "action": "hum_aloud"
+      },
+      "saluting": {
+        "trigger": "pass_shrine",
+        "action": "salute"
+      },
+      "coin_toss": {
+        "trigger": "reach_crossroads",
+        "action": "flip_coin"
+      },
+      "stargazing": {
+        "trigger": "nightfall",
+        "action": "look_up"
+      },
+      "prayer_before_meals": {
+        "trigger": "before_eating",
+        "action": "pray_aloud"
+      }
+    },
+    "vow": {
+      "mercy": {
+        "trigger": "kill_surrendered",
+        "action": "major_wound"
+      },
+      "honesty": {
+        "trigger": "lie",
+        "action": "major_wound"
+      },
+      "poverty": {
+        "trigger": "accept_payment",
+        "action": "major_wound"
+      },
+      "pacifism": {
+        "trigger": "deal_lethal_damage",
+        "action": "major_wound"
+      },
+      "silence": {
+        "trigger": "speak_aloud",
+        "action": "major_wound"
+      },
+      "temperance": {
+        "trigger": "drink_alcohol",
+        "action": "major_wound"
+      },
+      "loyalty": {
+        "trigger": "attack_ally",
+        "action": "major_wound"
+      },
+      "sanctuary": {
+        "trigger": "attack_in_temple",
+        "action": "major_wound"
+      },
+      "honor": {
+        "trigger": "attack_unaware_target",
+        "action": "major_wound"
+      },
+      "open_hand": {
+        "trigger": "equip_weapon",
+        "action": "major_wound"
+      },
+      "abstinence_from_magic": {
+        "trigger": "recite_psalm",
+        "action": "major_wound"
+      },
+      "burial_rites": {
+        "trigger": "loot_corpse",
+        "action": "major_wound"
+      },
+      "hospitality": {
+        "trigger": "refuse_shelter_to_traveler",
+        "action": "major_wound"
+      },
+      "stewardship": {
+        "trigger": "kill_nonhostile_animal",
+        "action": "major_wound"
+      },
+      "lawful_conduct": {
+        "trigger": "steal_item",
+        "action": "major_wound"
+      }
+    },
     "commandments": {
     "heal_sick": {
         "trigger": "cure_disease",

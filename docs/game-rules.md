@@ -1,6 +1,6 @@
 # Thaumaturge — level-one game rules (schema 54)
 
-The creator emits a playable starting build. It does not simulate turns, scene events, later advancement or crafting rolls. Only character, animal and mount display names are free text. Other inputs are selections, catalog IDs or constrained integers. Names never select a rule.
+The creator emits a playable starting build. It does not simulate turns, scene events, later advancement or crafting rolls. Only character, animal, mount and psalm display names are free text. Other inputs are selections, catalog IDs or constrained integers. Names never select a rule.
 
 ## Run and verify
 
@@ -53,7 +53,10 @@ profiles, caster sizes, effect variants and visual/audio descriptors.
    legal additions and the new **total** base Uri at zero extra increments.
 3. Append `makeEffect(id, Carrier::Projectile)` (or another selected carrier; implicit only with one mechanism) and set only the parameters supported by that
    variant. Optionally choose one descriptor per group: appearance, form,
-   motion, trail and sound. Call `finalizePsalm` after edits; it derives the name,
+   motion, trail and sound. A nonempty `customName` overrides the automatic
+   title; it is exported in `custom_name` and copied verbatim to `name`. Otherwise
+   titles follow the first effect in release order. Older schema-54 titles
+   remain valid when they match the original component-derived name. Call `finalizePsalm` after edits; it derives the name,
    effect summary, mechanical signature and cost. `psalmJson` provides the
    component breakdown. Descriptors change the name and presentation only,
    not legality, price, targeting or uniqueness.
@@ -136,9 +139,12 @@ are verified against the installed rules.
   do not populate the active memorized list until a short rest in play.
 - **Artificing (pp. 147–149).** Budget two hours, implements and three
   talents of each aspect. Endless plans assume an existing enchantment,
-  with the creator's normal charge range. DC is 30 minus charges and a
+  with 1–15 remaining charges (the game’s enchanter Intelligence range,
+  not the current artificer’s Intelligence). DC is 30 minus charges and a
   further 5 at an intersection. Small and medium vessels sustain 2 and
-  4 Uri without delay. The game applies the small-vessel recharge steps
+  4 Uri without delay. A limited connection (`power_limit_uri`, 1–4)
+  reduces the sustained rate to the lesser of supply and vessel. An
+  intersection helps the check, not the sustained rate. The game applies the small-vessel recharge steps
   (1, 20, 60 minutes) to the next three Uri above either threshold and
   rejects larger excesses. Perpetual and construct plans add one talent
   per Uri. For perpetual effects the game sets housing thresholds at

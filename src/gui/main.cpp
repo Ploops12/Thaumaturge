@@ -143,7 +143,7 @@ void App::dialog() {
         for (auto& v : options) {
             auto& q = gameCatalog()["profiles"][v];
             string label = pretty(v);
-            if (q["kind"] == "guardian")
+            if (q["kind"] == "guardian" && title != "Ally")
                 label += "   ·   " + q["range_ft"].asString() + " ft     STR " + q["attributes"][5].asString() +
                          "    SPD " + q["attributes"][3].asString();
             auto& [desc, height] = rows[&v - options.data()];

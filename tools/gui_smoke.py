@@ -158,6 +158,8 @@ def staged_psalm():
     click(119, 270)  # Burning field can only bind to Area
     click(1610, 110)
     click(96, 249)  # Crimson
+    click(810, 1044)
+    xdo("type", "--delay", 55, "Emberfall")
     shot("themed")
     click(1650, 1044)
 
@@ -193,7 +195,7 @@ def exercise(job, race):
             click(410, 440)  # Saved psalm
             shot("artifice")
             click(165, 518)
-            click(165, 632)
+            click(165, 714)
             shot("enchanted")
             click(1650, 975)
             shot("saved")
@@ -239,6 +241,8 @@ def exercise(job, race):
             assert book["artifices"][0]["psalm"] == book["psalms"][0]
             assert book["psalms"][0]["effects"][0]["id"] == "heat"
             staged = book["psalms"][1]
+            assert staged["name"] == staged["custom_name"] == "Emberfall"
+            assert book["psalms"][0]["name"] == "Touch of Flame"
             assert staged["delivery"] == "series"
             assert [(e["id"], e["delivery"], e["stage"]) for e in staged["effects"]] == [
                 ("heat", "projectile", 1), ("burning_field", "area_of_effect", 2)]

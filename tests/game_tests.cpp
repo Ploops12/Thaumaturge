@@ -137,6 +137,19 @@ void spells() {
     auto rune = spell("fire", "heat");
     rune.mechanisms = {Rune{Trigger::Approach}};
     assert(finalizePsalm(c, rune, false, error) && rune.uriCost == 3);
+    assert(rune.name == "Rune of Flame");
+    auto named = rune;
+    named.customName = "the last watch";
+    assert(finalizePsalm(c, named, false, error));
+    assert(named.name == named.customName && named.signature == rune.signature && named.uriCost == rune.uriCost);
+    auto record = psalmJson(c, named);
+    assert(readPsalm(c, record).customName == named.customName);
+    record["name"] = "forged";
+    rejects([&] { readPsalm(c, record); });
+    named.customName = "First\nSecond";
+    assert(!finalizePsalm(c, named, false, error));
+    named.customName.clear();
+    assert(finalizePsalm(c, named, false, error) && named.name == rune.name);
     auto badRune = psalmJson(c, rune);
     badRune["mechanisms"][0]["trigger"] = "any trigger";
     rejects([&] { readPsalm(c, badRune); });
@@ -276,6 +289,8 @@ void presets() {
     for (auto& t : traitDefinitions()) {
         if (!t.requiresVariant)
             continue;
+        if (t.id == "insane" || t.id == "vow")
+            assert(presetOptions(t.id).size() >= 10);
         c.traits = {{"attractive", {}}, {"legendary", {}}, {t.id, {}}};
         assert(!validateTraits(c, error));
         for (auto& id : presetOptions(t.id)) {

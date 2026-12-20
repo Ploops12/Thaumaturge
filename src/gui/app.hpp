@@ -3,6 +3,7 @@
 
 string bindingEffects(const Character&, const Artifice&);
 string potionEffects(const Formula&);
+string traitNote(const string& key, const string& id);
 string equipmentSummary(const Character&, const EquipmentDefinition&);
 string equipmentDetail(const EquipmentDefinition&);
 struct App : UI {

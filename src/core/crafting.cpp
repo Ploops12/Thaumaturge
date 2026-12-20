@@ -166,11 +166,19 @@ J artificeJson(const Character& c, const Artifice& a) {
     if (a.kind == "endless") {
         check(a.vessel == "small" || a.vessel == "medium", "Choose an enchanted vessel.");
         check(a.power == "ley_line" || a.power == "intersection", "Select a power connection.");
-        check(a.charges >= 1 && a.charges <= c.attributes[2],
-              "Choose the charges already on the enchantment (up to Intelligence).");
+        // These charges belong to an already enchanted item, not to a new
+        // enchantment cast by the artificer. The original enchanter may differ.
+        check(a.charges >= 1 && a.charges <= 15, "Choose the existing enchantment's charge count (1–15).");
         check(a.control.empty() && !a.command, "Endless items cannot use construct controls.");
-        int excess = cost - (a.vessel == "small" ? 2 : 4);
-        check(excess <= 3, "This vessel cannot sustain this psalm. Choose a larger vessel or reduce Uri.");
+        int vesselLimit = a.vessel == "small" ? 2 : 4;
+        check(a.powerLimit >= 0 && a.powerLimit <= 4, "Invalid ley line capacity.");
+        int sustainable = a.powerLimit ? min(vesselLimit, a.powerLimit) : vesselLimit;
+        int excess = cost - sustainable;
+        check(cost - vesselLimit <= 3,
+              "The vessel cannot sustain this psalm. Choose a larger vessel or reduce Uri.");
+        check(excess <= 3, "The power connection is too weak. Raise its supply or reduce Uri.");
+        if (a.powerLimit)
+            out["power_limit_uri"] = a.powerLimit;
         out["requires"] = "matching_enchanted_item";
         out["vessel"] = a.vessel;
         out["power"] = a.power;
@@ -181,7 +189,8 @@ J artificeJson(const Character& c, const Artifice& a) {
         out["exclusive"] = true;
         out["on_power_loss"] = "suspend_until_reconnected";
     } else {
-        check(a.power.empty() && !a.charges, "Only endless enchantments use a power line and charges.");
+        check(a.power.empty() && !a.charges && !a.powerLimit,
+              "Only endless enchantments use a power line and charges.");
         out["source_extra"] = cost;
         if (a.kind == "perpetual") {
             check(a.control.empty() &&
@@ -260,7 +269,7 @@ Designs readDesigns(const Character& c, const J& j) {
     for (auto& a : j["artifices"])
         book.artifices.push_back({a["kind"].asString(), a["vessel"].asString(), a["power"].asString(),
                                   a["control"].asString(), a["charges"].asInt(), a["command"].asBool(),
-                                  readPsalm(c, a["psalm"])});
+                                  readPsalm(c, a["psalm"]), a.get("power_limit_uri", 0).asInt()});
     return book;
 }
 } // namespace thaumaturge

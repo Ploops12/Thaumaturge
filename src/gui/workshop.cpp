@@ -53,10 +53,15 @@ string limits(const Character& c, bool bound = false) {
 } // namespace
 string bindingEffects(const Character& c, const Artifice& a) {
     auto spell = psalmJson(c, a.psalm);
-    string result = a.kind == "perpetual"
-                        ? (a.command ? "Continuous until toggled by Selah. " : "Continuous while powered. ")
-                    : a.kind == "construct" ? "Permanent body. " + pretty(a.control) + " control. "
-                                            : "Recharges from " + pretty(a.power) + ". ";
+    string result =
+        a.kind == "perpetual" ? (a.command ? "Continuous until toggled by Selah. " : "Continuous while powered. ")
+        : a.kind == "construct"
+            ? "Permanent body. " + pretty(a.control) + " control. "
+            : (a.vessel.empty() ? "Choose an enchanted vessel" : pretty(a.vessel) + " vessel") +
+                  (a.power.empty()
+                       ? string(". ")
+                       : " · " + pretty(a.power) +
+                             (a.powerLimit ? " (" + to_string(a.powerLimit) + " Uri sustained)" : "") + ". ");
     for (auto& stage : spell["mechanisms"]) {
         result += pretty(stage["id"].asString());
         for (auto key : {"range_ft", "radius_ft"})
@@ -1115,8 +1120,7 @@ void App::workshop(R r) {
         for (const auto& effect : s.effects)
             parts.push_back(effectId(effect));
         paragraph(f, pretty(s.aspect) + "  /  " + join(parts, " + "), ink, 17);
-        if (!s.descriptors.empty())
-            paragraph(f, view.spell.name, dim, 14);
+        paragraph(f, view.spell.name, oxblood, 18);
     }
     if (!view.error.empty())
         paragraph(f, view.error, s.effects.empty() ? dim : red);
@@ -1212,6 +1216,15 @@ void App::workshop(R r) {
     }
     finish(f);
     rule(r.x, foot - 5, r.width, line);
+    text("Psalm name", r.x + 155, foot + 13, 19, cream, 2);
+    auto title = s.customName;
+    if (field({r.x + 286, foot + 5, z - r.x - 304, 41}, "psalm_title", title,
+              view.error.empty() ? "Auto: " + view.spell.name : "Optional · leave blank for automatic naming")) {
+        auto next = *draft;
+        next.spell.customName = title;
+        next.spell.name.clear();
+        record(next);
+    }
     if (button({r.x, foot + 5, 117, 41}, "Cancel")) {
         if (edits.empty())
             draft.reset();

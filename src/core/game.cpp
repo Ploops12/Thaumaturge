@@ -424,6 +424,77 @@ int priceEffect(const Character& c, const PsalmDefinition& p, const PsalmEffect&
         row["minutes"] = 30 * (1 + n);
     return (size == "large" || size == "huge" ? 4 : 2) + n;
 }
+std::string titleCase(std::string text) {
+    bool capital = true;
+    for (char& ch : text) {
+        if (ch == '_')
+            ch = ' ';
+        if (capital && ch >= 'a' && ch <= 'z')
+            ch -= 32;
+        capital = ch == ' ';
+    }
+    return text;
+}
+// Describe the first effect in release order, not the order in which the player edited it.
+std::string psalmTitle(const PsalmDefinition& p, const J& spell) {
+    const J* first = &spell["effects"][0];
+    for (auto& row : spell["effects"])
+        if (row["stage"].asInt() < (*first)["stage"].asInt())
+            first = &row;
+    auto id = (*first)["id"].asString();
+    auto method = (*first)["delivery"].asString();
+    static const std::map<std::string, std::string> subjects{{"heat", "Flame"},
+                                                             {"cold", "Frost"},
+                                                             {"electric", "Lightning"},
+                                                             {"blunt", "Force"},
+                                                             {"metaphysical", "Spirit"},
+                                                             {"poison", "Venom"},
+                                                             {"heal_wound", "Healing"},
+                                                             {"restore_fatigue", "Renewal"},
+                                                             {"burning_field", "Burning Ground"},
+                                                             {"lift_curse", "Release"}};
+    auto subject = subjects.contains(id) ? subjects.at(id) : titleCase(id);
+    // Size is part of the variant ID, but belongs before the object in a title.
+    auto size = (*first).get("size", "").asString();
+    if (!size.empty() && id.ends_with("_" + size)) {
+        auto base = id.substr(0, id.size() - size.size() - 1);
+        if (base == "conjure_wall")
+            base = "wall";
+        else if (base == "illusion_decoy")
+            base = "illusory_double";
+        else if (base == "mend_armor")
+            base = "armor_mending";
+        else if (base == "move_object")
+            base = "telekinesis";
+        else if (base == "possess_living")
+            base = "possession";
+        else if (base == "bind_spirit")
+            base = "spirit_binding";
+        else if (base == "reverse_flesh_change")
+            base = "restoration";
+        if (size == "miniscule")
+            size = "minuscule";
+        if (size == "area")
+            size = "encircling";
+        subject = titleCase(size + " " + base);
+    }
+    std::string title;
+    if ((*first)["kind"] == "summon")
+        title = "Summon " + subject;
+    else if (method == "rune" || method == "sigil")
+        title = titleCase(method) + " of " + subject;
+    else if (subjects.contains(id) && id != "burning_field")
+        title = (method == "contact" ? "Touch of " : method == "projectile" ? "Bolt of " : "Circle of ") + subject;
+    else
+        title = subject;
+    if (p.descriptors.contains("appearance"))
+        title = titleCase(p.descriptors.at("appearance")) + " " + title;
+    else if (p.descriptors.contains("motion"))
+        title = titleCase(p.descriptors.at("motion")) + " " + title;
+    if (!p.targetItem.empty())
+        title += " of the " + titleCase(p.targetItem);
+    return title;
+}
 J compile(const Character& c, const PsalmDefinition& p, bool cantrip) {
     J out;
     require(!cantrip || p.targetItem.empty(), "An item psalm is not a cantrip");
@@ -584,19 +655,21 @@ J compile(const Character& c, const PsalmDefinition& p, bool cantrip) {
         label += " invoke " + a;
     out["signature"] =
         name.substr(prefix) + " " + summary + label + (p.targetItem.empty() ? "" : " for " + p.targetItem);
-    out["name"] = name + " " + summary + label + (p.targetItem.empty() ? "" : " for " + p.targetItem);
     out["effect"] = summary;
     out["uri_cost"] = int(cost);
-    auto title = out["name"].asString();
-    bool capital = true;
-    for (auto& ch : title) {
-        if (ch == '_')
-            ch = ' ';
-        else if (capital && ch >= 'a' && ch <= 'z')
-            ch = char(ch - 'a' + 'A');
-        capital = ch == ' ';
+    if (!p.customName.empty()) {
+        require(p.customName.find_first_not_of(' ') != std::string::npos &&
+                    std::none_of(p.customName.begin(), p.customName.end(),
+                                 [](unsigned char ch) { return ch < 32 || ch == 127; }),
+                "Use a single line of visible text for the psalm name.");
+        out["custom_name"] = p.customName;
+        out["name"] = p.customName;
+    } else {
+        // Preserve exact, previously generated schema-54 titles on reimport.
+        auto oldTitle =
+            titleCase(name + " " + summary + label + (p.targetItem.empty() ? "" : " for " + p.targetItem));
+        out["name"] = p.name == oldTitle ? oldTitle : psalmTitle(p, out);
     }
-    out["name"] = title;
 
     int discount = p.mechanisms.size() > 1 && selectedClassAbilityPoints(c, "Multiphasic Casting") ? lowest : 0;
     out["multiphasic_discount"] = discount;
@@ -690,6 +763,8 @@ J psalmJson(const Character& c, const PsalmDefinition& p) {
 }
 PsalmDefinition readPsalm(const Character& c, const J& j) {
     PsalmDefinition p;
+    p.customName = j.get("custom_name", "").asString();
+    p.name = j["name"].asString();
     for (auto& a : j["aspects"])
         if (p.aspect.empty())
             p.aspect = a.asString();

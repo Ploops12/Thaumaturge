@@ -41,6 +41,9 @@ vector<pair<string, Skill>> skillList(const Character& c, int attribute, const s
 } // namespace
 string App::describeOption(const string& id) {
     auto& db = gameCatalog();
+    for (auto& trait : traitDefinitions())
+        if (trait.requiresVariant && title == pretty(trait.id) && db["presets"][trait.id].isMember(id))
+            return traitNote(trait.id, id);
     if (db["commandment_descriptions"].isMember(id))
         return db["commandment_descriptions"][id].asString() + "  ·  +1 Favor";
     auto& q = db["profiles"][id];
@@ -350,9 +353,7 @@ void App::sheet(R r) {
                 string detail = def.summary;
                 if (t.details.contains("variant")) {
                     auto variant = t.details.at("variant");
-                    auto& v = gameCatalog()["presets"][t.id][variant];
-                    detail += " " + pretty(variant) + " · " +
-                              pretty(v["trigger"].asString() + " → " + v["action"].asString());
+                    detail += " " + pretty(variant) + " · " + traitNote(t.id, variant);
                 }
                 entry(left, def.name, detail);
             }
@@ -428,9 +429,6 @@ void App::sheet(R r) {
     auto right = column(3, "skills");
     heading(right, S::Skills, "Skills");
     auto grants = startingSkillGrants(c);
-    int scale = 1;
-    for (auto& s : c.skills)
-        scale = max(scale, totalSkillValue(c, s));
     for (int i = 0; i < 6; ++i) {
         auto rows = skillList(c, i);
         if (rows.empty())
@@ -442,17 +440,12 @@ void App::sheet(R r) {
         for (auto& [key, s] : rows) {
             int total = totalSkillValue(c, s);
             auto row = right.row(23, 1);
-            float bar = row.width * .32f, end = row.x + row.width, zero = end - bar - 30;
+            float end = row.x + row.width, span = row.width * .35f;
             box(row, hit(row) ? honey : Fade(cream, .45f));
-            text(pretty(key), row.x + 6, row.y + 3, 14, ink, 0, zero - row.x - 10);
-            box({zero, row.y + 8, bar, 7}, Fade(ochre, .19f));
-            float axis = zero + (c.knowledgeSkillPenalty ? bar * 3 / (scale + 3) : 0);
-            float step = (zero + bar - axis) / scale;
-            if (total > 0)
-                box({axis, row.y + 8, step * total, 7}, ochre);
-            if (total < 0)
-                box({axis + step * total, row.y + 8, -step * total, 7}, red);
-            stroke(axis, row.y + 6, axis, row.y + 17, ink, 1);
+            text(pretty(key), row.x + 6, row.y + 3, 14, ink, 0, row.width - span - 42);
+            float pitch = min(10.f, span / max(1, abs(total)));
+            for (int j = 0; j < abs(total); j++)
+                diamond(end - 36 - j * pitch, row.y + 11, pitch * .38f, total < 0 ? red : ochre);
             text(to_string(total), end - 4, row.y + 2, 15, total < 0 ? red : ink, 2, 25, 1);
             if (hit(row)) {
                 auto sources = modifiers(c, s, grants);

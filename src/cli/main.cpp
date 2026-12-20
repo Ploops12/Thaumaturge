@@ -389,8 +389,15 @@ static PsalmDefinition buildPsalm(const Character& c, Book book) {
             for (auto& x : preview[field])
                 std::cerr << " • " << x["id"].asString() << " +" << x["uri"];
         std::cerr << '\n';
-        if (selectOption("Confirm psalm", {"accept", "rebuild"}) == "accept")
+        auto decision = selectOption("Confirm psalm", {"accept", "rebuild", "name"});
+        if (decision == "accept")
             return p;
+        if (decision == "name") {
+            std::cerr << "Psalm name (blank keeps the automatic title): ";
+            if (!std::getline(std::cin, p.customName)) throw std::runtime_error("Missing psalm name");
+            if (finalizePsalm(c, p, cantrip, error)) return p;
+            std::cerr << error << '\n';
+        }
     }
 }
 static void classPsalms(Character& c, Book book, int count) {

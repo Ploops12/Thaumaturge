@@ -73,7 +73,7 @@ void App::savedWorks(Flow& f) {
         } else if (tab == 1) {
             const auto& obj = p.designs.artifices.at(i);
             key = obj.kind + ":" + obj.psalm.name + ":" + obj.vessel + ":" + obj.power + ":" + obj.control + ":" +
-                  to_string(obj.charges) + ":" + to_string(obj.command);
+                  to_string(obj.charges) + ":" + to_string(obj.command) + ":" + to_string(obj.powerLimit);
         } else {
             const auto& potion = p.designs.formulas.at(i);
             key = potion.aspect + ":" + potion.delivery + ":" + potion.effect + ":" + potion.result;
@@ -295,7 +295,7 @@ void App::laboratory(R r) {
                 : "Endless items recharge, perpetual vessels radiate a constant effect, and constructs become permanent objects.",
             ink, 17);
         header("II    Bind a psalm");
-        if (button(f.row(43), relic.psalm.aspect.empty() ? "Compose a psalm" : pretty(relic.psalm.name), 3,
+        if (button(f.row(43), relic.psalm.aspect.empty() ? "Compose a psalm" : relic.psalm.name, 3,
                    "Open the psalm editor", !relic.kind.empty()))
             compose(PsalmUse::Artifice);
         auto reuse = [&](const PsalmDefinition& spell, string group) {
@@ -320,14 +320,34 @@ void App::laboratory(R r) {
                 reuse(s, pretty(item.id));
         }
         if (relic.kind == "endless") {
-            header("III    Enchanted vessel & external power");
-            pick(relic.vessel, "small", "No delay to 2 Uri. Supports up to 5 Uri.");
-            pick(relic.vessel, "medium", "No delay to 4 Uri. Supports up to 7 Uri.");
-            pick(relic.power, "ley_line", "An ordinary connection. Difficulty 30 minus existing charges.");
-            pick(relic.power, "intersection", "Intersecting ley lines reduce difficulty by a further 5.");
-            step(f, "Existing charges", relic.charges, 1, c.attributes[2]);
+            header("III    Enchanted vessel");
+            pick(
+                relic.vessel, "small",
+                "Small or smaller · up to 2 Uri without delay. At 3 / 4 / 5 Uri, recharge for 1 / 20 / 60 minutes.");
+            pick(relic.vessel, "medium",
+                 "Medium · up to 4 Uri without delay. At 5 / 6 / 7 Uri, recharge for 1 / 20 / 60 minutes.");
+            step(f, "Charges left on the existing enchantment   ·   -1 DC each", relic.charges, 1, 15);
+            header("IV    External power");
+            pick(relic.power, "ley_line",
+                 "Connect to a nearby ley line. The enchantment stops if the connection is lost.");
+            pick(relic.power, "intersection",
+                 "Work at a ley line intersection for a further -5 DC. Power is still required after crafting.");
+            auto supply = f.row(35);
+            float half = supply.width / 2;
+            if (button({supply.x, supply.y, half - 3, 35}, "Full supply", !relic.powerLimit ? 2 : 0))
+                relic.powerLimit = 0;
+            if (button({supply.x + half, supply.y, half, 35}, "Limited supply", relic.powerLimit ? 2 : 0) &&
+                !relic.powerLimit)
+                relic.powerLimit = 1;
+            if (relic.powerLimit)
+                step(f, "Sustained power   ·   the lower of supply and vessel sets recharge", relic.powerLimit, 1,
+                     4, " Uri");
         } else if (relic.kind == "perpetual") {
-            header("III    Housing & activation");
+            header("III    Fine housing");
+            paragraph(
+                f,
+                "At craft time set a single piece of Source worth at least one talent per Uri in the housing. A significantly better substrate or housing grants advantage.",
+                ink);
             pick(relic.vessel, "silver", "For psalms up to 2 Uri.");
             pick(relic.vessel, "adamantine", "Jewelled setting for up to 4 Uri.");
             pick(relic.vessel, "cyclops_eye", "Rare housing for greater works. Excess quality grants advantage.");
@@ -421,8 +441,39 @@ void App::laboratory(R r) {
             stat("Uri", to_string(relic.psalm.uriCost));
             stat("Total Source",
                  to_string(3 * v["source_by_aspect"].size() + v["source_extra"].asInt()) + " talents");
-            if (v.isMember("cooldown_seconds"))
-                stat("Recharge", to_string(v["cooldown_seconds"].asInt() / 60) + " min");
+            if (relic.kind == "endless") {
+                stat("Vessel",
+                     pretty(relic.vessel) + " · " + to_string(relic.vessel == "small" ? 2 : 4) + " Uri sustained");
+                stat("Power", pretty(relic.power) + (relic.powerLimit
+                                                         ? " · " + to_string(relic.powerLimit) + " Uri sustained"
+                                                         : " · full supply"));
+                stat("Study difficulty",
+                     "30 - " + to_string(relic.charges) + (relic.power == "intersection" ? " - 5" : ""));
+                int seconds = v["cooldown_seconds"].asInt();
+                stat("Recharge", seconds ? to_string(seconds / 60) + " min" : "Immediate");
+                paragraph(
+                    q,
+                    "Unlimited uses while powered. A broken connection suspends the effect until restored. No other enchantments or Thaumaturgy can be added.",
+                    ink, 15);
+            } else if (relic.kind == "perpetual") {
+                stat("Housing", pretty(relic.vessel));
+                stat("Source substrate", to_string(v["source_extra"].asInt()) + " talents in one piece");
+                paragraph(q,
+                          v["application"] == "closest_contact"
+                              ? "Continuously affects the one creature or object in closest contact."
+                          : v["application"] == "continuous_beam"
+                              ? "A continuous beam affects the target while aimed at it."
+                              : "The field continuously affects eligible targets or the space within its radius.",
+                          ink, 15);
+                if (relic.command)
+                    paragraph(q, "Anyone can speak Selah to suspend or resume the effect (+3 DC).");
+            } else {
+                stat("Control", pretty(relic.control));
+                paragraph(
+                    q,
+                    "The body and its timed properties persist. Replay, reverse or delay additional actions on the construct itself.",
+                    ink, 15);
+            }
             if (v.isMember("attunement_limit"))
                 stat("Attunement limit", v["attunement_limit"].asString());
             for (auto& a : v["study_by_aspect"].getMemberNames())
