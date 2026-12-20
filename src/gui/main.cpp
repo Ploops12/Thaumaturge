@@ -102,19 +102,19 @@ void App::dialog() {
     active = true;
     box({0, 0, w, h}, Fade(deep, .67f));
     bool list = modal == "picker";
-    float mw = list ? 626 : modal == "settings" ? 428 : 540, mh = modal == "settings" ? 230 : 174;
+    float mw = list ? 820 : modal == "settings" ? 490 : 660, mh = modal == "settings" ? 285 : 174;
     vector<pair<string, float>> rows;
     if (list) {
         mh = 72;
         for (auto& id : options) {
             auto desc = describeOption(id);
             Flow check{0, 25, mw - 36 - 16 - 50};
-            paragraph(check, desc, ink, 14, true);
-            float height = max(51.f, check.y + 2);
+            paragraph(check, desc, ink, 17, true);
+            float height = max(51.f, check.y + 7);
             rows.emplace_back(desc, height);
             mh += height + 4;
         }
-        mh = min(mh, min(492.f, h - 80));
+        mh = min(mh, h - 180);
     } else if (modal == "confirm") {
         Flow measure{0, 0, mw - 36};
         paragraph(measure, title, ink, 17, true);
@@ -155,7 +155,7 @@ void App::dialog() {
             insignia(row.x + 19, cy, 10, v, gold);
             text(label, row.x + 42, row.y + 4, 17, v == selected ? gold : oxblood, 2, row.width - 50);
             Flow copy{row.x + 42, row.y + 25, row.width - 50};
-            paragraph(copy, desc, v == selected ? cream : ink, 14);
+            paragraph(copy, desc, v == selected ? cream : ink, 17);
             if (action(row, locked ? disabledChoices.at(v) : desc, !locked))
                 result = v;
         }
@@ -170,6 +170,9 @@ void App::dialog() {
             contrast = !contrast;
         if (button(f.row(35, 5), still ? "Reduced motion: On" : "Reduced motion: Off", still ? 2 : 0))
             still = !still;
+        bool full = IsWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
+        if (button(f.row(35, 5), full ? "Switch to windowed   ·   F11" : "Fill display   ·   F11", 3))
+            ToggleBorderlessWindowed();
         small(f, "Interface size");
         for (int i = 0; i < 3; i++) {
             float z = .9f + i * .1f;
@@ -211,6 +214,8 @@ void App::dialog() {
     }
 }
 void App::frame() {
+    if (IsKeyPressed(KEY_F11))
+        ToggleBorderlessWindowed();
     begin();
     if (page > b.frontier())
         go(b.frontier());
@@ -255,7 +260,7 @@ void App::frame() {
     if (button({110, 10, 80, 34}, "Redo", 3, "Ctrl + Y", draft ? !redos.empty() : session.canRedo()))
         history(true);
     if (!workshopOpen) {
-        if (button({w - 193, 10, 80, 34}, "Reset", 3))
+        if (button({w - 242, 10, 80, 34}, "Reset", 3))
             confirm("Start over? Unexported changes will be lost.", [this] {
                 session = CreationSession{};
                 brew = {};
@@ -271,30 +276,39 @@ void App::frame() {
                 category = "all";
                 go(S::Race);
             });
-        if (button({w - 107, 10, 83, 34}, "Display", 3)) {
+        if (button({w - 156, 10, 83, 34}, "Display", 3)) {
             modal = "settings";
             resetFocus();
         }
-        float cell = (w - 48) / pages.size();
+        if (button({w - 67, 10, 43, 34}, "X", 3, "Exit character creator")) {
+            if (dirty)
+                confirm("Exit without exporting your current changes?", [this] { quit = true; });
+            else
+                quit = true;
+        }
+        float cell = (w - 88) / pages.size();
         for (int i = 0; i < int(pages.size()); i++) {
             bool on = page == S(i), unlocked = S(i) <= b.frontier();
-            R tabBox{25 + i * cell, 54, cell - 3, 46};
+            R tabBox{45 + i * cell, 54, cell - 3, 46};
             if (on || hit(tabBox))
                 card(tabBox, on ? oxblood : night, gold);
             if (on)
                 diamond(tabBox.x + tabBox.width / 2, 101, 5, gold);
             if (i)
                 diamond(tabBox.x - 2, 77, 3, line);
-            center(tabBox, pages[i],
-                   on         ? gold
-                   : unlocked ? cream
-                              : Color{173, 145, 116, 255},
-                   min(20.f, cell / 5.5f), 2);
+            Color tint = on ? gold : unlocked ? cream : Color{173, 145, 116, 255};
+            float cx = tabBox.x + (tabBox.width - width(pages[i], 22, 2) - 40) / 2 + 14;
+            if (S(i) == S::Equipment)
+                emblem(cx, 77, 15, 6, tint);
+            else
+                insignia(cx, 77, 15, S(i) == S::Race ? "Race" : S(i) == S::Skills ? "Skills" : pages[i], tint);
+            text(pages[i], cx + 26, 63, 22, tint, 2);
             if (action(tabBox, unlocked ? "" : "Complete " + pages[int(b.frontier())] + " first.", unlocked) && !on)
                 go(S(i));
         }
     }
-    R body{39, top + 18, w - 78, bottom - top - 34};
+    float inset = max(46.f, (w - 2070) / 2);
+    R body{inset, top + 18, w - 2 * inset, bottom - top - 34};
     if (workshopOpen) {
         if (draft)
             workshop({body.x, body.y, body.width, h - body.y - 8});
@@ -309,7 +323,7 @@ void App::frame() {
             sheet(body);
         else
             editor(body);
-        if (button({26, h - 48, 118, 36}, "<   Back", 3, "Alt + Left", page != S::Race))
+        if (button({46, h - 50, 162, 40}, "<   Back", 3, "Alt + Left", page != S::Race))
             go(S(int(page) - 1));
         bool finalPage = page == S::Review;
         bool can = finalPage ? b.ready() : page < b.frontier();
@@ -333,11 +347,11 @@ void App::frame() {
             else
                 note = "Chapter " + to_string(int(page) + 1) + " of " + to_string(pages.size());
         }
-        R footer{158, h - 49, w - 392, 38};
-        center(footer, note, can ? cream : gold, 17, 2);
+        R footer{222, h - 50, w - 498, 40};
+        center(footer, note, can ? cream : gold, 19, 2);
         if (hit(footer))
             tip = note;
-        if (button({w - 213, h - 49, 186, 38}, finalPage ? "Export JSON" : pages[int(page) + 1] + "   >", 4,
+        if (button({w - 262, h - 50, 216, 40}, finalPage ? "Export JSON" : pages[int(page) + 1] + "   >", 4,
                    can ? "" : note, can)) {
             if (finalPage)
                 exportDialog();
@@ -366,10 +380,17 @@ int main(int, char** argv) try {
     gameCatalog();
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
     SetTraceLogLevel(LOG_WARNING);
-    InitWindow(1440, 900, "Thaumaturge | Character Creator");
+    InitWindow(1920, 1080, "Thaumaturge | Character Creator");
     if (!IsWindowReady())
         return 1;
-    SetWindowMinSize(1024, 720);
+    SetWindowMinSize(1280, 720);
+    // Leave the desktop accessible when F11 restores the decorated window.
+    if (GetMonitorWidth(GetCurrentMonitor()) <= 1920 || GetMonitorHeight(GetCurrentMonitor()) <= 1080) {
+        SetWindowSize(1600, 900);
+        auto position = GetMonitorPosition(GetCurrentMonitor());
+        SetWindowPosition(position.x + 40, position.y + 40);
+    }
+    ToggleBorderlessWindowed();
     SetExitKey(KEY_NULL);
     SetTargetFPS(60);
     App app;

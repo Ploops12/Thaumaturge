@@ -16,13 +16,23 @@ void App::arts(R r) {
     float cell = r.width / 3;
     for (int i = 0; i < 3; i++) {
         R slot{r.x + cell * i, r.y, cell - 6, 51};
-        if (button(slot, paths[i], i == artsTab ? 1 : 3) && i != artsTab) {
+        static const Options subtitles{"Shape a prayer from aspects, deliveries and effects",
+                                       "Bind a psalm to an item or a permanent body",
+                                       "Combine reagents, delivery and outcome"};
+        const Color accents[] = {{102, 34, 26, 255}, {105, 63, 26, 255}, {39, 78, 63, 255}};
+        card(slot, i == artsTab ? accents[i] : hit(slot) ? dim : night, i == artsTab ? gold : line);
+        diamond(slot.x + 33, slot.y + 25, 23, accents[i]);
+        insignia(slot.x + 33, slot.y + 25, 16, paths[i], gold);
+        text(paths[i], slot.x + 66, slot.y + 3, 21, gold, 2);
+        text(subtitles[i], slot.x + 66, slot.y + 28, 15, cream, 0, slot.width - 80);
+        if (i == artsTab)
+            rule(slot.x, slot.y + 49, slot.width, gold);
+        if (action(slot, subtitles[i]) && i != artsTab) {
             artsTab = i;
             editingDesign = -1;
             scroll["arts"] = {};
             scroll["recipe"] = {};
         }
-        insignia(slot.x + 27, slot.y + 25, 16, paths[i], gold);
     }
     r.y += 65;
     r.height -= 65;
@@ -30,10 +40,22 @@ void App::arts(R r) {
         laboratory(r);
         return;
     }
-    auto f = panel("arts", r);
+    float split = r.width * .42f;
+    auto f = panel("arts", {r.x, r.y, split - 12, r.height});
     spells(f);
-    savedWorks(f);
     finish(f);
+    stroke(r.x + split, r.y, r.x + split, r.y + r.height, line, 1);
+    auto book = panel("psalter", {r.x + split + 16, r.y, r.width - split - 16, r.height});
+    auto heading = book.row(65);
+    card(heading, night, gold);
+    insignia(heading.x + 38, heading.y + 32, 23, "Psalms", gold);
+    text("The psalter", heading.x + 80, heading.y + 14, 28, gold, 2);
+    if (button({heading.x + heading.width - 235, heading.y + 11, 220, 43}, "+ Add psalm", 4))
+        compose(PsalmUse::Design);
+    savedWorks(book);
+    if (p.designs.psalms.empty())
+        paragraph(book, "Add a psalm to compose a new work. Ordinary psalms do not fill class slots.", ink, 18);
+    finish(book);
 }
 void App::savedWorks(Flow& f) {
     auto record = [&](string name, string info, int i, int tab) {
@@ -165,12 +187,17 @@ void App::laboratory(R r) {
     bool alchemy = artsTab == 2;
     if (c.characterClass != "magus")
         relic.command = false;
-    float w = r.width * .62f;
+    float w = r.width * .60f;
+    stroke(r.x + w + 2, r.y, r.x + w + 2, r.y + r.height, line, 1);
     auto f = panel("recipe", {r.x, r.y, w, r.height});
+    int phase = 0;
     auto header = [&](string title) {
         auto row = f.row(32);
-        card(row, night, line);
-        text(title, row.x + 16, row.y + 5, 19, gold, 2, row.width - 26);
+        card(row, alchemy ? Color{39, 78, 63, 255} : Color{92, 52, 24, 255}, line);
+        emblem(row.x + 21, row.y + 16, 12,
+               alchemy ? array{0, 7, 3, 5}.at(phase % 4) : array{4, 5, 6, 0}.at(phase % 4), gold);
+        ++phase;
+        text(title, row.x + 46, row.y + 5, 19, gold, 2, row.width - 54);
     };
     if (alchemy) {
         auto& data = gameCatalog()["alchemy"];
@@ -328,10 +355,10 @@ void App::laboratory(R r) {
     text(alchemy ? "One dose · base cost" : "Power & materials", q.x + 102, top.y + 55, 16, gold, 1);
     bool valid = false;
     auto stat = [&](string label, string amount) {
-        auto row = q.row(30, 5);
-        text(label, row.x, row.y + 4, 16, dim);
+        auto row = q.row(34, 6);
+        text(label, row.x, row.y + 4, 18, dim);
         text(amount, row.x + row.width - 6, row.y, 21, oxblood, 2, row.width * .63f, 1);
-        rule(row.x, row.y + 29, row.width, line);
+        rule(row.x, row.y + 33, row.width, line);
     };
     auto supplies = [&](const Json::Value& plan) {
         int source = 0, reagents = 0;

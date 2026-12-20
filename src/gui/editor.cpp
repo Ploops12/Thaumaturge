@@ -58,16 +58,18 @@ string traitNote(const string& key, const string& id) {
 void App::editor(R r) {
     if (page == S::Race || page == S::Class) {
         bool race = page == S::Race;
-        float left = clamp(r.width * .39f, 220.f, 330.f);
+        float left = r.width * (race ? .175f : .137f);
+        int count = race ? raceDefinitions().size() : classDetails().size();
+        float stride = min(race ? 60.f : 100.f, (r.height - 12) / count);
         auto list = panel("catalog", {r.x, r.y, left, r.height});
         auto option = [&](string id, string label, string detail, bool chosen, bool enabled) {
-            auto row = list.row(58, 6);
+            auto row = list.row(stride - 4, 4);
             card(row, chosen ? oxblood : hit(row) ? dim : night, chosen ? gold : line);
-            float cx = row.x + 30, cy = row.y + 29;
-            DrawPoly({cx, cy}, 8, 22, 22.5f, deep);
-            DrawPolyLinesEx({cx, cy}, 8, 21, 22.5f, 1.5f, chosen ? gold : line);
-            insignia(cx, cy, 14, id, enabled ? gold : line);
-            text(label, row.x + 64, row.y + 16, 22, enabled ? cream : line, 2, row.width - 78);
+            float cx = row.x + 30, cy = row.y + row.height / 2;
+            DrawPoly({cx, cy}, 8, race ? 19 : 25, 22.5f, deep);
+            DrawPolyLinesEx({cx, cy}, 8, race ? 18 : 24, 22.5f, 1.5f, chosen ? gold : line);
+            insignia(cx, cy, race ? 12 : 17, id, enabled ? gold : line);
+            text(label, row.x + 64, cy - 13, 22, enabled ? cream : line, 2, row.width - 78);
             if (chosen)
                 diamond(row.x + row.width - 11, cy, 5, gold);
             if (action(row, enabled ? (race ? "" : detail) : "This combination is prohibited by the race rules.",
@@ -117,6 +119,7 @@ void App::editor(R r) {
                 auto apply = [this, next] {
                     change(next);
                     scroll["details"] = {};
+                    scroll["tree"] = {};
                     material.clear();
                     flavor.clear();
                     shopId.clear();
@@ -134,15 +137,19 @@ void App::editor(R r) {
             for (auto& d : classDetails())
                 option(d.id, pretty(d.id), d.coreAbility, d.id == p.profession, isClassAllowed(p.race, d.id));
         finish(list);
-        auto f = panel("details", {r.x + left + 12, r.y, r.width - left - 12, r.height});
         string id = race ? p.race : p.profession;
+        bool tree = !race && !id.empty();
+        R details{r.x + left + 16, r.y, r.width - left - 16, r.height};
+        if (tree)
+            details.width = r.width * .284f;
+        auto f = panel("details", details);
         if (id.empty()) {
-            auto cover = f.row(clamp(r.height * .49f, 216.f, 340.f), 22);
+            auto cover = f.row(clamp(r.height * .49f, 280.f, 520.f), 22);
             skyline(cover);
             text("T H E   A G E   O F   M I R A C L E S", f.x + 26, cover.y + cover.height * .26f, 14, gold, 1,
                  f.w * .54f);
             text(race ? "Choose your origin" : "Choose your path", f.x + 23, cover.y + cover.height * .37f,
-                 min(42.f, f.w / 17), cream, 2, f.w * .59f);
+                 min(54.f, f.w / 17), cream, 2, f.w * .59f);
             paragraph(
                 f,
                 race
@@ -161,32 +168,86 @@ void App::editor(R r) {
             insignia(f.x + 22, f.y + 22, 21, id, oxblood);
             text(pretty(id), f.x + 58, f.y, 34, oxblood, 2);
             const auto genders = genderOptions(p.race);
-            const float inset = width(pretty(id), 34, 2) + 90;
-            float space = f.w - inset - (race ? 100 + 132 * genders.size() : 0);
-            bool below = space < 368;
-            Flow intro{f.x + (below ? 0 : inset), f.y + (below ? 46 : 1), below ? f.w : space};
-            paragraph(intro, gameCatalog()["introductions"][id].asString(), dim, 15);
-            const float afterIntro = max(f.y + (race ? 56 : 49), intro.y);
+            Flow intro{f.x + 60, f.y + 42, f.w - 80};
+            paragraph(intro, gameCatalog()["introductions"][id].asString(), dim, 19);
+            f.y = intro.y + 12;
             if (race) {
-                float x = f.x + f.w - 132 * genders.size();
-                text("Gender", x - 12, f.y + 11, 17, ink, 2, 76, 1);
+                float sidebar = f.w * .395f;
+                float edge = f.x + f.w - sidebar;
+                float startY = f.y;
+                Flow profile{edge, startY, sidebar};
+                auto heading = [&](string title) {
+                    auto row = profile.row(40, 10);
+                    card(row, night, line);
+                    center(row, title, gold, 20, 2);
+                };
+                heading("Gender");
+                auto lineBox = profile.row(42, 18);
+                float cell = (sidebar + 6) / genders.size();
                 for (auto& v : genders) {
-                    if (button({x, f.y + 3, 126, 37}, pretty(v), v == p.identity ? 1 : 0)) {
+                    if (button({lineBox.x, lineBox.y, cell - 6, 42}, pretty(v), v == p.identity ? 1 : 0)) {
                         auto next = p;
                         next.identity = v;
                         change(next);
                     }
-                    x += 132;
+                    lineBox.x += cell;
                 }
-                f.y = afterIntro;
-                float cell = f.w / 6;
-                auto row = f.row(65, 18);
+                heading("Languages");
+                small(profile, c.literate ? "Literate" : "Illiterate");
+                choices(profile, "languages");
+                if (!c.languages.empty())
+                    paragraph(profile, "Spoken: " + join(c.languages, ", "), ink);
+                if (!c.understoodLanguages.empty())
+                    paragraph(profile, "Understood: " + join(c.understoodLanguages, ", "), ink);
+                const Options meanings = {
+                    "Land a blow, aim a bow or notice an ambush. Focus limits Fighting, Aim, Perception and fine handwork.",
+                    "Withstand wounds, disease and fatigue. Endurance protects you directly rather than raising a skill cap.",
+                    "Recite psalms, diagnose wounds and make equipment. Intelligence caps Thaumetic Study, Healing and Craft.",
+                    "Evade sweeping attacks, slip past a sentry or stay in the saddle. Speed caps Acrobatics, Stealth, Riding and Swimming.",
+                    "Resist hostile magic and strengthen damaging psalms. Will caps Bravado, Charisma, Deception and Animal Handling.",
+                    "Carry more equipment and hit harder with Strength-based weapons. Strength caps Climbing and Grappling."};
+
+                int balance = 0, removed = 0;
+                for (int n : p.adjustments) {
+                    balance -= n;
+                    removed += max(0, -n);
+                }
+                auto hdr = profile.row(40, 5);
+                card(hdr, night, line);
+                text("Attributes   ·   " + to_string(balance) + " to place", edge + 12, hdr.y + 7, 20, gold, 2);
+                if (button({edge + sidebar - 110, hdr.y + 4, 104, 32}, "Restore", 0, "Restore racial attributes")) {
+                    auto next = p;
+                    next.adjustments = {};
+                    change(next);
+                }
+                paragraph(profile, "Move up to two points. Use minus to free a point and plus to spend it.", ink,
+                          15);
+                const Options shortInfo = {"Attacks, aim and perception", "Wounds, fatigue and disease",
+                                           "Psalms, healing and craft",   "Evasion, riding and stealth",
+                                           "Resolve and magical power",   "Melee damage and carrying capacity"};
                 for (int i = 0; i < 6; i++) {
-                    float x = row.x + i * cell;
-                    card({x, row.y, cell - 4, 65}, night, line);
-                    text(stats[i], x + cell / 2 - 2, row.y + 6, 16, gold, 2, cell - 6, .5);
-                    text(to_string(c.attributes[i]), x + cell / 2 - 2, row.y + 25, 26, cream, 2, cell, .5);
+                    auto row = profile.row(52, 3);
+                    card(row, cream, line);
+                    insignia(edge + 24, row.y + 26, 15, stats[i], oxblood);
+                    text(stats[i], edge + 50, row.y + 4, 19, ink, 2);
+                    int value = c.attributes[i], base = value - p.adjustments[i];
+                    for (int j = 0; j < value; j++)
+                        diamond(edge + 169 + j * 9, row.y + 16, 3, j < base ? oxblood : ochre);
+                    text(shortInfo[i], edge + 50, row.y + 29, 15, dim, 0, sidebar - 204);
+                    if (hit(row))
+                        tip = meanings[i] + " Racial value: " + to_string(base) + ".";
+                    Flow control{edge + sidebar - 146, row.y + 10, 137};
+                    if (step(control, "", value, removed < 2 || p.adjustments[i] > 0 ? 1 : value,
+                             balance > 0 ? 15 : value)) {
+                        auto next = p;
+                        next.adjustments[i] += value - c.attributes[i];
+                        change(next);
+                    }
                 }
+                f.w -= sidebar + 26;
+                small(f, "Heritage");
+                paragraph(f, gameCatalog()["heritage"][id].asString(), ink, 18);
+                small(f, "Racial gifts & limitations");
                 auto features = c.racialFeatures;
                 for (auto& d : features) {
                     rule(f.x, f.y, f.w, line);
@@ -206,34 +267,24 @@ void App::editor(R r) {
                     choices(inner, d.id);
                     f.y = max(cy + 38, inner.y + 9);
                 }
-                rule(f.x, f.y, f.w, line);
-                small(f, "Mother tongues   ·   " + string(c.literate ? "Literate" : "Illiterate"));
-                if (!c.languages.empty())
-                    paragraph(f, "Spoken: " + join(c.languages, ", "), ink);
-                if (!c.understoodLanguages.empty())
-                    paragraph(f, "Understood: " + join(c.understoodLanguages, ", "), ink);
-                choices(f, "languages");
-            } else {
-                f.y = afterIntro;
-                auto& guide = gameCatalog()["guide"];
-                for (auto& job : classDetails())
-                    if (job.id == id) {
-                        auto gift = [&](string name, bool core) {
-                            float x = f.x + 32, y = f.y + 22;
-                            diamond(x, y, 27, core ? oxblood : night);
-                            insignia(x, y, 16, name, gold);
-                            Flow detail{f.x + 74, f.y, f.w - 86};
-                            text((core ? "Core   ·   " : "") + name, detail.x, detail.y, core ? 24 : 20, oxblood,
-                                 2);
-                            detail.y += core ? 29 : 24;
-                            paragraph(detail, guide[name].asString(), ink, 16);
-                            f.y = max(y + 36, detail.y + 8);
-                            rule(f.x + 74, f.y - 5, f.w - 86, line);
-                        };
-                        gift(job.coreAbility, true);
-                        for (auto& a : job.startingAbilities)
-                            gift(a, false);
+                // Stamp the unused parchment without adding scrollable content.
+                float spare = start + r.height - f.y - 24;
+                if (spare > 152) {
+                    float radius = min(116.f, spare * .36f);
+                    V center{f.x + f.w / 2, f.y + spare * .5f};
+                    Color stamp = Fade(ochre, .28f);
+                    for (float size : {radius, radius + 7})
+                        DrawPolyLinesEx(center, 8, size, 22.5f, 1.7f, stamp);
+                    insignia(center.x, center.y, radius * .65f, id, stamp);
+                    for (int side : {-1, 1}) {
+                        float edgeX = center.x + side * (radius + 26);
+                        diamond(edgeX, center.y, 6, stamp);
+                        stroke(edgeX, center.y, center.x + side * f.w * .34f, center.y, stamp, 1.5f);
                     }
+                }
+                f.y = max(f.y, profile.y);
+                stroke(edge - 13, startY, edge - 13, f.y, line, 1);
+            } else {
                 if (!c.canUseUri)
                     paragraph(f, "Your ancestry blocks ordinary Uri use. Prayers use Favor instead.", red);
                 if (id == "prophet") {
@@ -249,60 +300,38 @@ void App::editor(R r) {
                     }
                 }
                 choices(f);
-                abilities(f);
+                auto& guide = gameCatalog()["guide"];
+                for (auto& job : classDetails())
+                    if (job.id == id) {
+                        auto gift = [&](string name, bool core) {
+                            auto row = f.row(39, 5);
+                            card(row, core ? oxblood : night, line);
+                            insignia(row.x + 23, row.y + 19, 14, name, gold);
+                            text((core ? "Core   ·   " : "") + name, row.x + 48, row.y + 6, 20, cream, 2,
+                                 row.width - 54);
+                            paragraph(f, guide[name].asString(), ink, 17);
+                        };
+                        gift(job.coreAbility, true);
+                        for (auto& a : job.startingAbilities)
+                            gift(a, false);
+                    }
             }
         }
         finish(f);
+        if (tree) {
+            float x = details.x + details.width + 16;
+            stroke(x - 10, r.y, x - 10, r.y + r.height, ochre, 1);
+            R header{x, r.y, r.x + r.width - x, 46};
+            card(header, night, line);
+            text("Ability tree", x + 17, r.y + 8, 23, cream, 2);
+            text("Tenets   " + countOf(c.tenets.size(), 3) + "      /      Tier I   " +
+                     countOf(c.classAbilitySelections.size(), 1),
+                 x + header.width - 16, r.y + 10, 19, gold, 2, header.width - 174, 1);
+            auto path = panel("tree", {x, r.y + 54, header.width, r.height - 54});
+            abilities(path);
+            finish(path);
+        }
         return;
-    }
-    Flow f{r.x, r.y, r.width};
-    if (page == S::Attributes) {
-        int left = 0, removed = 0;
-        for (int n : p.adjustments) {
-            left -= n;
-            removed += max(0, -n);
-        }
-        text("Points to place: " + to_string(left), f.x, f.y, 25, oxblood, 2);
-        if (button({f.x + f.w - 218, f.y, 218, 34}, "Restore racial values", 3)) {
-            auto next = p;
-            next.adjustments = {};
-            change(next);
-        }
-        f.y += 44;
-        paragraph(
-            f,
-            "Use minus to free up to two points, then plus to spend them. Each attribute normally caps the ranks of its linked skills.",
-            ink, 17);
-        const Options meanings = {
-            "Land a blow, aim a bow or notice an ambush. Focus limits Fighting, Aim, Perception and fine handwork.",
-            "Withstand wounds, disease and fatigue. Endurance protects you directly rather than raising a skill cap.",
-            "Recite psalms, diagnose wounds and make equipment. Intelligence caps Thaumetic Study, Healing and Craft.",
-            "Evade sweeping attacks, slip past a sentry or stay in the saddle. Speed caps Acrobatics, Stealth, Riding and Swimming.",
-            "Resist hostile magic and strengthen damaging psalms. Will caps Bravado, Charisma, Deception and Animal Handling.",
-            "Carry more equipment and hit harder with Strength-based weapons. Strength caps Climbing and Grappling."};
-        float height = (r.y + r.height - f.y - 20) / 3;
-        float cell = (f.w - 14) / 2;
-        for (int i = 0; i < 6; i++) {
-            R row{f.x + (i % 2) * (cell + 14), f.y + (i / 2) * (height + 10), cell, height};
-            card(row, cream, line);
-            float y = row.y + max(0.f, (height - 145) * .45f);
-            diamond(row.x + 37, y + 35, 26, night);
-            insignia(row.x + 37, y + 35, 15, stats[i], gold);
-            text(stats[i], row.x + 77, y + 10, 22, oxblood, 2);
-            int value = c.attributes[i];
-            int base = value - p.adjustments[i];
-            for (int j = 0; j < 15; j++)
-                diamond(row.x + 82 + 13 * j, y + 48, 5, j < value ? (j < base ? oxblood : ochre) : sand);
-            Flow explanation{row.x + 20, y + 68, cell - 40};
-            paragraph(explanation, meanings[i], ink, height < 146 ? 15 : 17);
-            Flow right{row.x + cell - 155, y + 17, 137};
-            if (step(right, "", value, removed < 2 || p.adjustments[i] > 0 ? 1 : value, left > 0 ? 15 : value)) {
-                auto next = p;
-                next.adjustments[i] += value - c.attributes[i];
-                change(next);
-                break;
-            }
-        }
     }
 }
 void App::branch(CreationPlan next) {
@@ -352,8 +381,10 @@ void App::choices(Flow& f, string feature) {
                 continue;
             }
             auto pick = [&](const Choice& choice, string value) {
+                if (page == S::Class)
+                    small(f, choice.label);
                 auto row = f.row(39);
-                float label = min(260.f, f.w * .41f);
+                float label = page == S::Class ? 0.f : min(260.f, f.w * .41f);
                 text(choice.label, row.x, row.y + 9, 17, oxblood, 2, label - 7);
                 if (dropdown({row.x + label, row.y, f.w - label, 39}, pretty(value), choice.label,
                              !choice.options.empty()))
@@ -373,7 +404,7 @@ void App::choices(Flow& f, string feature) {
                     }
             if (v.empty())
                 continue;
-            if (d.key.starts_with("command"))
+            if (d.key.starts_with("command") || d.key == "prodigy" || d.key == "prey")
                 paragraph(f, describeOption(v));
             auto& profile = gameCatalog()["profiles"][v];
             if (profile.isObject()) {
@@ -398,8 +429,6 @@ void App::choices(Flow& f, string feature) {
 }
 void App::abilities(Flow& f) {
     auto& guide = gameCatalog()["guide"];
-    small(f, "Tenets   " + countOf(c.tenets.size(), 3) + "      /      Tier I   " +
-                 countOf(c.classAbilitySelections.size(), 1));
     paragraph(
         f,
         "Choose three branches and one ability from a chosen branch. Click again to release a choice. X is 1 at first rank. Higher tiers open at levels 5 and 10.",

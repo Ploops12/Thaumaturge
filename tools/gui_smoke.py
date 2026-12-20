@@ -1,4 +1,4 @@
-"""Run on a dedicated 1920x1080 Xvfb display. Requires xdotool and scrot."""
+"""Run on a dedicated 16:9 (1080p to 4K) Xvfb display. Requires xdotool and scrot."""
 import json
 import os
 from pathlib import Path
@@ -11,7 +11,20 @@ out = Path(tempfile.mkdtemp(prefix="thaumaturge-ui-"))
 print(out, flush=True)
 
 
+width, height = map(int, subprocess.check_output(["xdotool", "getdisplaygeometry"]).split())
+assert width * 9 == height * 16 and width >= 1920
+scale = width / 1920
+
+
 def xdo(*args):
+    # The test coordinates use the same Full HD canvas as the creator.
+    args = list(args)
+    for index, arg in enumerate(args):
+        if arg == "mousemove":
+            for pos in (index + 1, index + 2):
+                args[pos] = round(args[pos] * scale)
+        elif arg == "sleep":
+            args[index + 1] = float(args[index + 1]) * scale
     return subprocess.check_output(["xdotool", *map(str, args)]).decode().strip()
 
 
@@ -25,7 +38,7 @@ def drag(x, y, target_x, target_y):
 
 
 def nav(index):
-    click(122 + 199 * index, 75)
+    click(197 + 305 * index, 75)
 
 
 def shot(name):
@@ -44,7 +57,7 @@ def launch():
 
 
 def choose(y, index=0):
-    click(940, y)
+    click(570, y)
     select_row(index)
 
 
@@ -56,52 +69,50 @@ def select_row(index=0):
 
 def setup(job, race):
     if race == "orc":
-        xdo("mousemove", 140, 460, "sleep", ".1", "keydown", "End", "sleep", ".2", "keyup", "End")
-        time.sleep(.3)
-        click(142, 457)
-        click(1180, 156)
+        click(142, 711)
+        click(1440, 292)
         shot("orc")
-        click(960, 383)
+        click(960, 468)
         shot("guardian")
         select_row(2)
     elif race == "drakari":
-        click(152, 548)
-        click(1180, 156)
+        click(152, 461)
+        click(1440, 292)
         shot("drakari")
-        click(550, 455)  # Fire
-        choose(749)
+        click(550, 517)  # Fire
+        click(1710, 432)
+        select_row()
         shot("inheritance")
     else:
         click(153, 164)
-        click(1180, 156)
-        for y in (475, 551, 598):
-            choose(y)
+        click(1440, 292)
+        for y in (432, 478, 525):
+            click(1710, y)
+            select_row()
+    shot("attributes-" + race + job)
     nav(1)
-    shot("attributes")
-    nav(2)
     idx = {"warrior": 0, "magus": 2, "ranger": 4, "scion": 8}[job]
-    click(150, 164 + 64 * idx)
+    click(150, 182 + 94 * idx)
     shot("class-" + race + job)
-    for y in {"warrior": [], "magus": [540], "ranger": [495, 542, 589, 771], "scion": [493]}[job]:
+    for y in {"warrior": [], "magus": [300], "ranger": [300, 375, 454, 667], "scion": [300]}[job]:
         choose(y)
-    xdo("mousemove", 900, 655, "sleep", ".1", "keydown", "End", "sleep", ".25", "keyup", "End")
-    time.sleep(.28)
-    middle, last, earlier = {
-        "warrior": (350, 645, 410), "magus": (355, 650, 445),
-        "ranger": (293, 630, 360), "scion": (300, 623, 390),
+    # The ability tree scrolls independently of the class gifts and choices.
+    first, second, last, leaf = {
+        "warrior": (352, 651, 810, 735), "magus": (410, 798, 835, 758),
+        "ranger": (440, 861, 812, 720), "scion": (397, 739, 795, 703),
     }[job]
-    click(490, middle)
-    click(490, last)
-    click(735, last - 74)
-    xdo("mousemove", 910, 490, "click", "--repeat", 8, "--delay", 130, 4)
+    click(936, first)
+    click(936, second)
+    xdo("mousemove", 1300, 655, "sleep", ".1", "keydown", "End", "sleep", ".25", "keyup", "End")
     time.sleep(.28)
-    click(490, earlier)
+    click(936, last)
+    click(1180, leaf)
     shot("tree-" + race + job)
-    nav(3)
+    nav(2)
     for y in (294, 373, 452):
         click(220, y)
     shot("skills-" + race + job)
-    nav(4)
+    nav(3)
     shot("arts-" + race + job)
 
 
@@ -114,21 +125,28 @@ def heat(wid=None):
     drag(150, 273, 650, 440)
     shot("heat" if wid else "cantrip")
     if wid:
-        for width, height in [(1024, 720), (1280, 800), (1920, 1080), (1440, 900)]:
-            xdo("windowsize", wid, width, height)
-            time.sleep(.28)
-            shot(f"editor-{width}")
-    click(1200, 867)
+        xdo("windowfocus", wid, "sleep", ".12", "keydown", "F11", "sleep", ".20", "keyup", "F11")
+        time.sleep(.4)
+        for size_x, size_y in [(1280, 720), (1600, 900)]:
+            xdo("windowsize", wid, size_x, size_y, "windowmove", wid, 0, 0)
+            time.sleep(.4)
+            shot(f"editor-{size_x}")
+        xdo("windowfocus", wid, "sleep", ".12", "keydown", "F11", "sleep", ".20", "keyup", "F11")
+        time.sleep(.6)
+        shot(f"editor-{width}")
+        geometry = xdo("getwindowgeometry", "--shell", wid)
+        assert f"WIDTH={width}" in geometry and f"HEIGHT={height}" in geometry, geometry
+    click(1650, 1044)
 
 
 def staged_psalm():
     click(222, 158)  # Psalms
-    click(1280, 232)
+    click(1730, 232)
     click(160, 212)  # Fire
     click(150, 303)  # Projectile
-    click(524, 112)
+    click(710, 112)
     click(150, 372)  # Area
-    click(830, 111)
+    click(1150, 111)
     click(166, 211)
     xdo("type", "--delay", 60, "heat")
     click(119, 270)
@@ -138,10 +156,10 @@ def staged_psalm():
     click(166, 211)
     xdo("type", "--delay", 60, "burning")
     click(119, 270)  # Burning field can only bind to Area
-    click(1190, 110)
+    click(1610, 110)
     click(96, 249)  # Crimson
     shot("themed")
-    click(1200, 867)
+    click(1650, 1044)
 
 
 def exercise(job, race):
@@ -150,55 +168,55 @@ def exercise(job, race):
     try:
         setup(job, race)
         if job == "magus":
-            click(315, 387)
+            click(250, 409)
             heat()
         if job in ("magus", "scion"):
-            click(1000, 387)
+            click(680, 409)
         if name == "humanwarrior":
-            click(1280, 232)  # New design
+            click(1730, 232)  # New design
             heat(wid)
-            click(1140, 157)  # Alchemy
+            click(1550, 157)  # Alchemy
             click(126, 275)  # Incendiary
-            click(322, 429)  # Grenade
+            click(395, 429)  # Grenade
             click(118, 556)  # Damage
             click(160, 675)  # Heat
             shot("alchemy")
-            click(1200, 795)
+            click(1650, 975)
             click(126, 275)  # Incendiary
-            click(322, 429)  # Grenade
-            click(450, 550)  # Formation
-            click(670, 663)  # Ice barrier
+            click(395, 429)  # Grenade
+            click(573, 550)  # Formation
+            click(850, 663)  # Ice barrier
             shot("formation")
-            click(1200, 795)
-            click(660, 165)
+            click(1650, 975)
+            click(900, 165)
             click(176, 260)  # Endless
-            click(354, 440)  # Saved psalm
+            click(410, 440)  # Saved psalm
             shot("artifice")
             click(165, 518)
             click(165, 632)
             shot("enchanted")
-            click(1200, 795)
+            click(1650, 975)
             shot("saved")
             staged_psalm()
-        nav(3)
-        click(1167, 163)
-        nav(5)
+        nav(2)
+        click(1640, 166)
+        nav(4)
         shot("equipment-" + name)
         if name == "humanwarrior":
-            drag(832, 390, 274, 349)
+            drag(1050, 403, 274, 349)
             shot("shop")
-            click(650, 392)  # Remove the stack
-            click(1036, 400)  # Raise the market counter to two
-            drag(832, 390, 274, 349)
+            click(891, 392)  # Remove the stack
+            click(1246, 421)  # Raise the market counter to two
+            drag(1050, 403, 274, 349)
             shot("stack")
-        nav(6)
+        nav(5)
         click(257, 170)
         xdo("type", "--delay", 55, name)
         time.sleep(.4)
         click(199, 391)  # Expand the first racial feature.
         shot("sheet-" + name)
-        click(1320, 870)
-        click(880, 504)
+        click(1770, 1050)
+        click(1170, 598)
         time.sleep(.45)
         filename = out / (name + ".json")
         if not filename.exists():

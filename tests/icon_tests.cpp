@@ -55,6 +55,7 @@ int main() {
     };
     for (const auto& race : raceDefinitions()) {
         check(race.id);
+        assert(!gameCatalog()["heritage"][race.id].asString().empty());
         assert(!gameCatalog()["introductions"][race.id].asString().empty());
         for (const auto& feature : race.features)
             check(feature.id);

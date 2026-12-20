@@ -25,7 +25,9 @@ unpacked source trees using `-DFETCHCONTENT_SOURCE_DIR_JSONCPP=/path/to/jsoncpp`
 and `-DFETCHCONTENT_SOURCE_DIR_RAYLIB=/path/to/raylib`. A CLI-only build
 (`-DTHAUMATURGE_GUI=OFF`) skips Raylib and desktop dependencies.
 
-The window opens directly into character creation. **Export JSON** is the
+The creator opens borderless at the desktop resolution. The interface is
+designed for 1920×1080 and scales automatically through 3840×2160. Press
+**F11** to switch between borderless and a resizable window. **Export JSON** is the
 only persistence operation. All edits and undo history are in memory. Set
 the destination path in the export dialog; the default is the current
 directory and a filename based on the character's name. You can keep editing
@@ -38,7 +40,8 @@ after export. The application does not load characters or save drafts.
   and Page Up/Down or Home/End over a list. Ctrl+Z/Y undo and redo.
   Ctrl+S opens export from Review. Escape dismisses a dialog or leaves a text field.
 - **Choices:** choose race, gender and any racial gifts, then use minus
-  and plus to move up to two attribute points. In Class, pick three tenets
+  and plus to move up to two points in the same Race & Attributes panel.
+  In Class, scroll the ability tree independently of class choices. Pick three tenets
   and one connected ability. Invalidated choices clear instead of being
   replaced with defaults. Language choices appear with the race or class
   that grants them. In Traits & Skills, expand any combination of attribute
@@ -51,7 +54,7 @@ after export. The application does not load characters or save drafts.
   same component editor, with their own limits.
   Each delivery stage groups its controls and effects. Use its add button
   to see compatible effects, or use the Effects tray to choose a stage.
-  Reordering stages moves their effects too; deleting a stage removes its
+  Drag a delivery header to move its whole stage, or an effect title to reorder it or change its delivery; deleting a stage removes its
   effects. Theme lets you select appearance, form, motion, trail and sound
   independently without changing mechanics. Drag the caster and target
   to explore coverage.
@@ -73,7 +76,7 @@ after export. The application does not load characters or save drafts.
   containers without relocating previously packed items. Loose items have
   a separate 3 EP pocket limit. Load above the carrying threshold is legal
   with disadvantage; invalid storage and budget errors prevent export.
-- **Review:** expand shortened entries, inspect the skill chart, or click a section heading to edit it. Hover a skill here or in Traits & Skills for modifier sources.
+- **Review:** the name and attributes stay visible while you scroll each of the four columns independently. Expand shortened entries, inspect the skill chart, or click a section heading to edit it. Hover a skill here or in Traits & Skills for modifier sources.
 - **Display settings:** change UI size, contrast and animation within the session.
 
 See [Game rules](docs/game-rules.md) for page references, deterministic
@@ -93,7 +96,9 @@ scrot. Run on a dedicated display, not a working desktop:
 xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/gui_smoke.py
 ```
 
-The script drives six independent character creation routes, checks exports against the CLI
+Use `2560x1440x24` or `3840x2160x24` in place of `1920x1080x24` to test
+fractional or double scaling. The script drives six independent character
+creation routes, checks exports against the CLI
 and prints the temporary folder containing screenshots. Set
 `THAUMATURGE_BUILD` to a different binary directory to test an installed
 pair of executables. For the library and CLI alone, configure with

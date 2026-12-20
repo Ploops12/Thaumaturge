@@ -236,7 +236,7 @@ void UI::init() {
         points.push_back(ch);
     for (auto name : {"LiberationSans-Regular", "LiberationSans-Bold", "LiberationSerif-Bold"}) {
         auto path = ruleDataDirectory() + "/fonts/" + name + ".ttf";
-        fonts[i] = LoadFontEx(path.c_str(), 48, points.data(), points.size());
+        fonts[i] = LoadFontEx(path.c_str(), 80, points.data(), points.size());
         SetTextureFilter(fonts[i++].texture, TEXTURE_FILTER_BILINEAR);
     }
 }
@@ -246,11 +246,14 @@ void UI::unload() {
         UnloadFont(font);
 }
 void UI::begin() {
-    scale = min({GetScreenWidth() / 1000.f, GetScreenHeight() / 690.f,
-                 zoom * max(1.f, min(GetScreenWidth() / 1440.f, GetScreenHeight() / 900.f))});
-    w = GetScreenWidth() / scale;
-    h = GetScreenHeight() / scale;
-    mouse = {GetMouseX() / scale, GetMouseY() / scale};
+    // One point per pixel at Full HD. Keep pointer, clipping and drawing in
+    // the same coordinate system even while resizing or changing UI zoom.
+    float pixelsX = max(1, GetScreenWidth()), pixelsY = max(1, GetScreenHeight());
+    scale = zoom * min(pixelsX / 1920.f, pixelsY / 1080.f);
+    w = pixelsX / scale;
+    h = pixelsY / scale;
+    auto pointer = GetMousePosition();
+    mouse = {pointer.x / scale, pointer.y / scale};
     clip = {0, 0, w, h};
     if (IsMouseButtonPressed(0)) {
         press = mouse;
@@ -486,6 +489,10 @@ bool UI::step(Flow& f, string label, int& value, int lo, int hi, string unit, st
         ++value;
     return value != old;
 }
+void UI::scissor(R r) const {
+    int x = floorf(r.x * scale), y = floorf(r.y * scale);
+    BeginScissorMode(x, y, ceilf((r.x + r.width) * scale) - x, ceilf((r.y + r.height) * scale) - y);
+}
 Flow UI::panel(string id, R r) {
     area = id;
     auto& a = scroll[id];
@@ -519,7 +526,7 @@ Flow UI::panel(string id, R r) {
         box({r.x + r.width - 6, r.y + a.offset / a.max * track, 6, bh}, ochre);
     } else
         a.offset = 0;
-    BeginScissorMode(r.x * scale, r.y * scale, r.width * scale, r.height * scale);
+    scissor(r);
     start = r.y - a.offset;
     return {r.x + 3, start + 3, r.width - 16};
 }

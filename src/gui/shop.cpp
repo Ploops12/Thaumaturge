@@ -462,8 +462,12 @@ void App::shop(R r) {
     // A short extra line grows the inspector instead of creating a tiny scroll range.
     auto splitAt = [&](const string& id) {
         float normal = clamp(r.height * .17f, 116.f, 156.f);
+        float needed = ceilf(scroll[id].content) + 6;
         float limit = min(r.height - 290, normal + 96);
-        return r.y + r.height - min(limit, max(normal, ceilf(scroll[id].content) + 6));
+        // Fit the last few lines, even just beyond the usual expansion limit.
+        // Only genuinely long descriptions need a scrolling reader.
+        float height = needed <= limit + 72 ? max(normal, needed) : limit;
+        return r.y + r.height - height;
     };
     float cut = splitAt("detail");
     float packCut = splitAt("owned");
@@ -506,9 +510,13 @@ void App::shop(R r) {
         category = "all";
     float slot = pane / cats.size();
     for (auto& cat : cats) {
-        R tile{r.x + slot * (&cat - cats.data()), top + 91, slot - 3, 38};
+        R tile{r.x + slot * (&cat - cats.data()), top + 91, slot - 3, 58};
         card(tile, category == cat ? oxblood : hit(tile) ? dim : night, category == cat ? gold : line);
-        emblem(tile.x + tile.width / 2, tile.y + 19, 14, categorySeal(cat), gold);
+        string label = pretty(cat);
+        bool fits = width(label, 16, 2) + 8 < tile.width;
+        emblem(tile.x + tile.width / 2, tile.y + (fits ? 19 : 28), 15, categorySeal(cat), gold);
+        if (fits)
+            text(label, tile.x + tile.width / 2, tile.y + 36, 16, gold, 2, tile.width - 6, .5f);
         if (action(tile, pretty(cat))) {
             category = cat;
             scroll["market"] = {};
@@ -533,7 +541,7 @@ void App::shop(R r) {
                 return x->encumbrance < y->encumbrance;
             return x->name < y->name;
         });
-    auto f = panel("market", {r.x, top + 136, pane, cut - top - 142});
+    auto f = panel("market", {r.x, top + 156, pane, cut - top - 162});
     string group;
     int col = 0;
     if (sortBy == "catalog")
@@ -557,7 +565,7 @@ void App::shop(R r) {
                 text(pretty(group), title.x + 12, title.y + 5, 17, ink, 2);
             }
         }
-        int cols = clamp(int(f.w / 313), 1, 3);
+        int cols = clamp(int(f.w / 286), 1, 3);
         float width = f.w / cols;
         R row{f.x + col * width, f.y, width - 5, 56};
         if (++col == cols) {

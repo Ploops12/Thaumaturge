@@ -17,7 +17,7 @@ inline Color ink = {58, 33, 21, 255}, night = {62, 32, 24, 255}, deep = {32, 19,
              gold = {239, 188, 92, 255}, ochre = {126, 57, 21, 255}, paper = {226, 194, 137, 255},
              cream = {255, 233, 187, 255}, sand = {207, 166, 108, 255}, line = {156, 108, 63, 255},
              oxblood = {101, 29, 24, 255}, honey = {244, 208, 140, 255}, red = {142, 27, 16, 255};
-const Options pages = {"Race", "Attributes", "Class", "Traits & Skills", "Thaumaturgy", "Equipment", "Review"};
+const Options pages = {"Race & Attributes", "Class", "Traits & Skills", "Thaumaturgy", "Equipment", "Review"};
 void wingedSun(float x, float y, float length);
 const Options stats = {"Focus", "Endurance", "Intelligence", "Speed", "Will", "Strength"};
 // Keep source citations in engine diagnostics and exports, not player-facing prompts.
@@ -159,6 +159,7 @@ struct UI {
     void scrollwork(float top, float bottom);
     bool field(R r, string id, string& s, string placeholder = "");
     bool step(Flow& f, string label, int& value, int lo, int hi, string unit = "", string atLimit = "");
+    void scissor(R r) const;
     Flow panel(string id, R r);
     void finish(Flow f);
     void resetFocus() {

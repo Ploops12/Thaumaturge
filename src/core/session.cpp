@@ -200,7 +200,7 @@ CreationBuild evaluate(CreationPlan& p) {
         removed += max(0, -n);
     }
     if (balance || removed > 2)
-        issue(Attributes, "Redistribute the remaining attribute points.");
+        issue(Race, "Redistribute the remaining attribute points.");
     for (int i = 0; i < 6; i++)
         c.attributes[i] += p.adjustments[i];
     auto companion = [&](Section where, string source, string key, string label, string name, string habitat = "") {

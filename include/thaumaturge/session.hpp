@@ -4,7 +4,7 @@
 
 namespace thaumaturge {
 using Options = std::vector<std::string>;
-enum class Section { Race, Attributes, Class, Skills, Psalms, Equipment, Review };
+enum class Section { Race, Class, Skills, Psalms, Equipment, Review };
 struct CreationIssue {
     Section section;
     std::string reason;

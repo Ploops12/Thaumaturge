@@ -93,10 +93,7 @@ void App::spells(Flow& f) {
     auto row = f.row(65);
     card(row, night, gold);
     insignia(row.x + 38, row.y + 32, 23, "altar", gold);
-    text("The psalter", row.x + 80, row.y + 12, 28, gold, 2);
-    text("Ordinary psalms are separate from class slots.", row.x + 80, row.y + 42, 14, cream, 1, row.width - 340);
-    if (button({row.x + row.width - 235, row.y + 11, 220, 43}, "+ Add psalm", 4))
-        compose(U::Design);
+    text("Recitation & class gifts", row.x + 80, row.y + 14, 28, gold, 2);
     paragraph(f, limits(c), ink, 18);
     if (!c.canUseUri)
         paragraph(f, pretty(p.race) + " cannot use Uri for ordinary recitation or enchantment.", red);
@@ -153,7 +150,10 @@ void App::spells(Flow& f) {
                 compose(U::Bound);
         }
     }
-    small(f, "Written scrolls");
+    auto written = f.row(42);
+    card(written, night, line);
+    emblem(written.x + 24, written.y + 21, 15, 5, gold);
+    text("Written scrolls", written.x + 54, written.y + 8, 20, gold, 2);
     paragraph(
         f,
         "Writing requires an invested rank in each aspect's school. Select a plain scroll in Equipment to inscribe it. Enchantment is available later in play.");
@@ -243,7 +243,7 @@ void App::diagram(R r, const PsalmPreview& v) {
     int radius = 0, range = 0;
     bool sigil = false, rune = false, delivered = false;
     V centerPoint = a;
-    BeginScissorMode(r.x * scale, r.y * scale, r.width * scale, r.height * scale);
+    scissor(r);
     string caption = "Drag the caster or target", heading = "Choose a delivery";
     bool release = true;
     float px = r.width * .64f / 40;
@@ -465,8 +465,10 @@ void App::workshop(R r) {
     }
     r.y += 63;
     r.height -= 63;
-    float left = r.width * .32f, right = r.width * .30f, mid = r.width - left - right - 36;
+    float left = r.width * .28f, right = r.width * .29f, mid = r.width - left - right - 36;
     float x = r.x + left + 18, z = x + mid + 18, foot = r.y + r.height - 54;
+    for (float divider : {x - 9, z - 9})
+        stroke(divider, r.y, divider, foot - 6, line, 1);
     R composition{x, r.y + 43, mid, foot - r.y - 54};
     string mode = view.cantrip           ? "CANTRIP"
                   : d.use == U::Bound    ? "SOULBOUND SWORD"
@@ -859,7 +861,9 @@ void App::workshop(R r) {
         scroll["tray"] = {};
     }
     if (s.mechanisms.size() > 1)
-        paragraph(f, "Stages run in order. Moving a stage also moves its effects.");
+        paragraph(
+            f,
+            "Drag a delivery to reorder its entire stage. Drag an effect to a compatible stage or another effect to change its order.");
     auto inlineScale = [&](R row, float& edge, int& extra, string amount, string unit, int price, Color color) {
         edge -= 123;
         float y = row.y + (row.height - 25) / 2;
@@ -878,6 +882,25 @@ void App::workshop(R r) {
             edited = true;
         }
     };
+    // Resolve drops after drawing so no references into the spell are invalidated mid-frame.
+    int stageFrom = -1, effectFrom = -1, stageTo = -1, effectTo = -1;
+    for (int i = 0; i < int(s.mechanisms.size()); ++i)
+        if (drag == "stage:" + to_string(i))
+            stageFrom = i;
+    for (int i = 0; i < int(s.effects.size()); ++i)
+        if (drag == "effect:" + to_string(i))
+            effectFrom = i;
+    auto grip = [&](R r, Color tint, string payload, string label) {
+        for (int j = -1; j <= 1; j++)
+            stroke(r.x + 6, r.y + r.height / 2 + j * 4, r.x + 16, r.y + r.height / 2 + j * 4, tint, 2);
+        action(r, "Drag to reorder or change delivery", true, payload, label);
+    };
+    if ((effectFrom >= 0 || stageFrom >= 0) && hit(composition)) {
+        float direction = mouse.y < composition.y + 26                        ? -1
+                          : mouse.y > composition.y + composition.height - 26 ? 1
+                                                                              : 0;
+        scroll["composition"].offset += direction * GetFrameTime() * 380;
+    }
     for (int stage = 0; stage < int(s.mechanisms.size()); ++stage) {
         int i = stage;
         auto& m = s.mechanisms[stage];
@@ -888,13 +911,6 @@ void App::workshop(R r) {
             s.mechanisms.erase(s.mechanisms.begin() + i);
             edited = true;
             break;
-        }
-        if (i > 0) {
-            edge -= 30;
-            if (button({edge, row.y + 4, 27, 27}, "^", 0, "Move earlier")) {
-                swap(m, s.mechanisms[i - 1]);
-                edited = true;
-            }
         }
         if (auto q = get_if<Projectile>(&m)) {
             bool narrow = row.width < 395;
@@ -919,8 +935,9 @@ void App::workshop(R r) {
                         1, gold);
         string name = to_string(i + 1) + ". " +
                       (holds_alternative<Area>(m) ? "Area radius" : pretty(mechanismIds[m.index()]));
-        text(name, row.x + 7, row.y + 8, clamp((edge - row.x - 10) * 16 / width(name, 16, 2), 12.f, 16.f), gold, 2,
-             edge - row.x - 10);
+        if (s.mechanisms.size() > 1)
+            grip({row.x, row.y, edge - row.x, row.height}, gold, "stage:" + to_string(stage), name);
+        text(name, row.x + 24, row.y + 8, 17, gold, 2, edge - row.x - 27);
         float start = f.y;
         f.x += 14;
         f.w -= 14;
@@ -952,22 +969,11 @@ void App::workshop(R r) {
             auto& v = gameCatalog()["variants"][id];
             auto row = f.row(36);
             box(row, sand);
-            int previous = i - 1;
-            while (previous >= 0 && carrierOf(s.effects[previous]) != carrierOf(e))
-                --previous;
             float edge = row.x + row.width - 30;
             if (button({edge, row.y + 5, 26, 26}, "X", 0, "Remove effect")) {
                 s.effects.erase(s.effects.begin() + i);
                 edited = true;
                 break;
-            }
-            if (previous >= 0) {
-                edge -= 29;
-                if (button({edge, row.y + 5, 26, 26}, "^", 0, "Resolve earlier at this stage")) {
-                    swap(s.effects[previous], e);
-                    edited = true;
-                    break;
-                }
             }
             visit(
                 [&](auto& q) {
@@ -999,36 +1005,14 @@ void App::workshop(R r) {
             if (auto q = get_if<Divination>(&e); q && id == "detect_living")
                 inlineScale(row, edge, q->areaIncrements, to_string(10 * (1 + q->areaIncrements)) + " min",
                             "duration by 10 min", 1, ink);
-            R titleBox{row.x + 8, row.y, edge - row.x - 12, row.height};
-            text(pretty(id), titleBox.x, row.y + 8, 16, ink, 1, titleBox.width);
+            R titleBox{row.x, row.y, edge - row.x - 4, row.height};
+            if (s.effects.size() > 1 || s.mechanisms.size() > 1)
+                grip(titleBox, ink, "effect:" + to_string(i), pretty(id));
+            text(pretty(id), row.x + 24, row.y + 8, 16, ink, 1, titleBox.width - 24);
             if (hit(titleBox))
                 tip = pretty(id) + " · " + outcome(v);
-            auto binding = carrierOf(e);
-            if (!s.mechanisms.empty()) {
-                auto method = mechanismIds[binding ? size_t(*binding) : s.mechanisms.front().index()];
-                if (s.mechanisms.size() > 1) {
-                    auto methods = availableDeliveries(c, s, id, view.cantrip, i);
-                    if (dropdown(f.row(30), "Move effect from " + pretty(method),
-                                 methods.size() > 1 ? "Assign this effect to another compatible stage"
-                                                    : "No other stage can carry this effect.",
-                                 methods.size() > 1)) {
-                        Options all;
-                        for (auto& stage : s.mechanisms)
-                            all.push_back(mechanismIds[stage.index()]);
-                        picker("Delivery for " + pretty(id), all, method, [this, record, i](string selection) {
-                            auto n = *draft;
-                            bindEffect(n.spell.effects.at(i),
-                                       Carrier(find(mechanismIds.begin(), mechanismIds.end(), selection) -
-                                               mechanismIds.begin()));
-                            record(n);
-                        });
-                        for (auto& stage : all)
-                            if (!contains(methods, stage))
-                                disabledChoices[stage] =
-                                    "This delivery cannot carry " + pretty(id) + " with the current effects.";
-                    }
-                }
-            }
+            if (effectFrom >= 0 && hit(row))
+                effectTo = i;
             auto scaleEffect = [&](string label, int& value, int price = 1) {
                 int limit =
                     view.ceiling == INT_MAX ? 10000 : clamp(value + (view.ceiling - committed) / price, 0, 10000);
@@ -1056,6 +1040,11 @@ void App::workshop(R r) {
             spellSearch.clear();
             scroll["tray"] = {};
         }
+        R targetBox{row.x, row.y, row.width, f.y - row.y};
+        if ((stageFrom >= 0 || effectFrom >= 0) && hit(targetBox)) {
+            stageTo = stage;
+            DrawRectangleLinesEx(effectTo >= 0 ? R{f.x, mouse.y - 2, f.w, 4} : targetBox, 3, oxblood);
+        }
         f.x -= 14;
         f.w += 14;
         stroke(f.x + 5, start - 8, f.x + 5, f.y - 20, ochre, 2);
@@ -1073,6 +1062,32 @@ void App::workshop(R r) {
         paragraph(f, to_string(d.charges) + " Uri storage. +50 resources per enchantment.");
     }
     finish(f);
+    if (stageTo >= 0 && IsMouseButtonReleased(0)) {
+        auto relocate = [](auto& list, int from, int to) {
+            auto entry = list[from];
+            list.erase(list.begin() + from);
+            list.insert(list.begin() + to, move(entry));
+        };
+        if (stageFrom >= 0 && stageFrom != stageTo) {
+            relocate(s.mechanisms, stageFrom, stageTo);
+            edited = true;
+        } else if (effectFrom >= 0 && effectFrom != effectTo) {
+            auto& effect = s.effects[effectFrom];
+            auto carrier = Carrier(s.mechanisms[stageTo].index());
+            bool same = carrierOf(effect).value_or(Carrier(s.mechanisms.front().index())) == carrier;
+            if (!same && !contains(availableDeliveries(c, s, effectId(effect), view.cantrip, effectFrom),
+                                   mechanismIds[size_t(carrier)]))
+                flash("This delivery cannot carry " + pretty(effectId(effect)) + " with the current effects.");
+            else {
+                if (!same)
+                    bindEffect(effect, carrier);
+                int dest = effectTo < 0 ? int(s.effects.size()) - 1 : effectTo;
+                if (dest != effectFrom)
+                    relocate(s.effects, effectFrom, dest);
+                edited = !same || dest != effectFrom;
+            }
+        }
+    }
     if (edited)
         record(d);
     R graph{z, r.y, right, clamp(r.height * .33f, 165.f, 280.f)};

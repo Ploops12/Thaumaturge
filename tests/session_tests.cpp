@@ -356,7 +356,7 @@ int main() {
             p.picks[d.key] = d.options.front();
     p.profession = "warrior";
     p.adjustments[1] = -1;
-    assert(evaluate(p).frontier() == Section::Attributes);
+    assert(evaluate(p).frontier() == Section::Race);
     p.adjustments = {};
     p.picks["tenet0"] = "tower";
     p.picks["power"] = "Deflect";

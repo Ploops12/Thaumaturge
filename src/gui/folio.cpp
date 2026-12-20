@@ -147,7 +147,7 @@ void App::skills(R r) {
     text(to_string(remain), x + 74, y + 8, 39, gold, 2);
     text("points remaining", x + 140, y + 19, 23, cream, 2);
     for (int i = 0; i < 22; i++)
-        diamond(x + 337 + i * min(14.f, (w - 675) / 22), y + 34, 5, i < b.spent ? gold : dim);
+        diamond(x + 337 + i * min(29.f, (w - 675) / 22), y + 34, 5, i < b.spent ? gold : dim);
     if (button({x + w - 306, y + 12, 164, 42}, "Distribute " + to_string(max(0, remain)), 4,
                "Spend unused points on study and adventuring skills.", remain > 0)) {
         auto next = p;
@@ -161,7 +161,7 @@ void App::skills(R r) {
     }
     y += 77;
     static const array<int, 5> groups{0, 2, 3, 4, 5};
-    float left = clamp(w * .32f, 310.f, 440.f);
+    float left = w * .265f;
     auto t = panel("traits", {x, y, left, r.height - 77});
     traits(t);
     finish(t);
@@ -172,7 +172,7 @@ void App::skills(R r) {
     auto f = panel("skills", {x, y + 49, w, r.height - 126});
     auto reserved = requiredCantripRanks(c);
     auto grants = startingSkillGrants(c);
-    int columns = clamp(int(f.w / 298), 1, 3);
+    int columns = clamp(int(f.w / 290), 1, 4);
     float cw = f.w / columns;
     for (int g : groups) {
         auto keys = skillList(c, g, search);
@@ -243,7 +243,7 @@ void App::skills(R r) {
     finish(f);
 }
 void App::sheet(R r) {
-    auto f = panel("sheet", r);
+    Flow f{r.x, r.y, r.width};
     auto banner = f.row(100, 14);
     card(banner, night, gold);
     diamond(f.x + 58, banner.y + 50, 44, ochre);
@@ -271,14 +271,16 @@ void App::sheet(R r) {
         card(stat, hit(stat) ? cream : honey, line);
         if (action(stat, "Attributes · " + describeOption(Options{"focus", "endurance", "intelligence", "speed",
                                                                   "will", "strength"}[i])))
-            go(S::Attributes);
+            go(S::Race);
         text(stats[i], x + w / 2, row.y + 7, 19, oxblood, 2, w - 10, .5);
         text(to_string(c.attributes[i]), x + w / 2, row.y + 28, 29, ink, 2, 80, .5);
         for (int j = 0; j < c.attributes[i]; j++)
             diamond(x + w / 2 + (j - (c.attributes[i] - 1) * .5f) * 9, row.y + 66, 3, ochre);
     }
-    float w = f.w / 3;
-    Flow left{f.x, f.y, w - 20}, mid{f.x + w, f.y, w - 20}, right{f.x + 2 * w, f.y, w - 10};
+    auto column = [&](int index, string id) {
+        float step = (r.width + 8) / 4;
+        return panel("sheet:" + id, {r.x + index * step, f.y, step - 8, r.y + r.height - f.y});
+    };
     auto heading = [&](Flow& col, S dest, string title = "") {
         auto r = col.row(37, 4);
         card(r, hit(r) ? oxblood : night, line);
@@ -321,7 +323,8 @@ void App::sheet(R r) {
         if (clipped && action(r, (open ? "Collapse · " : "Expand · ") + name))
             open = !open;
     };
-    heading(left, S::Race);
+    auto left = column(0, "race");
+    heading(left, S::Race, "Race");
     for (auto& d : c.racialFeatures) {
         if (d.id == "heartfire") {
             const auto& aspect = c.racialChoices.at("heartfire_aspect");
@@ -340,6 +343,21 @@ void App::sheet(R r) {
         entry(left, lang, describeOption(lang), "Understood only");
     for (auto& pet : c.companions)
         entry(left, pet.name + " · " + pretty(pet.profile), describeOption(pet.profile));
+    heading(left, S::Skills, "Traits");
+    for (auto& t : c.traits)
+        for (auto& def : traitDefinitions())
+            if (def.id == t.id) {
+                string detail = def.summary;
+                if (t.details.contains("variant")) {
+                    auto variant = t.details.at("variant");
+                    auto& v = gameCatalog()["presets"][t.id][variant];
+                    detail += " " + pretty(variant) + " · " +
+                              pretty(v["trigger"].asString() + " → " + v["action"].asString());
+                }
+                entry(left, def.name, detail);
+            }
+    finish(left);
+    auto mid = column(1, "class");
     heading(mid, S::Class);
     auto& guide = gameCatalog()["guide"];
     auto ability = [&](string name) { entry(mid, pretty(name), guide[name].asString()); };
@@ -354,8 +372,10 @@ void App::sheet(R r) {
             entry(mid, pretty(p.picks.at(d.key)), describeOption(p.picks.at(d.key)));
         else if (d.section == S::Class && d.key != "power" && !d.key.starts_with("tenet"))
             paragraph(mid, d.label + ": " + pretty(p.picks.at(d.key)), ink, 15);
-    heading(mid, S::Psalms);
-    auto psalm = [&](const PsalmDefinition& s, string type, bool carried = false) {
+    finish(mid);
+    auto gear = column(2, "equipment");
+    heading(gear, S::Psalms);
+    auto psalm = [&](const PsalmDefinition& s, string type) {
         auto label = type + "   ·   " + to_string(s.uriCost) + " Uri";
         auto data = psalmJson(c, s);
         string detail = label + " · " + pretty(s.aspect);
@@ -369,7 +389,7 @@ void App::sheet(R r) {
                 if (effect["delivery"] == stage["id"])
                     detail += " → " + pretty(effect["id"].asString()) + " (" + effect["uri"].asString() + " Uri)";
         }
-        entry(carried ? left : mid, s.name, detail, label + " · " + pretty(s.effect));
+        entry(gear, s.name, detail, label + " · " + pretty(s.effect));
     };
     for (auto& s : p.spells)
         psalm(s, c.characterClass == "scion" ? "Inborn Power" : "Cantrip");
@@ -381,42 +401,31 @@ void App::sheet(R r) {
                   ? "Memorize at rest"
                   : "Psalm");
     for (auto& a : p.designs.artifices)
-        entry(mid, pretty(a.kind) + " · " + a.psalm.name, bindingEffects(c, a));
+        entry(gear, pretty(a.kind) + " · " + a.psalm.name, bindingEffects(c, a));
     for (auto& v : p.designs.formulas) {
         auto plan = formulaJson(v);
-        entry(mid, pretty(v.result), potionEffects(v) + " " + plan["reagents_ep"].asString() + " EP per dose.",
+        entry(gear, pretty(v.result), potionEffects(v) + " " + plan["reagents_ep"].asString() + " EP per dose.",
               join({v.aspect, v.delivery, v.effect}));
     }
     if (p.spells.empty() && !p.bound && p.designs.psalms.empty() && p.designs.artifices.empty() &&
         p.designs.formulas.empty())
-        paragraph(mid, "No psalms or recipes.");
-    heading(left, S::Equipment);
-    paragraph(left,
+        paragraph(gear, "No psalms or recipes.");
+    heading(gear, S::Equipment);
+    paragraph(gear,
               to_string(c.resources) + " resources   ·   " + ep(b.equipment.load) + " / " +
                   to_string(b.equipment.limit) + " EP",
               oxblood);
     for (auto& a : c.inventory) {
         auto& d = equipmentById(a.id);
-        entry(left, to_string(a.quantity) + " × " + d.name, pretty(a.storage) + " · " + equipmentDetail(d),
+        entry(gear, to_string(a.quantity) + " × " + d.name, pretty(a.storage) + " · " + equipmentDetail(d),
               equipmentSummary(c, d));
         for (auto& s : a.writtenPsalms)
-            psalm(s, "Written", true);
+            psalm(s, "Written");
         for (auto& s : a.enchantments)
-            psalm(s, pretty(a.id), true);
+            psalm(s, pretty(a.id));
     }
-    heading(right, S::Skills, "Traits");
-    for (auto& t : c.traits)
-        for (auto& def : traitDefinitions())
-            if (def.id == t.id) {
-                string detail = def.summary;
-                if (t.details.contains("variant")) {
-                    auto variant = t.details.at("variant");
-                    auto& v = gameCatalog()["presets"][t.id][variant];
-                    detail += " " + pretty(variant) + " · " +
-                              pretty(v["trigger"].asString() + " → " + v["action"].asString());
-                }
-                entry(right, def.name, detail);
-            }
+    finish(gear);
+    auto right = column(3, "skills");
     heading(right, S::Skills, "Skills");
     auto grants = startingSkillGrants(c);
     int scale = 1;
@@ -452,8 +461,7 @@ void App::sheet(R r) {
             }
         }
     }
-    f.y = max({left.y, mid.y, right.y});
     for (auto& i : b.issues)
-        paragraph(f, playerMessage(i.reason), i.warning ? ochre : red);
-    finish(f);
+        paragraph(right, playerMessage(i.reason), i.warning ? ochre : red);
+    finish(right);
 }

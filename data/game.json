@@ -1,4 +1,23 @@
 {
+  "heritage": {
+    "human": "From the walled cities of the Cradle of Man to the ice of Midgard, no single custom unites humankind. Jumong’s island merchants broker deals with the sarophu, while tribes on the Sunsear Plateaus fight over the same ground for generations.",
+    "pale_elf": "Their ancestors fell from the sky aboard a ship that sank into the ocean. Few leave the crystal cities of Iiolo today. A pale elf on the road might be an envoy, a soldier or simply curious about the world outside.",
+    "high_elf": "Centuries of work followed their exile from the ship. Most high elves now have little interest in mortal affairs. Those who return must decide which of their old ties still matter.",
+    "wood_elf": "Wide eyes, long ears and flexible limbs distinguish them from their distant kin. Small wood elf communities live among other peoples across the world. Even where they have moved on, traces of their settlements remain.",
+    "dwarf": "Six guild houses divide the work of dwarven life. A surname tells a stranger which house claims its bearer: Hargahl for the miners, Ruskave for the smiths, Retyal for the jewelers.",
+    "golem": "Some golems begin life knowing little of the world and learn as a child would. Others were once mortal. They may remember who they were even as they learn the limits of a body that feels neither hunger nor pain.",
+    "drakari": "People who know little of dragons often fear their children. A drakari carries a more private fear: the loss of the flame that sustains them. The element of that flame is a legacy of their dragon parent.",
+    "ankosu": "The matriarchs of Ankos lead a society that still bears the marks of its hyena ancestry. Many young males leave home as a matter of course, seeking a life beyond the authority of their clan.",
+    "atlantean": "Originally built as beasts of burden, these living metal beings now send research parties to the surface. An outsider is far more likely to meet a member of one of these expeditions than a fugitive from their cities.",
+    "horuhai": "Born to mortal mothers in Egypt, the sons of Horus command only a fraction of their father’s power. The sun is more than a sign of their lineage: its light sustains their flight.",
+    "sekhemi": "Daughters of heroes and kings, the Sekhemi preserve the military traditions of Egypt. Before joining the holy guard, each young warrior has three years to explore the world beyond her homeland.",
+    "orc": "Orani, the flowing language of the orcs, first took shape in the dreams of the Verdant Mother. The same shared world of dreams binds each orc to a guardian whose strength and shape are its own.",
+    "imago": "Their skeletal faces and resilience have earned them a false reputation as the walking dead. They form the laboring caste beneath the sarophu, with little of the emotional life outsiders expect.",
+    "sarophu": "Their rulers inhabit garden oases high in the mountains. The labor of the imago sustains these secluded courts, concentrating the wealth of a nation in the hands of a few.",
+    "nymph": "Where Earth’s veins of power cross, a nexus sometimes gives rise to a living spirit. Most nymphs are slow to anger and would rather settle trouble with charm or guile than draw blood.",
+    "gorgon": "Their line descends from three sisters of Crete cursed by the Olympians. Aegean gorgons often hide in caves for fear of attack, while those of the Serpent Kingdoms travel openly.",
+    "maricora": "On isolated Relica, a name passes down through generations. It recalls a place in the community and the deeds expected of its bearer. Some leave the islands to see how other societies live."
+  },
   "introductions": {
     "human": "From city walls to the wildest frontiers, humans thrive on grit and adaptability.",
     "pale_elf": "Sunlight sustains these ageless elves beneath their translucent armor.",
